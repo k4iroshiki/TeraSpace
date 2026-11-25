@@ -399,8 +399,8 @@
 }
 /*Bootstrap*/
 .btn-cyan-terang {
-  background-color: #38bdf8; /* Biru cyan cerah */
-  border: 1px solid #38bdf8;
+  background-color: var(--kuning); /* Biru cyan cerah */
+  border: 1px solid var(--kuning);
   border-radius: 10px;
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
@@ -409,8 +409,8 @@
 
 .btn-cyan-terang:hover,
 .btn-cyan-terang:focus {
-  background-color: #22d3ee; /* Sedikit lebih pekat saat di-hover */
-  border-color: #38bdf8;
+  background-color: var(--kuning-muda); /* Sedikit lebih pekat saat di-hover */
+  border-color: var(--kuning);
   color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 6px 16px rgba(14, 165, 233, 0.45);
