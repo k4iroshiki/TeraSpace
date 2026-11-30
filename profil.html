@@ -12,6 +12,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/page-layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
@@ -70,14 +71,13 @@
     <main class="profil-page">
       <div class="profil-container">
         <!-- Breadcrumb Navigasi -->
-        <nav aria-label="breadcrumb" class="mb-3">
-          <ol class="breadcrumb small">
-            <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Profil Utama</a></li>
-            <li class="breadcrumb-item active" aria-current="page">Pengaturan Akun</li>
-          </ol>
+        <nav class="breadcrumb-strip" aria-label="breadcrumb">
+          <a href="index.html">Profil Utama</a>
+          <span class="sep">/</span>
+          <span>Pengaturan Akun</span>
         </nav>
 
-        <h1 class="profil-heading">Profil Akun Mahasiswa</h1>
+        <h1 class="profil-heading">Profil Akun</h1>
 
         <!-- Layout dua kolom: sidebar kiri + konten kanan -->
         <div class="profil-layout">
@@ -88,11 +88,11 @@
             <div>
               <h2 class="profil-nama" id="profil-display-name">Farrel Ananta Firmansyah</h2>
               <p class="profil-email" id="profil-display-email">farrel@student.polije.ac.id</p>
-              <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 rounded-pill small d-inline-block mt-2">
-                NIM: E41240001 &middot; D4 Teknik Informatika Gol C
+              <span class="label" style="margin-top: 8px; display: inline-block;">
+                NIM: E41240001 &middot; D4 TI Gol C
               </span>
             </div>
-            <div class="mt-3 w-100">
+            <div style="width: 100%; margin-top: 8px;">
               <button class="btn btn-outline-primary btn-sm w-100" id="btn-edit-profil">
                 Ubah Data
               </button>
