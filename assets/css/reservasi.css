@@ -4,13 +4,6 @@
    Menggunakan token warna & tipografi dari base.css
    ========================================= */
 
-.dash-header {
-  background-color: var(--kartu);
-  border-bottom: 1px solid var(--garis);
-  color: var(--teks);
-  padding: 16px;
-}
-
 .dash-header-inner {
   display: flex;
   flex-wrap: wrap;
@@ -58,19 +51,6 @@
   gap: 0;
 }
 
-.dash-header h1 {
-  margin: 0;
-  color: var(--teks);
-  font-size: 1.5rem;
-  line-height: 1.25;
-}
-
-.dash-header p {
-  margin: 0;
-  color: var(--abu);
-  font-size: 0.875rem;
-}
-
 .dash-header-right {
   display: flex;
   align-items: center;
@@ -95,57 +75,6 @@
   border-color: var(--biru);
   color: var(--biru);
   background-color: var(--biru-muda);
-}
-
-/* Navigasi Seragam: Mobile bottom bar (< 900px), Desktop top bar (>= 900px) */
-.dash-nav {
-  position: fixed;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  z-index: 30;
-  background-color: var(--kartu);
-  border-top: 1px solid var(--garis);
-  padding: 0 8px env(safe-area-inset-bottom, 0);
-}
-
-.dash-nav ul {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  gap: 8px;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 0;
-  list-style: none;
-}
-
-.dash-nav li {
-  margin: 0;
-  flex: 1;
-}
-
-.dash-nav a {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 8px 16px;
-  border-top: 3px solid transparent;
-  border-bottom: 0;
-  color: var(--abu);
-  font-size: 0.875rem;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.dash-nav a:hover,
-.dash-nav a[aria-current="page"] {
-  color: var(--biru);
-}
-
-.dash-nav a[aria-current="page"] {
-  border-top-color: var(--biru);
 }
 
 body.dash-body {
@@ -405,39 +334,6 @@ main.dash-main {
 @media (min-width: 900px) {
   body.dash-body {
     padding-bottom: 0;
-  }
-
-  .dash-header {
-    padding: 14px 24px;
-  }
-
-  .dash-nav {
-    position: sticky;
-    top: 0;
-    bottom: auto;
-    border-top: 0;
-    border-bottom: 1px solid var(--garis);
-    padding: 0 24px;
-  }
-
-  .dash-nav ul {
-    justify-content: flex-start;
-    gap: 8px;
-  }
-
-  .dash-nav li {
-    flex: 0 0 auto;
-  }
-
-  .dash-nav a {
-    border-top: 0;
-    border-bottom: 3px solid transparent;
-    padding: 12px 16px;
-  }
-
-  .dash-nav a[aria-current="page"] {
-    border-top-color: transparent;
-    border-bottom-color: var(--biru);
   }
 
   main.dash-main {
