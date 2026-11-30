@@ -12,6 +12,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/page-layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
@@ -66,63 +67,59 @@
       </div>
     </header>
 
-    <main>
+    <main class="page-main">
       <!-- Breadcrumb Navigasi -->
-      <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small">
-          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Profil Utama</a></li>
-          <li class="breadcrumb-item"><a href="dashboard.html" class="text-decoration-none">Reservasi</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Tiket Bukti Reservasi</li>
-        </ol>
+      <nav class="breadcrumb-strip" aria-label="breadcrumb">
+        <a href="index.html">Profil Utama</a>
+        <span class="sep">/</span>
+        <a href="dashboard.html">Reservasi</a>
+        <span class="sep">/</span>
+        <span>Tiket Bukti Reservasi</span>
       </nav>
 
-      <!-- Section: Tiket Terkonfirmasi Utama -->
-      <section class="border-success shadow-sm">
-        <div class="d-flex align-items-center gap-3 mb-3">
-          <div style="width: 48px; height: 48px; border-radius: 50%; background: #dcfce7; color: #15803d; display: grid; place-items: center; font-size: 1.5rem;">
-            &#10003;
-          </div>
+      <!-- Tiket Terkonfirmasi -->
+      <div class="tiket-card">
+        <div class="tiket-head">
+          <div class="tiket-icon sukses" aria-hidden="true">&#10003;</div>
           <div>
-            <h1 class="m-0 fs-4 text-success">Reservasi Berhasil Terkonfirmasi!</h1>
+            <h1 class="m-0 fs-5 text-success" style="color: #15803d;">Reservasi Berhasil Terkonfirmasi!</h1>
             <p class="text-muted small m-0">Slot ruangan Anda telah berhasil dijadwalkan di sistem Teras JTI.</p>
           </div>
         </div>
 
-        <div class="banner banner-sukses mb-4">
+        <div class="banner banner-sukses">
           <p><strong>Status: Terjadwal &amp; Siap Digunakan</strong></p>
           <p class="small mb-0">Tunjukkan bukti digital ini kepada staf resepsionis Teras JTI saat waktu penggunaan dimulai.</p>
         </div>
 
-        <div class="card p-3 bg-light border mb-4">
-          <div class="row g-3">
-            <div class="col-sm-6">
-              <span class="text-muted small d-block">Ruangan:</span>
-              <strong class="fs-6" id="res-tempat">Ruang Diskusi (Lantai 1)</strong>
-            </div>
-            <div class="col-sm-6">
-              <span class="text-muted small d-block">Kode Booking:</span>
-              <strong class="text-primary font-monospace fs-6" id="res-kode">TRX-20261123-01</strong>
-            </div>
-            <div class="col-sm-6">
-              <span class="text-muted small d-block">Jadwal Penggunaan:</span>
-              <strong class="fs-6" id="res-jadwal">Senin, 23 Nov 2026 &middot; 10:00 - 12:00 WIB</strong>
-            </div>
-            <div class="col-sm-6">
-              <span class="text-muted small d-block">Jumlah Peserta:</span>
-              <strong class="fs-6" id="res-orang">4 Orang</strong>
-            </div>
-            <div class="col-sm-6">
-              <span class="text-muted small d-block">Pemesan:</span>
-              <strong class="fs-6" id="res-pemesan">Farrel Ananta Firmansyah (E41240001)</strong>
-            </div>
-            <div class="col-sm-6">
-              <span class="text-muted small d-block">Biaya Pemakaian:</span>
-              <span class="badge bg-success-subtle text-success border px-2 py-1 fs-6">GRATIS</span>
-            </div>
+        <div class="tiket-grid">
+          <div>
+            <span class="tiket-field-label">Ruangan:</span>
+            <span class="tiket-field-value" id="res-tempat">Ruang Diskusi (Lantai 1)</span>
+          </div>
+          <div>
+            <span class="tiket-field-label">Kode Booking:</span>
+            <strong class="tiket-field-value" style="color: #2563eb; font-family: monospace;" id="res-kode">TRX-20261123-01</strong>
+          </div>
+          <div>
+            <span class="tiket-field-label">Jadwal Penggunaan:</span>
+            <span class="tiket-field-value" id="res-jadwal">Senin, 23 Nov 2026 &middot; 10:00 - 12:00 WIB</span>
+          </div>
+          <div>
+            <span class="tiket-field-label">Jumlah Peserta:</span>
+            <span class="tiket-field-value" id="res-orang">4 Orang</span>
+          </div>
+          <div>
+            <span class="tiket-field-label">Pemesan:</span>
+            <span class="tiket-field-value" id="res-pemesan">Farrel Ananta Firmansyah (E41240001)</span>
+          </div>
+          <div>
+            <span class="tiket-field-label">Biaya Pemakaian:</span>
+            <span class="label label-gratis">GRATIS</span>
           </div>
         </div>
 
-        <div class="d-flex flex-wrap gap-2">
+        <div class="tiket-actions">
           <a href="riwayat.html" class="btn btn-primary px-3">
             Lihat di Daftar Riwayat &rarr;
           </a>
@@ -133,10 +130,10 @@
             Kembali ke Katalog
           </a>
           <a href="index.html" class="btn btn-link text-muted text-decoration-none">
-            Kembali ke Halaman Profil
+            Halaman Profil
           </a>
         </div>
-      </section>
+      </div>
     </main>
 
     <footer>

@@ -150,7 +150,7 @@ body.kat-body {
 /* Main Container */
 main.kat-main {
   width: 100%;
-  max-width: 1200px;
+  max-width: 1120px;
   margin: 0 auto;
   padding: 16px 16px 32px;
 }
@@ -159,35 +159,35 @@ main.kat-main {
 .kat-hero {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
-  padding: 24px;
-  margin-bottom: 24px;
+  gap: 16px;
+  padding: 18px 20px;
+  margin-bottom: 20px;
   background-color: var(--kartu);
   border: 1px solid var(--garis);
-  border-radius: var(--radius-panel);
-  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+  border-radius: var(--radius-card);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
 }
 
 .kat-breadcrumb {
-  margin: 0 0 8px;
+  margin: 0 0 4px;
   color: var(--abu);
-  font-size: 0.875rem;
+  font-size: 0.8rem;
   font-weight: 500;
 }
 
 .kat-hero-title {
-  margin: 0 0 8px;
-  font-size: clamp(2rem, 5vw, 3.25rem);
+  margin: 0 0 6px;
+  font-size: clamp(1.5rem, 4vw, 2.25rem);
   font-weight: 700;
-  line-height: 1.15;
+  line-height: 1.2;
   color: var(--teks);
 }
 
 .kat-hero-desc {
-  margin: 0 0 16px;
+  margin: 0 0 14px;
   color: var(--abu);
-  font-size: 1rem;
-  max-width: 56ch;
+  font-size: 0.875rem;
+  max-width: 60ch;
 }
 
 .kat-search-form {
@@ -270,7 +270,7 @@ main.kat-main {
 .kat-layout {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 16px;
   align-items: start;
 }
 
@@ -279,7 +279,7 @@ main.kat-main {
   background-color: var(--kartu);
   border: 1px solid var(--garis);
   border-radius: var(--radius-card);
-  padding: 16px;
+  padding: 14px;
 }
 
 .kat-filter-details summary {
@@ -494,25 +494,25 @@ main.kat-main {
 .kat-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
+  gap: 16px;
 }
 
 .kat-card {
   display: flex;
   flex-direction: column;
-  gap: 12px;
-  padding: 16px;
+  gap: 10px;
+  padding: 14px;
   background-color: var(--kartu);
   border: 1px solid var(--garis);
   border-radius: var(--radius-card);
-  box-shadow: 0 4px 16px rgba(17, 24, 39, 0.04);
+  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
 }
 
 .kat-card figure {
   margin: 0;
-  padding: 8px;
+  padding: 6px;
   background-color: var(--latar);
-  border-radius: var(--radius-besar);
+  border-radius: var(--radius);
 }
 
 .kat-card img {
@@ -587,22 +587,23 @@ main.kat-main {
   }
 
   main.kat-main {
-    padding: 24px 24px 48px;
+    padding: 20px 24px 40px;
+    max-width: 1120px;
   }
 
   .kat-hero {
     grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
     align-items: center;
-    padding: 32px;
+    padding: 20px 24px;
   }
 
   .kat-layout {
-    grid-template-columns: 280px minmax(0, 1fr);
-    gap: 24px;
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 20px;
   }
 
   .kat-sidebar {
-    padding: 24px;
+    padding: 18px;
   }
 
   .kat-filter-details summary {

@@ -12,6 +12,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/page-layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
@@ -66,26 +67,25 @@
       </div>
     </header>
 
-    <main>
+    <main class="page-main">
       <!-- Breadcrumb Navigasi -->
-      <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small">
-          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Profil Utama</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Riwayat Reservasi</li>
-        </ol>
+      <nav class="breadcrumb-strip" aria-label="breadcrumb">
+        <a href="index.html">Profil Utama</a>
+        <span class="sep">/</span>
+        <span>Riwayat Reservasi</span>
       </nav>
 
       <section>
-        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-          <div>
-            <h1 class="fs-4 fw-bold m-0">Riwayat Reservasi Saya</h1>
-            <p class="text-muted small m-0">Daftar pemesanan ruangan aktif maupun yang telah selesai.</p>
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1 class="page-heading">Riwayat Reservasi Saya</h1>
+            <p class="page-subheading">Daftar pemesanan ruangan aktif maupun yang telah selesai.</p>
           </div>
           <a href="dashboard.html" class="btn btn-primary btn-sm">+ Buat Reservasi Baru</a>
         </div>
 
         <!-- Filter Tab Status -->
-        <ul class="chip-list mb-4" id="filter-riwayat">
+        <ul class="chip-list" id="filter-riwayat">
           <li><a href="#" class="chip-item active" data-status="semua">Semua Status</a></li>
           <li><a href="#" class="chip-item" data-status="terkonfirmasi">Terkonfirmasi</a></li>
           <li><a href="#" class="chip-item" data-status="menunggu">Menunggu Pembayaran</a></li>
@@ -93,10 +93,10 @@
         </ul>
 
         <!-- Container Daftar Kartu Riwayat -->
-        <div class="d-flex flex-column gap-3" id="daftar-riwayat-container">
+        <div id="daftar-riwayat-container">
           <!-- Item 1: Terkonfirmasi Aktif -->
-          <article class="p-3 border rounded-3 bg-white" data-status="terkonfirmasi">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <article class="riwayat-card" data-status="terkonfirmasi">
+            <div class="riwayat-card-head">
               <div>
                 <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 rounded-pill small">
                   Terkonfirmasi
@@ -104,35 +104,35 @@
                 <span class="badge bg-light text-dark border px-2 py-1 rounded-pill small ms-1">
                   GRATIS
                 </span>
-                <h2 class="fs-5 fw-bold m-0 mt-2">Ruang Diskusi (Maks 8 Orang)</h2>
+                <h2 class="fs-6 fw-bold m-0 mt-1">Ruang Diskusi (Maks 8 Orang)</h2>
                 <p class="text-muted small m-0">Senin, 23 Nov 2026 &middot; 10:00 - 12:00 WIB</p>
               </div>
               <div class="text-end">
                 <span class="text-muted small d-block">Kode Booking</span>
-                <strong class="text-primary font-monospace">TRX-20261123-01</strong>
+                <strong class="text-primary font-monospace small">TRX-20261123-01</strong>
               </div>
             </div>
 
-            <div class="p-2 bg-light rounded small text-secondary mb-3">
+            <div class="riwayat-card-meta">
               <strong>Keperluan:</strong> Pengerjaan Project Workshop Desain Aplikasi Kelompok 4 &middot; 4 Peserta
             </div>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+            <div class="riwayat-card-foot">
               <span class="small text-muted">Lokasi: Lantai 1 Gedung JTI</span>
               <div class="d-flex gap-2">
                 <button type="button" class="btn btn-outline-danger btn-sm btn-batal-reservasi" data-id="TRX-20261123-01">
-                  Batalkan Reservasi
+                  Batalkan
                 </button>
                 <a href="hasil-reservasi.html" class="btn btn-outline-primary btn-sm">
-                  Lihat Tiket Bukti
+                  Lihat Tiket
                 </a>
               </div>
             </div>
           </article>
 
           <!-- Item 2: Menunggu DP -->
-          <article class="p-3 border rounded-3 bg-white" data-status="menunggu">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <article class="riwayat-card" data-status="menunggu">
+            <div class="riwayat-card-head">
               <div>
                 <span class="badge bg-warning-subtle text-warning-emphasis border border-warning-subtle px-2 py-1 rounded-pill small">
                   Menunggu Pembayaran DP
@@ -140,7 +140,7 @@
                 <span class="badge bg-light text-dark border px-2 py-1 rounded-pill small ms-1">
                   DP Rp 50.000
                 </span>
-                <h2 class="fs-5 fw-bold m-0 mt-2">Aula Mini (Maks 20 Orang)</h2>
+                <h2 class="fs-6 fw-bold m-0 mt-1">Aula Mini (Maks 20 Orang)</h2>
                 <p class="text-muted small m-0">Rabu, 25 Nov 2026 &middot; 13:00 - 16:00 WIB</p>
               </div>
               <div class="text-end">
@@ -149,11 +149,11 @@
               </div>
             </div>
 
-            <div class="p-2 bg-light rounded small text-secondary mb-3">
+            <div class="riwayat-card-meta">
               <strong>Keperluan:</strong> Sharing Session Persiapan Evaluasi Akhir Semester &middot; 12 Peserta
             </div>
 
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 pt-2 border-top">
+            <div class="riwayat-card-foot">
               <span class="small text-danger fw-medium">Slot akan otomatis dibatalkan jika DP belum dibayar.</span>
               <a href="pembayaran.html" class="btn btn-warning btn-sm fw-bold">
                 Bayar DP Sekarang &rarr;
@@ -162,21 +162,21 @@
           </article>
 
           <!-- Item 3: Selesai Masa Lalu -->
-          <article class="p-3 border rounded-3 bg-white opacity-75" data-status="selesai">
-            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+          <article class="riwayat-card" data-status="selesai" style="opacity: 0.75;">
+            <div class="riwayat-card-head">
               <div>
                 <span class="badge bg-secondary-subtle text-secondary border px-2 py-1 rounded-pill small">
                   Selesai Digunakan
                 </span>
-                <h2 class="fs-5 fw-bold m-0 mt-2">Ruang Diskusi</h2>
+                <h2 class="fs-6 fw-bold m-0 mt-1">Ruang Diskusi</h2>
                 <p class="text-muted small m-0">Jumat, 20 Nov 2026 &middot; 08:00 - 10:00 WIB</p>
               </div>
-              <div class="text-end">
+              <div>
                 <span class="badge bg-light text-muted border small">Telah Selesai</span>
               </div>
             </div>
 
-            <div class="p-2 bg-light rounded small text-secondary">
+            <div class="riwayat-card-meta">
               <strong>Keperluan:</strong> Bimbingan Prototype Figma &middot; 5 Peserta
             </div>
           </article>

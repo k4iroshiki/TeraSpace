@@ -12,6 +12,7 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/page-layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
@@ -66,109 +67,111 @@
       </div>
     </header>
 
-    <main>
-      <p><a class="kembali" href="reservasi.html">Kembali ke Formulir</a></p>
-      <h1 class="fs-4 fw-bold mb-3">Pembayaran DP</h1>
+    <main class="page-main">
+      <a class="kembali-link" href="reservasi.html">Kembali ke Formulir</a>
 
-      <!-- Countdown Timer Box -->
-      <section class="border-warning bg-warning-subtle text-warning-emphasis">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div>
-            <h2 class="fs-5 m-0 fw-bold">Batas Waktu Pembayaran Uang Muka (DP)</h2>
-            <p class="m-0 small">Selesaikan pembayaran sebelum batas waktu berakhir agar jadwal tidak dibatalkan otomatis.</p>
-          </div>
-          <div class="p-2 px-3 bg-white border rounded shadow-sm">
-            <span class="small text-muted d-block">Sisa Waktu:</span>
-            <strong class="fs-4 text-danger font-monospace" id="countdown-timer">23:59:41</strong>
-          </div>
+      <div class="page-header">
+        <h1 class="page-heading">Pembayaran DP</h1>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="bayar-timer">
+        <div class="bayar-timer-text">
+          <h2>Batas Waktu Pembayaran Uang Muka (DP)</h2>
+          <p>Selesaikan pembayaran sebelum batas waktu berakhir agar jadwal tidak dibatalkan otomatis.</p>
         </div>
-      </section>
+        <div class="bayar-timer-countdown">
+          <small>Sisa Waktu:</small>
+          <strong id="countdown-timer">23:59:41</strong>
+        </div>
+      </div>
 
       <form id="form-pembayaran" action="hasil-reservasi.html" method="get">
         <!-- Rincian Biaya -->
-        <section>
+        <div class="section-card">
           <h2>Rincian Biaya Reservasi</h2>
-          <table class="table table-bordered align-middle m-0">
-            <caption>
-              Rincian Biaya Reservasi Aula Mini &middot; Kelompok 4
-            </caption>
-            <thead class="table-light">
-              <tr>
-                <th scope="col">Keterangan Item</th>
-                <th scope="col">Nominal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sewa Aula Mini (3 Jam Acara)</td>
-                <td>Rp 150.000</td>
-              </tr>
-              <tr>
-                <td class="text-primary fw-medium">Uang Muka / DP Wajib (Tahan Jadwal)</td>
-                <td class="text-primary fw-bold">Rp 50.000</td>
-              </tr>
-              <tr>
-                <td>Pelunasan (Dibayarkan di Tempat saat Kegiatan)</td>
-                <td>Rp 100.000</td>
-              </tr>
-            </tbody>
-            <tfoot class="table-primary">
-              <tr>
-                <td class="fw-bold">Total Pembayaran Sekarang (DP)</td>
-                <td class="fw-bold fs-5 text-primary">Rp 50.000</td>
-              </tr>
-            </tfoot>
-          </table>
-        </section>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle m-0">
+              <caption>
+                Rincian Biaya Reservasi Aula Mini &middot; Kelompok 4
+              </caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Keterangan Item</th>
+                  <th scope="col">Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sewa Aula Mini (3 Jam Acara)</td>
+                  <td>Rp 150.000</td>
+                </tr>
+                <tr>
+                  <td class="text-primary fw-medium">Uang Muka / DP Wajib (Tahan Jadwal)</td>
+                  <td class="text-primary fw-bold">Rp 50.000</td>
+                </tr>
+                <tr>
+                  <td>Pelunasan (Dibayarkan di Tempat saat Kegiatan)</td>
+                  <td>Rp 100.000</td>
+                </tr>
+              </tbody>
+              <tfoot class="table-primary">
+                <tr>
+                  <td class="fw-bold">Total Pembayaran Sekarang (DP)</td>
+                  <td class="fw-bold fs-5 text-primary">Rp 50.000</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
 
         <!-- Pilihan Metode Pembayaran -->
-        <section>
+        <div class="section-card">
           <h2>Pilih Metode Pembayaran</h2>
-          <div class="d-flex flex-column gap-2 mb-3">
-            <div class="p-3 border rounded bg-white d-flex align-items-center gap-3">
-              <input
-                type="radio"
-                id="metode-qris"
-                name="metode"
-                value="qris"
-                checked
-              />
-              <label for="metode-qris" class="m-0 flex-grow-1">
-                <strong>QRIS Instan (GoPay, OVO, ShopeePay, Dana, Mobile Banking)</strong><br />
-                <span class="text-muted small">Konfirmasi otomatis tanpa biaya admin tambahan.</span>
-              </label>
-            </div>
 
-            <div class="p-3 border rounded bg-white d-flex align-items-center gap-3">
-              <input
-                type="radio"
-                id="metode-bank"
-                name="metode"
-                value="bank"
-              />
-              <label for="metode-bank" class="m-0 flex-grow-1">
-                <strong>Transfer Virtual Account Bank (BCA, Mandiri, BNI, BRI)</strong><br />
-                <span class="text-muted small">Nomor rekening virtual akan diterbitkan otomatis.</span>
-              </label>
+          <label class="metode-item">
+            <input
+              type="radio"
+              id="metode-qris"
+              name="metode"
+              value="qris"
+              checked
+            />
+            <div>
+              <strong>QRIS Instan (GoPay, OVO, ShopeePay, Dana, Mobile Banking)</strong><br />
+              <span class="text-muted small">Konfirmasi otomatis tanpa biaya admin tambahan.</span>
             </div>
-          </div>
+          </label>
 
-          <!-- Dummy QR Code Box -->
-          <div class="p-3 bg-light rounded border text-center my-3" id="qris-box">
+          <label class="metode-item">
+            <input
+              type="radio"
+              id="metode-bank"
+              name="metode"
+              value="bank"
+            />
+            <div>
+              <strong>Transfer Virtual Account Bank (BCA, Mandiri, BNI, BRI)</strong><br />
+              <span class="text-muted small">Nomor rekening virtual akan diterbitkan otomatis.</span>
+            </div>
+          </label>
+
+          <!-- QRIS Box Simulasi -->
+          <div class="qris-box" id="qris-box">
             <span class="text-muted small d-block mb-2">Pindai kode QRIS di bawah ini melalui aplikasi e-wallet Anda:</span>
             <div class="d-inline-block p-3 bg-white border rounded shadow-sm">
-              <div style="width: 140px; height: 140px; background: #e2e8f0; display: grid; place-items: center; margin: 0 auto;" class="rounded">
+              <div style="width: 120px; height: 120px; background: #e2e8f0; display: grid; place-items: center; margin: 0 auto;" class="rounded">
                 <span class="font-monospace text-muted small text-center px-2">[ SIMULASI QRIS TERAS JTI ]</span>
               </div>
               <strong class="d-block mt-2 small font-monospace">NMID: ID1029384756</strong>
             </div>
           </div>
-        </section>
+        </div>
 
         <!-- Bukti Pembayaran -->
-        <section>
+        <div class="section-card">
           <h2>Konfirmasi Bukti Transfer</h2>
-          <div class="form-group mb-2">
+          <div class="mb-2">
             <label for="bukti">Unggah Bukti Struk Pembayaran</label>
             <input
               type="file"
@@ -181,10 +184,10 @@
           </div>
           <small class="text-muted d-block mb-3">Format JPG atau PNG, ukuran maksimal 2 MB.</small>
 
-          <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-6">
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
             Kirim Bukti &amp; Selesaikan Reservasi &rarr;
           </button>
-        </section>
+        </div>
       </form>
     </main>
 

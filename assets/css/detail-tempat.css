@@ -21,13 +21,13 @@
   width: 100%;
   max-width: none;
   background-color: #f8fafc;
-  padding: 24px 24px 48px;
+  padding: 20px 20px 40px;
   box-sizing: border-box;
   flex: 1;
 }
 
 .detail-container {
-  max-width: 1020px;
+  max-width: 1080px;
   margin: 0 auto;
 }
 
@@ -35,10 +35,10 @@
 .breadcrumb {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
+  gap: 6px;
+  font-size: 0.8rem;
   color: #6b7280;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .breadcrumb a {
@@ -54,14 +54,14 @@
 .detail-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
-  gap: 20px;
+  gap: 16px;
   align-items: start;
 }
 
 .detail-main-col {
   display: flex;
   flex-direction: column;
-  gap: 20px;
+  gap: 16px;
   min-width: 0;
 }
 
@@ -73,7 +73,7 @@
   background-color: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  padding: 20px;
+  padding: 18px;
   box-sizing: border-box;
   width: 100%;
 }
@@ -81,13 +81,13 @@
 /* Foto Tempat */
 .tempat-photo-box {
   width: 100%;
-  height: 240px;
+  height: 200px;
   background-color: #dbeafe;
   color: #1d4ed8;
-  border-radius: 10px;
+  border-radius: 8px;
   overflow: hidden;
   padding: 0;
-  margin-bottom: 16px;
+  margin-bottom: 14px;
 }
 
 .tempat-photo-img {
@@ -101,13 +101,13 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  gap: 10px;
+  margin-bottom: 6px;
 }
 
 .tempat-title {
   margin: 0;
-  font-size: 1.4rem;
+  font-size: 1.25rem;
   font-weight: 700;
   color: #111827;
 }
@@ -115,16 +115,16 @@
 .dp-badge {
   background-color: #fef3c7;
   color: #92400e;
-  font-size: 0.8rem;
+  font-size: 0.775rem;
   font-weight: 600;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 999px;
   white-space: nowrap;
 }
 
 .tempat-kapasitas {
-  margin: 0 0 12px;
-  font-size: 0.88rem;
+  margin: 0 0 10px;
+  font-size: 0.84rem;
   color: #4b5563;
 }
 
@@ -132,16 +132,16 @@
 .fasilitas-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 18px;
+  gap: 6px;
+  margin-bottom: 14px;
 }
 
 .fasilitas-tag {
   background-color: #f3f4f6;
   color: #374151;
-  font-size: 0.8rem;
+  font-size: 0.775rem;
   font-weight: 500;
-  padding: 4px 10px;
+  padding: 3px 8px;
   border-radius: 6px;
 }
 
@@ -149,15 +149,15 @@
 .jadwal-list {
   display: flex;
   flex-direction: column;
-  gap: 8px;
-  font-size: 0.88rem;
+  gap: 6px;
+  font-size: 0.84rem;
 }
 
 .jadwal-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
 }
 
 .jadwal-hari {
@@ -175,22 +175,22 @@
 
 /* Aturan Penggunaan */
 .aturan-box {
-  margin-top: 18px;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid #e5e7eb;
 }
 
 .aturan-heading {
-  margin: 0 0 8px;
-  font-size: 0.92rem;
+  margin: 0 0 6px;
+  font-size: 0.875rem;
   font-weight: 700;
   color: #111827;
 }
 
 .aturan-list {
   margin: 0;
-  padding-left: 18px;
-  font-size: 0.84rem;
+  padding-left: 16px;
+  font-size: 0.8125rem;
   line-height: 1.6;
   color: #4b5563;
 }
@@ -283,33 +283,34 @@
 
 /* Form Reservasi Kanan */
 .reservasi-heading {
-  margin: 0 0 14px;
-  font-size: 1.05rem;
+  margin: 0 0 10px;
+  font-size: 1rem;
   font-weight: 700;
   color: #111827;
 }
 
 .res-group {
-  margin-bottom: 14px;
+  margin-bottom: 10px;
 }
 
 .res-label {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.775rem;
   font-weight: 500;
   color: #374151;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .detail-page .res-input {
   width: 100%;
   box-sizing: border-box;
-  padding: 9px 12px;
-  font-size: 0.88rem;
+  padding: 8px 10px;
+  font-size: 0.84rem;
   color: #111827;
   background-color: #ffffff;
   border: 1px solid #d1d5db;
   border-radius: 8px;
+  min-height: 38px;
 }
 
 .detail-page .res-input:focus {
@@ -320,14 +321,14 @@
 .res-row-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 10px;
+  gap: 8px;
 }
 
 .detail-page .btn-reservasi {
   width: 100%;
   margin-top: 4px;
-  padding: 11px 16px;
-  font-size: 0.9rem;
+  padding: 10px 14px;
+  font-size: 0.875rem;
   font-weight: 600;
   color: #ffffff;
   background-color: #1d4ed8;
@@ -344,14 +345,14 @@
 .detail-footer {
   background-color: #ffffff;
   border-top: 1px solid #e5e7eb;
-  padding: 16px 24px;
+  padding: 12px 20px;
   text-align: center;
   font-size: 0.8rem;
   color: #6b7280;
 }
 
 .detail-footer p {
-  margin: 4px 0;
+  margin: 2px 0;
 }
 
 /* Responsif */
@@ -363,6 +364,6 @@
 
 @media (max-width: 600px) {
   .detail-page {
-    padding: 16px 16px 32px;
+    padding: 14px 14px 28px;
   }
 }
