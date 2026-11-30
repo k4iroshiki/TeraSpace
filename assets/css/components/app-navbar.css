@@ -1,0 +1,275 @@
+/* ==========================================================================
+   NAVBAR APLIKASI (Varian Pasca-Login)
+   Berbagi token persis dengan Navbar Publik (Pola 0 di patterns.css):
+   - Tinggi bar: min-height 64px
+   - Radius: var(--radius-pill, 9999px)
+   - Warna: --navy (#1F2A44), teks #ffffff, pill aktif putih/--navy
+   - Font: --font-judul (Montserrat) & --font-isi (Poppins)
+   ========================================================================== */
+
+.app-navbar-wrapper {
+  position: sticky !important;
+  top: 14px !important;
+  z-index: 1030 !important;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 clamp(16px, 4vw, 48px) !important;
+  margin-bottom: 16px;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  pointer-events: none;
+}
+
+.app-navbar-row {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(calc(100% - 16px), 1200px);
+}
+
+.app-navbar-capsule {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+  min-height: 64px;
+  padding: 8px 16px 8px 20px;
+  border-radius: var(--radius-pill, 9999px);
+  background-color: rgba(31, 42, 68, 0.94);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.16), 0 2px 6px rgba(15, 23, 42, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.app-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  text-decoration: none;
+  flex: none;
+  white-space: nowrap;
+  color: #ffffff !important;
+}
+
+.app-navbar-logo-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.app-navbar-logo-circle img {
+  width: 25px;
+  height: 25px;
+  margin: 0;
+  object-fit: contain;
+}
+
+.app-navbar-brand-name {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+/* Navigasi Desktop (>= 1100px) */
+.app-navbar-nav {
+  display: none;
+  align-items: center;
+  flex: 1;
+  justify-content: flex-end;
+  min-width: 0;
+  background: transparent !important;
+  position: static !important;
+  border: none !important;
+}
+
+.app-navbar-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.app-navbar-links li {
+  margin: 0;
+}
+
+.app-navbar-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: none !important;
+  border-radius: var(--radius-pill, 9999px);
+  font-family: var(--font-isi, "Poppins", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9) !important;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.app-navbar-link:hover {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff !important;
+}
+
+.app-navbar-link[aria-current="page"],
+.app-navbar-link.active {
+  background-color: #ffffff;
+  color: var(--navy, #1F2A44) !important;
+  font-weight: 600;
+}
+
+.app-navbar-link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+/* Pill Keluar (Jembatan kembali ke Profil Publik) */
+.app-navbar-exit-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 20px;
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--biru, #1d4ed8);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #ffffff !important;
+  font-family: var(--font-isi, "Poppins", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 8px 20px rgba(29, 78, 216, 0.25);
+  transition: background-color 0.15s ease;
+}
+
+.app-navbar-exit-pill:hover {
+  background-color: var(--biru-tua, #1e40af);
+  color: #ffffff !important;
+}
+
+.app-navbar-exit-pill:focus-visible {
+  outline: 2px solid var(--biru, #1d4ed8);
+  outline-offset: 2px;
+}
+
+/* Menu Mobile Murni CSS (< 1100px) */
+.app-navbar-mobile-details {
+  position: relative;
+}
+
+.app-navbar-hamburger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: var(--radius-pill, 9999px);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  font-family: var(--font-isi, "Poppins", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+
+.app-navbar-hamburger::-webkit-details-marker {
+  display: none;
+}
+
+.app-navbar-mobile-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: min(86vw, 320px);
+  padding: 16px;
+  border-radius: var(--radius-panel, 24px);
+  background-color: rgba(31, 42, 68, 0.98);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 16px 36px rgba(15, 23, 42, 0.28);
+  z-index: 1040;
+}
+
+.app-navbar-mobile-links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-navbar-mobile-links li {
+  margin: 0;
+}
+
+.app-navbar-mobile-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius-pill, 9999px);
+  color: #ffffff !important;
+  font-family: var(--font-isi, "Poppins", sans-serif);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+  text-align: center;
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+.app-navbar-mobile-link:hover {
+  background-color: rgba(255, 255, 255, 0.16);
+}
+
+.app-navbar-mobile-link[aria-current="page"],
+.app-navbar-mobile-link.active {
+  background-color: #ffffff;
+  color: var(--navy, #1F2A44) !important;
+  font-weight: 600;
+}
+
+@media (max-width: 599px) {
+  .app-navbar-exit-pill {
+    padding: 0 14px;
+    font-size: 0.8125rem;
+  }
+}
+
+@media (min-width: 1100px) {
+  .app-navbar-nav {
+    display: flex;
+  }
+
+  .app-navbar-mobile-details {
+    display: none;
+  }
+}
