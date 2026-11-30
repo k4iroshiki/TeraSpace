@@ -4,10 +4,7 @@
   "description": "Proyek Kelompok 4 (NoBugNoCry), Golongan C, D4 Teknik Informatika, Jurusan Teknologi Informasi, Politeknik Negeri Jember. Mata kuliah Workshop Desain Aplikasi (TIF110809), BKPM Minggu 11.",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "dev": "nodemon server/app.js",
-    "start": "node server/app.js",
-    "seed": "node server/seed.js"
+    "test": "node --check assets/js/storage.js && node --check assets/js/booking-flow.js && node --check assets/js/payment-flow.js && node --check assets/js/history-flow.js && node --check assets/js/components/app-shell.js"
   },
   "repository": {
     "type": "git",
