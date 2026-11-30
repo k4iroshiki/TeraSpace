@@ -12,9 +12,56 @@
     <link rel="stylesheet" href="assets/css/components/status.css" />
     <link rel="stylesheet" href="assets/css/components/table.css" />
     <link rel="stylesheet" href="assets/css/reservasi.css" />
+    <link rel="stylesheet" href="assets/css/components/app-navbar.css" />
   </head>
   <body class="dash-body">
-    <header class="dash-header">
+    <header class="app-navbar-wrapper">
+      <div class="app-navbar-row">
+        <div class="app-navbar-capsule">
+          <a class="app-navbar-brand" href="dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
+            <div class="app-navbar-logo-circle">
+              <img src="assets/images/logo.png" alt="Logo Teras JTI Polije" width="26" height="26" />
+            </div>
+            <span class="app-navbar-brand-name">TeraSpace</span>
+          </a>
+
+          <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
+            <ul class="app-navbar-links">
+              <li><a class="app-navbar-link" href="dashboard.html">Beranda</a></li>
+              <li><a class="app-navbar-link" href="detail-tempat.html">Detail</a></li>
+              <li><a class="app-navbar-link" href="ketersediaan.html">Ketersediaan</a></li>
+              <li><a class="app-navbar-link active" aria-current="page" href="reservasi.html">Reservasi</a></li>
+              <li><a class="app-navbar-link" href="pembayaran.html">Pembayaran</a></li>
+              <li><a class="app-navbar-link" href="hasil-reservasi.html">Tiket</a></li>
+              <li><a class="app-navbar-link" href="riwayat.html">Riwayat</a></li>
+              <li><a class="app-navbar-link" href="profil.html">Profil</a></li>
+            </ul>
+          </nav>
+
+          <details class="app-navbar-mobile-details">
+            <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
+            <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
+              <ul class="app-navbar-mobile-links">
+                <li><a class="app-navbar-mobile-link" href="dashboard.html">Beranda</a></li>
+                <li><a class="app-navbar-mobile-link" href="detail-tempat.html">Detail</a></li>
+                <li><a class="app-navbar-mobile-link" href="ketersediaan.html">Ketersediaan</a></li>
+                <li><a class="app-navbar-mobile-link active" aria-current="page" href="reservasi.html">Reservasi</a></li>
+                <li><a class="app-navbar-mobile-link" href="pembayaran.html">Pembayaran</a></li>
+                <li><a class="app-navbar-mobile-link" href="hasil-reservasi.html">Tiket</a></li>
+                <li><a class="app-navbar-mobile-link" href="riwayat.html">Riwayat</a></li>
+                <li><a class="app-navbar-mobile-link" href="profil.html">Profil</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+
+        <a href="index.html" class="app-navbar-exit-pill" aria-label="Keluar ke halaman profil publik">
+          Keluar
+        </a>
+      </div>
+    </header>
+
+    <main class="dash-main">
       <div class="dash-header-inner">
         <div class="dash-header-left">
           <a href="ketersediaan.html" class="dash-back-link">Kembali</a>
@@ -25,7 +72,7 @@
         </div>
         <div class="dash-header-right">
           <a
-            href="#contoh-tampilan"
+            href="riwayat.html"
             class="dash-notif-link"
             aria-label="Notifikasi Status Reservasi"
             title="Notifikasi Status Reservasi"
@@ -48,17 +95,6 @@
           </a>
         </div>
       </div>
-    </header>
-
-    <nav class="dash-nav" aria-label="Navigasi Utama">
-      <ul>
-        <li><a href="dashboard.html" aria-current="page">Beranda</a></li>
-        <li><a href="riwayat.html">Riwayat</a></li>
-        <li><a href="profil.html">Profil</a></li>
-      </ul>
-    </nav>
-
-    <main class="dash-main">
       <div class="dash-grid">
         <!-- Kartu Tempat Terpilih (Kolom Kiri) -->
         <section class="dash-card dash-place" aria-labelledby="judul-tempat">
@@ -199,12 +235,6 @@
               <button type="submit" class="dash-btn-full">
                 Kirim Reservasi
               </button>
-              <a
-                href="hasil-reservasi.html"
-                class="tombol tombol-sekunder dash-btn-full"
-              >
-                Kirim (Simulasi Gratis)
-              </a>
             </div>
           </form>
         </section>
@@ -273,58 +303,6 @@
             </a>
           </div>
         </aside>
-
-        <!-- Contoh Tampilan (Section Terpisah) -->
-        <section
-          class="dash-card dash-examples-card"
-          id="contoh-tampilan"
-          aria-labelledby="judul-contoh"
-        >
-          <div class="dash-card-header">
-            <h2 id="judul-contoh">Contoh Tampilan</h2>
-          </div>
-
-          <div class="dash-examples">
-            <div class="dash-example-item">
-              <h3>Tempat Berbayar</h3>
-              <div class="banner banner-menunggu">
-                <p>
-                  <strong>Tempat Berbayar: DP Rp 50.000</strong> - Status:
-                  Menunggu Pembayaran
-                </p>
-                <p>
-                  Silakan lanjutkan pembayaran uang muka untuk mengonfirmasi
-                  reservasi Aula Mini Anda.
-                </p>
-              </div>
-              <a href="pembayaran.html" class="dash-inline-link">
-                Pembayaran DP
-              </a>
-            </div>
-
-            <div class="dash-example-item">
-              <h3>Validasi Kosong</h3>
-              <div class="banner banner-gagal">
-                <p><strong>Jumlah orang tidak boleh kosong</strong></p>
-                <p>Pastikan Anda memilih jumlah peserta terlebih dahulu.</p>
-              </div>
-            </div>
-
-            <div class="dash-example-item">
-              <h3>Jadwal Bentrok</h3>
-              <div class="banner banner-gagal">
-                <p>
-                  <strong>Jadwal Bentrok</strong> - Maaf, slot tersebut sudah
-                  dipesan orang lain.
-                </p>
-                <p>Silakan pilih jam lain yang masih tersedia.</p>
-              </div>
-              <a href="ketersediaan.html" class="dash-inline-link">
-                Pilih Jadwal Lain
-              </a>
-            </div>
-          </div>
-        </section>
       </div>
     </main>
 

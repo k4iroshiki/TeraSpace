@@ -29,50 +29,57 @@
          POLA 0: NAVBAR KAPSUL GELAP MELAYANG (Floating Dark Capsule)
          ==================================================================== -->
     <header class="pola-navbar-wrapper">
-      <div class="pola-navbar-capsule">
-        <!-- 1. Brand Kiri -->
-        <a class="pola-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
-          <div class="pola-navbar-logo-circle">
-            <img
-              src="assets/images/logo.png"
-              alt="Logo Teras JTI Polije"
-              width="26"
-              height="26"
-            />
+      <div class="pola-navbar-row">
+        <div class="pola-navbar-capsule">
+          <!-- 1. Brand Kiri -->
+          <a class="pola-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
+            <div class="pola-navbar-logo-circle">
+              <img
+                src="assets/images/logo.png"
+                alt="Logo Teras JTI Polije"
+                width="26"
+                height="26"
+              />
+            </div>
+            <span class="pola-navbar-brand-name">TeraSpace</span>
+          </a>
+
+          <!-- 2. Menu Navigasi Tengah (Desktop >= 1200px) -->
+          <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Utama">
+            <ul class="pola-navbar-links">
+              <li><a class="pola-navbar-link active" aria-current="page" href="#beranda">Beranda</a></li>
+              <li><a class="pola-navbar-link" href="#tentang">Tentang</a></li>
+              <li><a class="pola-navbar-link" href="#fasilitas">Fasilitas</a></li>
+              <li><a class="pola-navbar-link" href="#galeri">Galeri</a></li>
+              <li><a class="pola-navbar-link" href="#alur">Alur</a></li>
+              <li><a class="pola-navbar-link" href="#jadwal">Jadwal</a></li>
+              <li><a class="pola-navbar-link" href="#faq">FAQ</a></li>
+              <li><a class="pola-navbar-link" href="#kontak">Kontak</a></li>
+            </ul>
+          </nav>
+
+          <!-- 3. Aksi Kanan: Hamburger (Mobile < 1200px) -->
+          <div class="pola-navbar-actions d-xl-none">
+            <button
+              class="pola-navbar-hamburger"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navMobilePanel"
+              aria-controls="navMobilePanel"
+              aria-expanded="false"
+              aria-label="Buka menu navigasi"
+            >
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
           </div>
-          <span class="pola-navbar-brand-name">TeraSpace</span>
-        </a>
-
-        <!-- 2. Menu Navigasi Tengah (Desktop >= 1200px) -->
-        <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Utama">
-          <ul class="pola-navbar-links">
-            <li><a class="pola-navbar-link active" aria-current="page" href="#beranda">Beranda</a></li>
-            <li><a class="pola-navbar-link" href="#tentang">Tentang</a></li>
-            <li><a class="pola-navbar-link" href="#fasilitas">Fasilitas</a></li>
-            <li><a class="pola-navbar-link" href="#galeri">Galeri</a></li>
-            <li><a class="pola-navbar-link" href="#alur">Alur</a></li>
-            <li><a class="pola-navbar-link" href="#jadwal">Jadwal</a></li>
-            <li><a class="pola-navbar-link" href="#faq">FAQ</a></li>
-            <li><a class="pola-navbar-link" href="#kontak">Kontak</a></li>
-          </ul>
-        </nav>
-
-        <!-- 3. Aksi Kanan (Hamburger Mobile < 1200px) -->
-        <div class="pola-navbar-actions d-xl-none">
-          <button
-            class="pola-navbar-hamburger"
-            type="button"
-            data-bs-toggle="collapse"
-            data-bs-target="#navMobilePanel"
-            aria-controls="navMobilePanel"
-            aria-expanded="false"
-            aria-label="Buka menu navigasi"
-          >
-            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
-          </button>
         </div>
+
+        <!-- Pill Masuk — DI LUAR kapsul, sejajar di kanan, tidak mengganggu menu -->
+        <a href="login.html" class="btn-pill btn-pill-accent pola-navbar-login-pill" aria-label="Masuk ke akun mahasiswa">
+          Masuk
+        </a>
       </div>
 
       <!-- Panel Drawer Navigasi Mobile (< 1200px) Membulat Radius 24px -->
@@ -86,6 +93,7 @@
           <li><a class="pola-navbar-mobile-link" href="#jadwal">Jadwal</a></li>
           <li><a class="pola-navbar-mobile-link" href="#faq">FAQ</a></li>
           <li><a class="pola-navbar-mobile-link" href="#kontak">Kontak</a></li>
+          <li><a class="pola-navbar-mobile-link pola-navbar-mobile-login" href="login.html">Masuk</a></li>
         </ul>
       </nav>
     </header>
