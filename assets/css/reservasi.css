@@ -13,11 +13,12 @@
 
 .dash-header-inner {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
   max-width: 1120px;
-  margin: 0 auto;
+  margin: 0 auto 16px;
 }
 
 .dash-header-left {
@@ -149,7 +150,6 @@
 
 body.dash-body {
   background-color: var(--latar);
-  padding-bottom: 64px;
 }
 
 /* Main Container (Mobile-First 1 Kolom) */

@@ -235,7 +235,8 @@ main .kembali::before {
   content: "\2190";
 }
 
-main > section {
+main > section,
+main > form > section {
   margin-bottom: 16px;
   padding: 24px;
   background: var(--kartu);
@@ -243,7 +244,8 @@ main > section {
   border-radius: var(--radius-besar);
 }
 
-main > section > :last-child {
+main > section > :last-child,
+main > form > section > :last-child {
   margin-bottom: 0;
 }
 
