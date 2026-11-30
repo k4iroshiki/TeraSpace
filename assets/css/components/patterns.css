@@ -72,7 +72,7 @@ body.page-profil main > section:has(> article) {
   display: block !important;
 }
 
-body.page-profil footer {
+body.page-profil footer:not(.pola-footer) {
   padding: 0 !important;
   background: transparent !important;
   border: none !important;
