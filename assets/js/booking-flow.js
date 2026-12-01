@@ -155,6 +155,7 @@ async function tampilFormulir(root) {
   const tempat = await getTempatById(params.get("tempat"));
   const tanggal = params.get("tanggal"); const mulai = params.get("mulai"); const selesai = params.get("selesai");
   if (!tempat || !tanggal || !mulai || !selesai) return tampilkanMasalah(root, "Pilih tempat dan slot dari halaman ketersediaan terlebih dahulu.");
+  if (tanggal < tanggalWibHariIni()) return tampilkanMasalah(root, `Jadwal yang dipilih (${tanggal}) sudah lampau. Silakan pilih jadwal baru dari halaman ketersediaan.`);
   root.innerHTML = `<a class="kembali-link" href="ketersediaan.html?tempat=${encodeURIComponent(tempat.id)}&tanggal=${tanggal}">Kembali ke Slot</a>
     <section class="dash-card dash-form"><h1>Formulir Reservasi</h1><p>Data hanya disimpan di perangkat browser ini.</p><div id="form-status" role="status" aria-live="polite"></div>
     <dl><dt>Tempat</dt><dd>${aman(tempat.nama)}</dd><dt>Jadwal</dt><dd>${tanggal} · ${mulai}–${selesai} WIB</dd><dt>Biaya</dt><dd>${infoBiaya(tempat)}</dd></dl>

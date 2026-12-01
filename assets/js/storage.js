@@ -72,7 +72,7 @@ function validasiDataReservasi(data, tempat) {
   if (!nama || nama.length > 80) throw new Error("Nama lengkap wajib diisi dan maksimal 80 karakter.");
   if (!kontak || kontak.length > 120) throw new Error("Email atau nomor WhatsApp wajib diisi dengan benar.");
   if (!agenda || agenda.length > 300) throw new Error("Keperluan wajib diisi dan maksimal 300 karakter.");
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.tanggal) || data.tanggal < tanggalWibHariIni()) throw new Error("Tanggal reservasi tidak boleh lampau.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data.tanggal) || data.tanggal < tanggalWibHariIni()) throw new Error(`Tanggal reservasi tidak boleh lampau. Pilih tanggal mulai ${tanggalWibHariIni()} atau sesudahnya.`);
   if (!aturan) throw new Error("Teras JTI tutup pada hari Minggu.");
   if (!Number.isInteger(jumlah) || jumlah < 1 || jumlah > tempat.kapasitas) throw new Error(`Jumlah orang harus 1 sampai ${tempat.kapasitas}.`);
   if (waktuWib(data.tanggal, data.selesai) <= waktuWib(data.tanggal, data.mulai)
