@@ -72,7 +72,7 @@ body.page-profil main > section:has(> article) {
   display: block !important;
 }
 
-body.page-profil footer {
+body.page-profil footer:not(.pola-footer) {
   padding: 0 !important;
   background: transparent !important;
   border: none !important;
@@ -211,6 +211,21 @@ body.page-profil footer {
   color: var(--navy-hover, #151D30);
 }
 
+/* Varian Aksen Kuning (mencolok) — dipakai untuk pill Login di navbar.
+   Latar --kuning (#f59e0b), teks navy gelap agar kontras tinggi. */
+.btn-pill-accent {
+  background-color: var(--kuning, #f59e0b);
+  color: var(--navy, #1F2A44);
+  border-color: var(--kuning, #f59e0b);
+}
+
+.btn-pill-accent:hover {
+  background-color: var(--kuning-muda, #f9d130);
+  border-color: var(--kuning-muda, #f9d130);
+  color: var(--navy-hover, #151D30);
+  transform: translateY(-1px);
+}
+
 /* --------------------------------------------------------------------------
    POLA 0: NAVBAR KAPSUL GELAP MELAYANG (Floating Dark Capsule)
    Radius penuh (999px), tinggi ±56-64px, latar navy gelap, melayang di tengah
@@ -232,12 +247,21 @@ body.page-profil footer {
   box-shadow: none !important;
 }
 
+/* Baris pembungkus: kapsul navbar + pill Masuk sejajar horizontal */
+.pola-navbar-row {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(calc(100% - 32px), 1200px);
+}
+
 .pola-navbar-capsule {
   pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  width: min(calc(100% - 32px), 1200px);
+  flex: 1;
   min-height: 64px;
   padding: 8px 24px 8px 20px;
   border-radius: var(--radius-pill, 9999px);
@@ -394,6 +418,27 @@ body.page-profil footer {
   gap: 12px;
   padding-left: 8px;
   flex: none;
+}
+
+/* Pill Masuk di luar kapsul navbar — ukuran standar .btn-pill (44px),
+   sejajar vertikal dengan tengah kapsul */
+.pola-navbar-login-pill {
+  flex: none;
+}
+
+/* Tautan Masuk di drawer mobile — aksen kuning */
+.pola-navbar-mobile-login {
+  background-color: var(--kuning, #f59e0b);
+  color: var(--navy, #1F2A44) !important;
+  font-weight: 700;
+  margin-top: 8px;
+  border: 1px solid transparent;
+}
+
+.pola-navbar-mobile-login:hover,
+.pola-navbar-mobile-login.active {
+  background-color: var(--kuning-muda, #f9d130);
+  color: var(--navy-hover, #151D30) !important;
 }
 
 /* Tombol Hamburger (< 1200px) */

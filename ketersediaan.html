@@ -12,55 +12,75 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/page-layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
     <link rel="stylesheet" href="assets/css/components/status.css" />
     <link rel="stylesheet" href="assets/css/components/table.css" />
+    <link rel="stylesheet" href="assets/css/components/app-navbar.css" />
   </head>
   <body>
-    <!-- Topbar Header -->
-    <header class="topbar">
-      <div class="topbar-kiri">
-        <a href="index.html" class="brand" title="Kembali ke Profil Utama">
-          <img
-            src="assets/images/logo.png"
-            alt="Logo Teras JTI"
-            class="logo-img"
-          />
-          <span class="brand-title">Teras JTI</span>
-        </a>
+    <header class="app-navbar-wrapper">
+      <div class="app-navbar-row">
+        <div class="app-navbar-capsule">
+          <a class="app-navbar-brand" href="dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
+            <div class="app-navbar-logo-circle">
+              <img src="assets/images/Teras-JTI-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
+            </div>
+            <span class="app-navbar-brand-name">TeraSpace</span>
+          </a>
 
-        <nav class="nav-utama" aria-label="Navigasi Utama">
-          <a href="index.html" class="nav-link">Profil Utama</a>
-          <a href="dashboard.html" class="nav-link active">Reservasi</a>
-          <a href="riwayat.html" class="nav-link">Riwayat</a>
-          <a href="profil.html" class="nav-link">Akun</a>
-        </nav>
-      </div>
+          <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
+            <ul class="app-navbar-links">
+              <li><a class="app-navbar-link" href="dashboard.html">Beranda</a></li>
+              <li><a class="app-navbar-link" href="detail-tempat.html">Detail</a></li>
+              <li><a class="app-navbar-link active" aria-current="page" href="ketersediaan.html">Ketersediaan</a></li>
 
-      <div class="topbar-kanan">
-        <a href="profil.html" class="user-info text-decoration-none">
-          <span class="user-avatar" id="topbar-avatar">FA</span>
-          <span class="user-name" id="topbar-username">Farrel Ananta</span>
+              <li><a class="app-navbar-link" href="pembayaran.html">Pembayaran</a></li>
+              <li><a class="app-navbar-link" href="hasil-reservasi.html">Tiket</a></li>
+              <li><a class="app-navbar-link" href="riwayat.html">Riwayat</a></li>
+              <li><a class="app-navbar-link" href="profil.html">Profil</a></li>
+            </ul>
+          </nav>
+
+          <details class="app-navbar-mobile-details">
+            <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
+            <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
+              <ul class="app-navbar-mobile-links">
+                <li><a class="app-navbar-mobile-link" href="dashboard.html">Beranda</a></li>
+                <li><a class="app-navbar-mobile-link" href="detail-tempat.html">Detail</a></li>
+                <li><a class="app-navbar-mobile-link active" aria-current="page" href="ketersediaan.html">Ketersediaan</a></li>
+                <li><a class="app-navbar-mobile-link" href="reservasi.html">Reservasi</a></li>
+                <li><a class="app-navbar-mobile-link" href="pembayaran.html">Pembayaran</a></li>
+                <li><a class="app-navbar-mobile-link" href="hasil-reservasi.html">Tiket</a></li>
+                <li><a class="app-navbar-mobile-link" href="riwayat.html">Riwayat</a></li>
+                <li><a class="app-navbar-mobile-link" href="profil.html">Profil</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+
+        <a href="index.html" class="app-navbar-exit-pill" aria-label="Keluar ke halaman profil publik">
+          Keluar
         </a>
       </div>
     </header>
 
-    <main>
-      <p><a class="kembali" href="detail-tempat.html">Kembali ke Detail Tempat</a></p>
+    <main class="page-main" data-booking-page="ketersediaan">
+      <a class="kembali-link" href="detail-tempat.html">Kembali ke Detail Tempat</a>
 
-      <section>
-        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
-          <div>
-            <h2 class="m-0">Ketersediaan Slot &middot; Ruang Diskusi</h2>
-            <p class="text-muted small m-0">Pilih tanggal dan slot jam yang masih berstatus kosong.</p>
+      <div class="slot-section">
+        <div class="page-header">
+          <div class="page-header-left">
+            <h1 class="page-heading">Ketersediaan Slot &middot; Ruang Diskusi</h1>
+            <p class="page-subheading">Pilih tanggal dan slot jam yang masih berstatus kosong.</p>
           </div>
-          <span class="badge bg-success-subtle text-success border px-2 py-1">Ruangan Gratis</span>
+          <span class="label label-gratis">Ruangan Gratis</span>
         </div>
 
         <form action="reservasi.html" method="get">
-          <div class="row g-3 mb-4">
+          <div class="row g-3 mb-3">
             <div class="col-sm-6">
               <label for="tanggal" class="form-label fw-medium">Pilih Tanggal</label>
               <input type="date" id="tanggal" name="tanggal" class="form-control" value="2026-11-23" />
@@ -71,7 +91,7 @@
             </div>
           </div>
 
-          <h3 class="fs-6 fw-bold mb-2">Tabel Slot Jam Tersedia</h3>
+          <h2 class="fs-6 fw-bold mb-2">Tabel Slot Jam Tersedia</h2>
           <div class="table-responsive">
             <table class="table table-bordered align-middle">
               <caption>
@@ -145,23 +165,23 @@
             </table>
           </div>
 
-          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-4 pt-3 border-top">
-            <span class="text-muted small">&#9432; Slot yang dipilih akan ditahan selama proses reservasi.</span>
+          <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mt-3 pt-3 border-top">
+            <span class="text-muted small">Slot yang dipilih akan ditahan selama proses reservasi.</span>
             <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">
               Lanjut ke Formulir Reservasi &rarr;
             </button>
           </div>
         </form>
-      </section>
+      </div>
     </main>
 
     <footer>
       <p>&copy; 2026 Teras JTI - Politeknik Negeri Jember &middot; Kelompok 4 (NoBugNoCry)</p>
-      <p class="small text-muted">Seluruh data pada halaman ini adalah simulasi untuk keperluan evaluasi praktikum.</p>
     </footer>
 
     <!-- Bootstrap 5 JS & Custom JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/components/app-shell.js"></script>
+    <script type="module" src="assets/js/booking-flow.js"></script>
   </body>
 </html>

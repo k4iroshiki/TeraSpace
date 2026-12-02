@@ -12,143 +12,166 @@
     <!-- Custom CSS -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/page-layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
     <link rel="stylesheet" href="assets/css/components/status.css" />
     <link rel="stylesheet" href="assets/css/components/table.css" />
+    <link rel="stylesheet" href="assets/css/components/app-navbar.css" />
   </head>
   <body>
-    <!-- Topbar Header -->
-    <header class="topbar">
-      <div class="topbar-kiri">
-        <a href="index.html" class="brand" title="Kembali ke Profil Utama">
-          <img
-            src="assets/images/logo.png"
-            alt="Logo Teras JTI"
-            class="logo-img"
-          />
-          <span class="brand-title">Teras JTI</span>
-        </a>
+    <header class="app-navbar-wrapper">
+      <div class="app-navbar-row">
+        <div class="app-navbar-capsule">
+          <a class="app-navbar-brand" href="dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
+            <div class="app-navbar-logo-circle">
+              <img src="assets/images/Teras-JTI-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
+            </div>
+            <span class="app-navbar-brand-name">TeraSpace</span>
+          </a>
 
-        <nav class="nav-utama" aria-label="Navigasi Utama">
-          <a href="index.html" class="nav-link">Profil Utama</a>
-          <a href="dashboard.html" class="nav-link active">Reservasi</a>
-          <a href="riwayat.html" class="nav-link">Riwayat</a>
-          <a href="profil.html" class="nav-link">Akun</a>
-        </nav>
-      </div>
+          <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
+            <ul class="app-navbar-links">
+              <li><a class="app-navbar-link" href="dashboard.html">Beranda</a></li>
+              <li><a class="app-navbar-link" href="detail-tempat.html">Detail</a></li>
+              <li><a class="app-navbar-link" href="ketersediaan.html">Ketersediaan</a></li>
 
-      <div class="topbar-kanan">
-        <a href="profil.html" class="user-info text-decoration-none">
-          <span class="user-avatar" id="topbar-avatar">FA</span>
-          <span class="user-name" id="topbar-username">Farrel Ananta</span>
+              <li><a class="app-navbar-link active" aria-current="page" href="pembayaran.html">Pembayaran</a></li>
+              <li><a class="app-navbar-link" href="hasil-reservasi.html">Tiket</a></li>
+              <li><a class="app-navbar-link" href="riwayat.html">Riwayat</a></li>
+              <li><a class="app-navbar-link" href="profil.html">Profil</a></li>
+            </ul>
+          </nav>
+
+          <details class="app-navbar-mobile-details">
+            <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
+            <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
+              <ul class="app-navbar-mobile-links">
+                <li><a class="app-navbar-mobile-link" href="dashboard.html">Beranda</a></li>
+                <li><a class="app-navbar-mobile-link" href="detail-tempat.html">Detail</a></li>
+                <li><a class="app-navbar-mobile-link" href="ketersediaan.html">Ketersediaan</a></li>
+                <li><a class="app-navbar-mobile-link" href="reservasi.html">Reservasi</a></li>
+                <li><a class="app-navbar-mobile-link active" aria-current="page" href="pembayaran.html">Pembayaran</a></li>
+                <li><a class="app-navbar-mobile-link" href="hasil-reservasi.html">Tiket</a></li>
+                <li><a class="app-navbar-mobile-link" href="riwayat.html">Riwayat</a></li>
+                <li><a class="app-navbar-mobile-link" href="profil.html">Profil</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+
+        <a href="index.html" class="app-navbar-exit-pill" aria-label="Keluar ke halaman profil publik">
+          Keluar
         </a>
       </div>
     </header>
 
-    <main>
-      <p><a class="kembali" href="reservasi.html">Kembali ke Formulir</a></p>
+    <main class="page-main" data-payment-page="pembayaran">
+      <a class="kembali-link" href="reservasi.html">Kembali ke Formulir</a>
 
-      <!-- Countdown Timer Box -->
-      <section class="border-warning bg-warning-subtle text-warning-emphasis">
-        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
-          <div>
-            <h2 class="fs-5 m-0 fw-bold">&#9200; Batas Waktu Pembayaran Uang Muka (DP)</h2>
-            <p class="m-0 small">Selesaikan pembayaran sebelum batas waktu berakhir agar jadwal tidak dibatalkan otomatis.</p>
-          </div>
-          <div class="p-2 px-3 bg-white border rounded shadow-sm">
-            <span class="small text-muted d-block">Sisa Waktu:</span>
-            <strong class="fs-4 text-danger font-monospace" id="countdown-timer">23:59:41</strong>
-          </div>
+      <div class="page-header">
+        <h1 class="page-heading">Pembayaran DP</h1>
+      </div>
+
+      <!-- Countdown Timer -->
+      <div class="bayar-timer">
+        <div class="bayar-timer-text">
+          <h2>Batas Waktu Pembayaran Uang Muka (DP)</h2>
+          <p>Selesaikan pembayaran sebelum batas waktu berakhir agar jadwal tidak dibatalkan otomatis.</p>
         </div>
-      </section>
+        <div class="bayar-timer-countdown">
+          <small>Sisa Waktu:</small>
+          <strong id="countdown-timer">23:59:41</strong>
+        </div>
+      </div>
 
       <form id="form-pembayaran" action="hasil-reservasi.html" method="get">
         <!-- Rincian Biaya -->
-        <section>
+        <div class="section-card">
           <h2>Rincian Biaya Reservasi</h2>
-          <table class="table table-bordered align-middle m-0">
-            <caption>
-              Rincian Biaya Reservasi Aula Mini &middot; Kelompok 4
-            </caption>
-            <thead class="table-light">
-              <tr>
-                <th scope="col">Keterangan Item</th>
-                <th scope="col">Nominal</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td>Sewa Aula Mini (3 Jam Acara)</td>
-                <td>Rp 150.000</td>
-              </tr>
-              <tr>
-                <td class="text-primary fw-medium">Uang Muka / DP Wajib (Tahan Jadwal)</td>
-                <td class="text-primary fw-bold">Rp 50.000</td>
-              </tr>
-              <tr>
-                <td>Pelunasan (Dibayarkan di Tempat saat Kegiatan)</td>
-                <td>Rp 100.000</td>
-              </tr>
-            </tbody>
-            <tfoot class="table-primary">
-              <tr>
-                <td class="fw-bold">Total Pembayaran Sekarang (DP)</td>
-                <td class="fw-bold fs-5 text-primary">Rp 50.000</td>
-              </tr>
-            </tfoot>
-          </table>
-        </section>
+          <div class="table-responsive">
+            <table class="table table-bordered align-middle m-0">
+              <caption>
+                Rincian Biaya Reservasi Aula Mini &middot; Kelompok 4
+              </caption>
+              <thead class="table-light">
+                <tr>
+                  <th scope="col">Keterangan Item</th>
+                  <th scope="col">Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Sewa Aula Mini (3 Jam Acara)</td>
+                  <td>Rp 150.000</td>
+                </tr>
+                <tr>
+                  <td class="text-primary fw-medium">Uang Muka / DP Wajib (Tahan Jadwal)</td>
+                  <td class="text-primary fw-bold">Rp 50.000</td>
+                </tr>
+                <tr>
+                  <td>Pelunasan (Dibayarkan di Tempat saat Kegiatan)</td>
+                  <td>Rp 100.000</td>
+                </tr>
+              </tbody>
+              <tfoot class="table-primary">
+                <tr>
+                  <td class="fw-bold">Total Pembayaran Sekarang (DP)</td>
+                  <td class="fw-bold fs-5 text-primary">Rp 50.000</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
 
         <!-- Pilihan Metode Pembayaran -->
-        <section>
+        <div class="section-card">
           <h2>Pilih Metode Pembayaran</h2>
-          <div class="d-flex flex-column gap-2 mb-3">
-            <div class="p-3 border rounded bg-white d-flex align-items-center gap-3">
-              <input
-                type="radio"
-                id="metode-qris"
-                name="metode"
-                value="qris"
-                checked
-              />
-              <label for="metode-qris" class="m-0 flex-grow-1">
-                <strong>QRIS Instan (GoPay, OVO, ShopeePay, Dana, Mobile Banking)</strong><br />
-                <span class="text-muted small">Konfirmasi otomatis tanpa biaya admin tambahan.</span>
-              </label>
-            </div>
 
-            <div class="p-3 border rounded bg-white d-flex align-items-center gap-3">
-              <input
-                type="radio"
-                id="metode-bank"
-                name="metode"
-                value="bank"
-              />
-              <label for="metode-bank" class="m-0 flex-grow-1">
-                <strong>Transfer Virtual Account Bank (BCA, Mandiri, BNI, BRI)</strong><br />
-                <span class="text-muted small">Nomor rekening virtual akan diterbitkan otomatis.</span>
-              </label>
+          <label class="metode-item">
+            <input
+              type="radio"
+              id="metode-qris"
+              name="metode"
+              value="qris"
+              checked
+            />
+            <div>
+              <strong>QRIS Instan (GoPay, OVO, ShopeePay, Dana, Mobile Banking)</strong><br />
+              <span class="text-muted small">Konfirmasi otomatis tanpa biaya admin tambahan.</span>
             </div>
-          </div>
+          </label>
 
-          <!-- Dummy QR Code Box -->
-          <div class="p-3 bg-light rounded border text-center my-3" id="qris-box">
+          <label class="metode-item">
+            <input
+              type="radio"
+              id="metode-bank"
+              name="metode"
+              value="bank"
+            />
+            <div>
+              <strong>Transfer Virtual Account Bank (BCA, Mandiri, BNI, BRI)</strong><br />
+              <span class="text-muted small">Nomor rekening virtual akan diterbitkan otomatis.</span>
+            </div>
+          </label>
+
+          <!-- QRIS Box Simulasi -->
+          <div class="qris-box" id="qris-box">
             <span class="text-muted small d-block mb-2">Pindai kode QRIS di bawah ini melalui aplikasi e-wallet Anda:</span>
             <div class="d-inline-block p-3 bg-white border rounded shadow-sm">
-              <div style="width: 140px; height: 140px; background: #e2e8f0; display: grid; place-items: center; margin: 0 auto;" class="rounded">
+              <div style="width: 120px; height: 120px; background: #e2e8f0; display: grid; place-items: center; margin: 0 auto;" class="rounded">
                 <span class="font-monospace text-muted small text-center px-2">[ SIMULASI QRIS TERAS JTI ]</span>
               </div>
               <strong class="d-block mt-2 small font-monospace">NMID: ID1029384756</strong>
             </div>
           </div>
-        </section>
+        </div>
 
         <!-- Bukti Pembayaran -->
-        <section>
+        <div class="section-card">
           <h2>Konfirmasi Bukti Transfer</h2>
-          <div class="form-group mb-2">
+          <div class="mb-2">
             <label for="bukti">Unggah Bukti Struk Pembayaran</label>
             <input
               type="file"
@@ -161,10 +184,10 @@
           </div>
           <small class="text-muted d-block mb-3">Format JPG atau PNG, ukuran maksimal 2 MB.</small>
 
-          <button type="submit" class="btn btn-primary w-100 py-3 fw-bold fs-6">
+          <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">
             Kirim Bukti &amp; Selesaikan Reservasi &rarr;
           </button>
-        </section>
+        </div>
       </form>
     </main>
 
@@ -175,6 +198,7 @@
 
     <!-- Bootstrap 5 JS & Custom JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/components/app-shell.js"></script>
+    <script type="module" src="assets/js/payment-flow.js"></script>
   </body>
 </html>

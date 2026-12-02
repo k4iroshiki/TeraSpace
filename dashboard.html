@@ -3,148 +3,300 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Katalog Reservasi - Teras JTI</title>
-    <!-- Bootstrap 5 CSS via CDN -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- Custom CSS -->
+    <title>Beranda - Teras JTI</title>
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
     <link rel="stylesheet" href="assets/css/components/card.css" />
     <link rel="stylesheet" href="assets/css/components/form.css" />
     <link rel="stylesheet" href="assets/css/components/status.css" />
-    <link rel="stylesheet" href="assets/css/components/table.css" />
+    <link rel="stylesheet" href="assets/css/katalog.css" />
+    <link rel="stylesheet" href="assets/css/components/app-navbar.css" />
   </head>
-  <body>
-    <!-- Topbar Header Area Reservasi -->
-    <header class="topbar">
-      <div class="topbar-kiri">
-        <a href="index.html" class="brand" title="Kembali ke Profil Utama">
-          <img
-            src="assets/images/logo.png"
-            alt="Logo Teras JTI"
-            class="logo-img"
-          />
-          <span class="brand-title">Teras JTI</span>
-        </a>
+  <body class="kat-body">
+    <header class="app-navbar-wrapper">
+      <div class="app-navbar-row">
+        <div class="app-navbar-capsule">
+          <a class="app-navbar-brand" href="dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
+            <div class="app-navbar-logo-circle">
+              <img src="assets/images/Teras-JTI-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
+            </div>
+            <span class="app-navbar-brand-name">TeraSpace</span>
+          </a>
 
-        <nav class="nav-utama" aria-label="Navigasi Utama">
-          <a href="index.html" class="nav-link">Profil Utama</a>
-          <a href="dashboard.html" class="nav-link active">Reservasi</a>
-          <a href="riwayat.html" class="nav-link">Riwayat</a>
-          <a href="profil.html" class="nav-link">Akun</a>
-        </nav>
-      </div>
+          <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
+            <ul class="app-navbar-links">
+              <li><a class="app-navbar-link active" aria-current="page" href="dashboard.html">Beranda</a></li>
+              <li><a class="app-navbar-link" href="detail-tempat.html">Detail</a></li>
+              <li><a class="app-navbar-link" href="ketersediaan.html">Ketersediaan</a></li>
 
-      <div class="topbar-kanan">
-        <a href="#" class="notif-btn" aria-label="Notifikasi" title="Notifikasi Reservasi">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="1.8"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
-          </svg>
-        </a>
+              <li><a class="app-navbar-link" href="pembayaran.html">Pembayaran</a></li>
+              <li><a class="app-navbar-link" href="hasil-reservasi.html">Tiket</a></li>
+              <li><a class="app-navbar-link" href="riwayat.html">Riwayat</a></li>
+              <li><a class="app-navbar-link" href="profil.html">Profil</a></li>
+            </ul>
+          </nav>
 
-        <a href="profil.html" class="user-info text-decoration-none">
-          <span class="user-avatar" id="topbar-avatar">FA</span>
-          <span class="user-name" id="topbar-username">Farrel Ananta</span>
+          <details class="app-navbar-mobile-details">
+            <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
+            <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
+              <ul class="app-navbar-mobile-links">
+                <li><a class="app-navbar-mobile-link active" aria-current="page" href="dashboard.html">Beranda</a></li>
+                <li><a class="app-navbar-mobile-link" href="detail-tempat.html">Detail</a></li>
+                <li><a class="app-navbar-mobile-link" href="ketersediaan.html">Ketersediaan</a></li>
+                <li><a class="app-navbar-mobile-link" href="reservasi.html">Reservasi</a></li>
+                <li><a class="app-navbar-mobile-link" href="pembayaran.html">Pembayaran</a></li>
+                <li><a class="app-navbar-mobile-link" href="hasil-reservasi.html">Tiket</a></li>
+                <li><a class="app-navbar-mobile-link" href="riwayat.html">Riwayat</a></li>
+                <li><a class="app-navbar-mobile-link" href="profil.html">Profil</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+
+        <a href="index.html" class="app-navbar-exit-pill" aria-label="Keluar ke halaman profil publik">
+          Keluar
         </a>
       </div>
     </header>
 
-    <main>
-      <!-- Breadcrumb Navigasi -->
-      <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb small">
-          <li class="breadcrumb-item"><a href="index.html" class="text-decoration-none">Profil Utama</a></li>
-          <li class="breadcrumb-item active" aria-current="page">Katalog Reservasi</li>
-        </ol>
-      </nav>
+    <main class="kat-main" data-booking-page="dashboard">
+      <!-- Hero Katalog -->
+      <section class="kat-hero" aria-labelledby="judul-halaman">
+        <div>
+          <p class="kat-breadcrumb">Beranda / Tempat</p>
+          <h1 id="judul-halaman" class="kat-hero-title">Tempat Tersedia</h1>
+          <p class="kat-hero-desc">
+            Co-working space JTI. Pesan tempat secara online, saring berdasarkan
+            biaya, kapasitas, dan fasilitas yang Anda butuhkan.
+          </p>
 
-      <!-- Search Section -->
-      <section>
-        <h2>Cari Tempat &amp; Ruangan</h2>
-        <form id="form-cari-tempat" onsubmit="event.preventDefault();">
-          <label for="cari">Ketik nama ruangan atau fasilitas yang dicari</label><br />
-          <input
-            type="search"
-            id="cari"
-            placeholder="Misal: Ruang Diskusi, Aula Mini..."
-          />
-          <button type="submit">Cari Ruangan</button>
-        </form>
-      </section>
-
-      <!-- Filter Section -->
-      <section>
-        <h2>Filter Kategori</h2>
-        <ul class="chip-list" id="filter-kategori">
-          <li><a href="#" class="chip-item active" data-filter="semua">Semua Tempat</a></li>
-          <li><a href="#" class="chip-item" data-filter="gratis">Gratis</a></li>
-          <li><a href="#" class="chip-item" data-filter="berbayar">Berbayar (DP)</a></li>
-        </ul>
-      </section>
-
-      <!-- Tempat Tersedia Section -->
-      <section>
-        <div class="d-flex justify-content-between align-items-center mb-3">
-          <h2 class="m-0">Daftar Tempat Tersedia</h2>
-          <span class="text-muted small">Update Status Realtime (Dummy)</span>
+          <form
+            class="kat-search-form"
+            action="dashboard.html"
+            method="get"
+          >
+            <div class="kat-search-field">
+              <label for="cari">Cari tempat atau ruangan</label>
+              <input
+                type="search"
+                id="cari"
+                name="cari"
+                placeholder="Misal: Ruang Diskusi, Aula Mini..."
+              />
+            </div>
+            <button type="submit">Cari Tempat</button>
+          </form>
         </div>
-
-        <article data-kategori="gratis">
-          <figure>
-            <img
-              src="assets/images/tempat.jpeg"
-              alt="Foto Ruang Diskusi Teras JTI"
-              width="320"
-              height="180"
-            />
-            <figcaption>Ruang Diskusi &middot; Gedung JTI Lantai 1</figcaption>
-          </figure>
-          <h3>Ruang Diskusi</h3>
-          <p><strong class="label label-gratis">GRATIS</strong></p>
-          <p>Kapasitas: 6 - 8 orang &middot; Dilengkapi Proyektor &amp; AC</p>
-          <p><a class="tombol" href="detail-tempat.html">Lihat Jadwal &amp; Reservasi</a></p>
-        </article>
-
-        <article data-kategori="berbayar">
-          <figure>
-            <img
-              src="assets/images/aulamini.webp"
-              alt="Foto Aula Mini Teras JTI"
-              width="320"
-              height="186"
-            />
-            <figcaption>Aula Mini &middot; Gedung JTI Lantai 1</figcaption>
-          </figure>
-          <h3>Aula Mini</h3>
-          <p><strong class="label label-dp">DP Rp 50.000</strong></p>
-          <p>Kapasitas: 15 - 20 orang &middot; Sound System &amp; Layar LCD</p>
-          <p><a class="tombol" href="detail-tempat.html">Lihat Jadwal &amp; Reservasi</a></p>
-        </article>
       </section>
+
+      <!-- Badan Halaman 2 Kolom: Sidebar Filter + Grid Tempat -->
+      <div class="kat-layout">
+        <aside class="kat-sidebar" aria-label="Filter Tempat">
+          <details class="kat-filter-details" open>
+            <summary>Filter</summary>
+
+            <form class="kat-filter-form" action="dashboard.html" method="get">
+              <fieldset class="kat-filter-group">
+                <legend>Biaya</legend>
+                <div class="kat-chip-group">
+                  <input
+                    type="radio"
+                    id="filter-semua"
+                    name="biaya"
+                    value="semua"
+                    class="kat-chip-radio"
+                    checked
+                  />
+                  <label for="filter-semua" class="kat-chip-label">
+                    Semua <span class="kat-count-pill">2</span>
+                  </label>
+
+                  <input
+                    type="radio"
+                    id="filter-gratis"
+                    name="biaya"
+                    value="gratis"
+                    class="kat-chip-radio"
+                  />
+                  <label for="filter-gratis" class="kat-chip-label">
+                    Gratis <span class="kat-count-pill">1</span>
+                  </label>
+
+                  <input
+                    type="radio"
+                    id="filter-berbayar"
+                    name="biaya"
+                    value="berbayar"
+                    class="kat-chip-radio"
+                  />
+                  <label for="filter-berbayar" class="kat-chip-label">
+                    Berbayar (DP) <span class="kat-count-pill">1</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="kat-filter-group">
+                <legend>Kapasitas</legend>
+                <ul class="kat-range-list">
+                  <li class="kat-range-item">
+                    <div class="kat-range-meta">
+                      <span>Sampai 6 orang</span>
+                      <span class="kat-count-pill">1</span>
+                    </div>
+                    <div class="kat-range-bar" aria-hidden="true">
+                      <span class="kat-range-fill"></span>
+                    </div>
+                  </li>
+                  <li class="kat-range-item">
+                    <div class="kat-range-meta">
+                      <span>7 sampai 8 orang</span>
+                      <span class="kat-count-pill">1</span>
+                    </div>
+                    <div class="kat-range-bar" aria-hidden="true">
+                      <span class="kat-range-fill"></span>
+                    </div>
+                  </li>
+                </ul>
+              </fieldset>
+
+              <fieldset class="kat-filter-group">
+                <legend>Fasilitas</legend>
+                <div class="kat-check-list">
+                  <div class="kat-check-item">
+                    <input
+                      type="checkbox"
+                      id="fas-wifi"
+                      name="fasilitas"
+                      value="wifi"
+                      checked
+                    />
+                    <label for="fas-wifi">Wi-Fi</label>
+                  </div>
+                  <div class="kat-check-item">
+                    <input
+                      type="checkbox"
+                      id="fas-proyektor"
+                      name="fasilitas"
+                      value="proyektor"
+                      checked
+                    />
+                    <label for="fas-proyektor">Proyektor</label>
+                  </div>
+                  <div class="kat-check-item">
+                    <input
+                      type="checkbox"
+                      id="fas-kontak"
+                      name="fasilitas"
+                      value="stop-kontak"
+                      checked
+                    />
+                    <label for="fas-kontak">Stop kontak</label>
+                  </div>
+                  <div class="kat-check-item">
+                    <input
+                      type="checkbox"
+                      id="fas-ac"
+                      name="fasilitas"
+                      value="ac"
+                      checked
+                    />
+                    <label for="fas-ac">AC</label>
+                  </div>
+                </div>
+              </fieldset>
+
+              <fieldset class="kat-filter-group">
+                <legend>Ketersediaan</legend>
+                <div class="kat-check-item">
+                  <input
+                    type="checkbox"
+                    id="hanya-tersedia"
+                    name="tersedia"
+                    value="ya"
+                    checked
+                  />
+                  <label for="hanya-tersedia">Hanya yang tersedia</label>
+                </div>
+              </fieldset>
+            </form>
+          </details>
+        </aside>
+
+        <section class="kat-results-area" aria-labelledby="judul-daftar">
+          <div class="kat-results-head">
+            <h2 id="judul-daftar" class="kat-results-count">2 tempat</h2>
+            <div class="kat-sort-wrap">
+              <label for="urutkan">Urutkan</label>
+              <select id="urutkan" name="urutkan">
+                <option value="unggulan" selected>Unggulan</option>
+                <option value="nama">Nama Tempat</option>
+                <option value="kapasitas">Kapasitas</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kat-grid">
+            <!-- Kartu 1: Ruang Diskusi -->
+            <article class="kat-card" data-kategori="gratis">
+              <figure>
+                <img
+                  src="assets/images/tempat.jpeg"
+                  alt="Foto Ruang Diskusi Teras JTI"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+              </figure>
+              <h3>Ruang Diskusi</h3>
+              <p class="kat-card-desc">
+                Kapasitas: 6 orang &middot; Wi-Fi, Proyektor, Stop kontak, AC
+              </p>
+              <div class="kat-card-meta">
+                <span class="label label-gratis">GRATIS</span>
+                <span class="kat-status-text">Tersedia</span>
+              </div>
+              <div class="kat-card-actions">
+                <a href="detail-tempat.html" class="tombol">
+                  Lihat Jadwal &rarr;
+                </a>
+              </div>
+            </article>
+
+            <!-- Kartu 2: Aula Mini -->
+            <article class="kat-card" data-kategori="berbayar">
+              <figure>
+                <img
+                  src="assets/images/aulamini.webp"
+                  alt="Foto Aula Mini Teras JTI"
+                  width="640"
+                  height="360"
+                  loading="lazy"
+                />
+              </figure>
+              <h3>Aula Mini</h3>
+              <p class="kat-card-desc">
+                Kapasitas: 8 orang &middot; Wi-Fi, Proyektor, Stop kontak, AC
+              </p>
+              <div class="kat-card-meta">
+                <span class="label label-dp">DP Rp 50.000</span>
+                <span class="kat-status-text">Tersedia</span>
+              </div>
+              <div class="kat-card-actions">
+                <a href="ketersediaan.html" class="tombol">
+                  Lihat Jadwal &rarr;
+                </a>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
     </main>
 
     <footer>
-      <p>&copy; 2026 Teras JTI - Politeknik Negeri Jember &middot; Kelompok 4 (NoBugNoCry)</p>
-      <p class="small text-muted">Seluruh data pada halaman ini adalah simulasi untuk keperluan evaluasi praktikum.</p>
+      <p>&copy; 2026 Teras JTI - Kelompok 4 (NoBugNoCry), Politeknik Negeri Jember</p>
     </footer>
-
-    <!-- Bootstrap 5 JS & Custom JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/components/app-shell.js"></script>
+    <script type="module" src="assets/js/booking-flow.js"></script>
   </body>
 </html>

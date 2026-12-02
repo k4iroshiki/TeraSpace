@@ -3,11 +3,11 @@
 Proyek Kelompok 4 (NoBugNoCry), Golongan C, D4 Teknik Informatika, Jurusan Teknologi Informasi, Politeknik Negeri Jember.
 Mata kuliah Workshop Desain Aplikasi (TIF110809), BKPM Minggu 11.
 
-Repo ini berisi website statis (HTML saja) yang dibuat dari prototype Figma aplikasi Teras JTI (hasil BKPM Minggu 10) dan laporan perancangan Kelompok 4.
+Repo ini berisi website reservasi Teras JTI berbasis HTML, CSS, dan JavaScript yang dibuat dari prototype Figma aplikasi Teras JTI (hasil BKPM Minggu 10) dan laporan perancangan Kelompok 4.
 
 Catatan penting:
 - Semua data di website ini adalah data contoh (fiktif). Jangan memasukkan data pribadi asli, password asli, atau bukti pembayaran asli.
-- Form Login, Registrasi, dan Pembayaran hanya berupa tampilan. Belum ada proses login atau pembayaran.
+- Data reservasi disimpan lokal di browser (`localStorage`) pada perangkat yang digunakan. Pembayaran DP adalah simulasi, bukan transaksi sungguhan.
 ---
 
 ## Daftar Isi
@@ -45,11 +45,11 @@ Fokus kita adalah **alur reservasi pengguna (US-01) dan pembayaran DP (US-04)**,
 
 | Dikerjakan | Tidak dikerjakan (tahap berikutnya) |
 |------------|--------------------------------------|
-| Login dan Registrasi | Halaman pengelola dan laporan |
+| Katalog dan pemesanan tanpa akun | Halaman pengelola dan laporan |
 | Beranda dan daftar tempat | Halaman mini cafe (staf) |
 | Detail tempat dan ketersediaan slot | Proses login/pembayaran sungguhan |
 | Form reservasi (gratis dan berbayar) | Tampilan CSS seperti Figma |
-| Hasil reservasi dan pembayaran DP | Interaksi JavaScript |
+| Hasil reservasi, pembayaran DP simulasi, riwayat, dan pembatalan | Integrasi backend dan pembayaran sungguhan |
 | Riwayat dan pembatalan, Profil | Versi aplikasi mobile |
 
 ### Keterkaitan dengan modul dosen
@@ -58,9 +58,9 @@ Modul Minggu 11 memakai contoh "Web Akademik" (Login, Dashboard, KRS, KHS, Jadwa
 
 | Contoh di modul | Padanan di proyek kita |
 |-----------------|------------------------|
-| index.html (Login) | index.html (Login) |
+| index.html (Login) | index.html (Halaman utama) |
 | dashboard.html | dashboard.html (Beranda) |
-| krs.html, khs.html, jadwal.html (tabel) | ketersediaan.html, riwayat.html, pembayaran-dp.html (tabel) |
+| krs.html, khs.html, jadwal.html (tabel) | ketersediaan.html, riwayat.html, pembayaran.html (tabel) |
 | profil.html | profil.html |
 
 Kalau dosen meminta nama file atau halaman lain (misalnya halaman "Tentang Kami"), tinggal tambahkan.
@@ -92,33 +92,29 @@ Prototype Figma punya 22 layar. Satu file HTML bisa memuat beberapa layar yang m
 
 | File HTML | Layar Figma | Isi | PIC |
 |-----------|-------------|-----|-----|
-| index.html | 1 Login, 2 Login Gagal | Form login dan contoh pesan gagal | Firsty |
-| registrasi.html | 3 Registrasi, 4 Registrasi Kolom Kosong | Form daftar dan contoh pesan galat | Firsty |
+| index.html | Halaman utama | Informasi Teras JTI dan tautan ke pemesanan | Firsty |
 | dashboard.html | 5 Beranda, 6 Beranda Banner Notifikasi | Pencarian, filter, daftar tempat, contoh notifikasi | Farrel |
 | detail-tempat.html | 7 Detail Tempat | Foto, fasilitas, jam operasional, aturan | Achmad |
 | ketersediaan.html | 8 dan 9 Ketersediaan Slot | Pilih tanggal dan jam, legenda | Achmad |
 | reservasi.html | 10, 11, 12, 13 Form Reservasi | Form, info DP, contoh validasi dan bentrok | Wildzan |
 | hasil-reservasi.html | 14, 15, 17 Hasil | Sukses gratis, menunggu pembayaran, DP lunas | Wildzan |
-| pembayaran-dp.html | 16 Pembayaran DP | Rincian biaya, metode, unggah bukti | Firsty |
+| pembayaran.html | 16 Pembayaran DP | Rincian biaya dan konfirmasi pembayaran simulasi | Firsty |
 | riwayat.html | 18, 19, 20, 21 Riwayat | Tabel reservasi, dialog batal, ditolak, kosong | Deva |
 | profil.html | 22 Profil | Data pengguna contoh dan menu | Deva |
 
 ### Alur perpindahan halaman
 
 ```
-index.html (Login)
-   |-- "Belum punya akun? Daftar" --> registrasi.html --> kembali ke index.html
-   |-- Login (simulasi) -----------> dashboard.html
-                                        |-- Lihat Jadwal --> detail-tempat.html --> ketersediaan.html
-                                        |                                              |
-                                        |                                              v
-                                        |                                        reservasi.html
-                                        |                                              |
-                                        |                      tempat gratis           |        tempat berbayar
-                                        |                            v                 |              v
-                                        |                   hasil-reservasi.html <-----+--- pembayaran-dp.html
-                                        |-- Riwayat --> riwayat.html
-                                        |-- Profil  --> profil.html --> Keluar --> index.html
+index.html
+   |-- Pesan Tempat --> dashboard.html --> detail-tempat.html --> ketersediaan.html
+   |                                                               |
+   |                                                               v
+   |                                                         reservasi.html
+   |                                                               |
+   |                  tempat gratis                              | tempat berbayar
+   |                        v                                    v
+   |             hasil-reservasi.html <---------------- pembayaran.html
+   |-- Cek Reservasi / Riwayat ---------------------------------> riwayat.html
 ```
 
 ---
@@ -128,13 +124,12 @@ index.html (Login)
 ```
 Web-TerasJTI-Workspace/
   index.html
-  registrasi.html
   dashboard.html
   detail-tempat.html
   ketersediaan.html
   reservasi.html
   hasil-reservasi.html
-  pembayaran-dp.html
+  pembayaran.html
   riwayat.html
   profil.html
   assets/

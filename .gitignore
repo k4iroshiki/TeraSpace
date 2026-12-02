@@ -3,3 +3,5 @@ node_modules/
 server/data/*.db
 public/uploads/*
 !public/uploads/.gitkeep
+
+.vscode/

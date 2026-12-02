@@ -1,162 +1,315 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Formulir Reservasi - Teras JTI</title>
-    <!-- Bootstrap 5 CSS via CDN -->
-    <link
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
-      rel="stylesheet"
-    />
-    <!-- Custom CSS -->
-    <link rel="stylesheet" href="assets/css/base.css">
-    <link rel="stylesheet" href="assets/css/layout.css">
-    <link rel="stylesheet" href="assets/css/components/button.css">
-    <link rel="stylesheet" href="assets/css/components/card.css">
-    <link rel="stylesheet" href="assets/css/components/form.css">
-    <link rel="stylesheet" href="assets/css/components/status.css">
-    <link rel="stylesheet" href="assets/css/components/table.css">
+    <title>Reservasi - Teras JTI</title>
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components/button.css" />
+    <link rel="stylesheet" href="assets/css/components/card.css" />
+    <link rel="stylesheet" href="assets/css/components/form.css" />
+    <link rel="stylesheet" href="assets/css/components/status.css" />
+    <link rel="stylesheet" href="assets/css/components/table.css" />
+    <link rel="stylesheet" href="assets/css/reservasi.css" />
+    <link rel="stylesheet" href="assets/css/components/app-navbar.css" />
   </head>
+  <body class="dash-body">
+    <header class="app-navbar-wrapper">
+      <div class="app-navbar-row">
+        <div class="app-navbar-capsule">
+          <a class="app-navbar-brand" href="dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
+            <div class="app-navbar-logo-circle">
+              <img src="assets/images/Teras-JTI-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
+            </div>
+            <span class="app-navbar-brand-name">TeraSpace</span>
+          </a>
 
-  <body>
-    <!-- Topbar Header -->
-    <header class="topbar">
-      <div class="topbar-kiri">
-        <a href="index.html" class="brand" title="Kembali ke Profil Utama">
-          <img
-            src="assets/images/logo.png"
-            alt="Logo Teras JTI"
-            class="logo-img"
-          />
-          <span class="brand-title">Teras JTI</span>
-        </a>
+          <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
+            <ul class="app-navbar-links">
+              <li><a class="app-navbar-link" href="dashboard.html">Beranda</a></li>
+              <li><a class="app-navbar-link" href="detail-tempat.html">Detail</a></li>
+              <li><a class="app-navbar-link" href="ketersediaan.html">Ketersediaan</a></li>
 
-        <nav class="nav-utama" aria-label="Navigasi Utama">
-          <a href="index.html" class="nav-link">Profil Utama</a>
-          <a href="dashboard.html" class="nav-link active">Reservasi</a>
-          <a href="riwayat.html" class="nav-link">Riwayat</a>
-          <a href="profil.html" class="nav-link">Akun</a>
-        </nav>
-      </div>
+              <li><a class="app-navbar-link" href="pembayaran.html">Pembayaran</a></li>
+              <li><a class="app-navbar-link" href="hasil-reservasi.html">Tiket</a></li>
+              <li><a class="app-navbar-link" href="riwayat.html">Riwayat</a></li>
+              <li><a class="app-navbar-link" href="profil.html">Profil</a></li>
+            </ul>
+          </nav>
 
-      <div class="topbar-kanan">
-        <a href="profil.html" class="user-info text-decoration-none">
-          <span class="user-avatar" id="topbar-avatar">FA</span>
-          <span class="user-name" id="topbar-username">Farrel Ananta</span>
+          <details class="app-navbar-mobile-details">
+            <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
+            <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
+              <ul class="app-navbar-mobile-links">
+                <li><a class="app-navbar-mobile-link" href="dashboard.html">Beranda</a></li>
+                <li><a class="app-navbar-mobile-link" href="detail-tempat.html">Detail</a></li>
+                <li><a class="app-navbar-mobile-link" href="ketersediaan.html">Ketersediaan</a></li>
+                <li><a class="app-navbar-mobile-link active" aria-current="page" href="reservasi.html">Reservasi</a></li>
+                <li><a class="app-navbar-mobile-link" href="pembayaran.html">Pembayaran</a></li>
+                <li><a class="app-navbar-mobile-link" href="hasil-reservasi.html">Tiket</a></li>
+                <li><a class="app-navbar-mobile-link" href="riwayat.html">Riwayat</a></li>
+                <li><a class="app-navbar-mobile-link" href="profil.html">Profil</a></li>
+              </ul>
+            </nav>
+          </details>
+        </div>
+
+        <a href="index.html" class="app-navbar-exit-pill" aria-label="Keluar ke halaman profil publik">
+          Keluar
         </a>
       </div>
     </header>
 
-    <main>
-      <p><a class="kembali" href="dashboard.html">Kembali ke Katalog</a></p>
-
-      <section>
-        <div class="mb-4">
-          <h1 class="fs-4 fw-bold mb-1">Formulir Konfirmasi Reservasi</h1>
-          <p class="text-muted small m-0">Pastikan informasi jadwal dan perkiraan jumlah orang sudah sesuai.</p>
+    <main class="dash-main" data-booking-page="reservasi">
+      <div class="dash-header-inner">
+        <div class="dash-header-left">
+          <a href="ketersediaan.html" class="dash-back-link">Kembali</a>
+          <div class="dash-title-group">
+            <h1>Reservasi</h1>
+            <p>Co-Working Space Jurusan Teknologi Informasi Polije</p>
+          </div>
         </div>
-
-        <form id="reservasi" action="hasil-reservasi.html" method="get">
-          <div class="mb-3">
-            <label for="tempat" class="form-label fw-medium">Nama Tempat / Ruangan</label>
-            <input
-              type="text"
-              id="tempat"
-              name="tempat"
-              class="form-control"
-              value="Ruang Diskusi"
-              readonly
+        <div class="dash-header-right">
+          <a
+            href="riwayat.html"
+            class="dash-notif-link"
+            aria-label="Notifikasi Status Reservasi"
+            title="Notifikasi Status Reservasi"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="dash-grid">
+        <!-- Kartu Tempat Terpilih (Kolom Kiri) -->
+        <section class="dash-card dash-place" aria-labelledby="judul-tempat">
+          <figure class="dash-place-figure">
+            <img
+              src="assets/images/tempat.jpeg"
+              alt="Foto Ruang Diskusi Teras JTI"
+              class="dash-place-img"
+              width="960"
+              height="540"
             />
+          </figure>
+
+          <div class="dash-card-header">
+            <h2 id="judul-tempat">Ruang Diskusi</h2>
+            <span class="label label-gratis">GRATIS</span>
           </div>
 
-          <div class="mb-3">
-            <label for="tanggal" class="form-label fw-medium">Tanggal Pemakaian</label>
-            <input
-              type="text"
-              id="tanggal"
-              name="tanggal"
-              class="form-control"
-              value="Senin, 23 November 2026"
-              readonly
-            />
+          <div class="dash-place-meta">
+            <span>Pilihan lain: <strong>Aula Mini</strong></span>
+            <span class="label label-dp">DP Rp 50.000</span>
+            <span class="label">Dipilih</span>
           </div>
 
-          <div class="row g-3 mb-3">
-            <div class="col-sm-6">
-              <label for="mulai" class="form-label fw-medium">Jam Mulai</label>
-              <input
-                type="time"
-                id="mulai"
-                name="mulai"
-                class="form-control"
-                value="10:00"
-                required
-              />
+          <div class="dash-tabs">
+            <input
+              type="radio"
+              id="tab-detail"
+              name="tab-tempat"
+              class="dash-tab-input"
+              checked
+            />
+            <input
+              type="radio"
+              id="tab-fasilitas"
+              name="tab-tempat"
+              class="dash-tab-input"
+            />
+            <input
+              type="radio"
+              id="tab-jadwal"
+              name="tab-tempat"
+              class="dash-tab-input"
+            />
+
+            <div class="dash-tab-bar" role="tablist" aria-label="Informasi Tempat">
+              <label for="tab-detail" class="dash-tab-label">Detail</label>
+              <label for="tab-fasilitas" class="dash-tab-label">Fasilitas</label>
+              <label for="tab-jadwal" class="dash-tab-label">Jadwal</label>
             </div>
-            <div class="col-sm-6">
-              <label for="selesai" class="form-label fw-medium">Jam Selesai</label>
-              <input
-                type="time"
-                id="selesai"
-                name="selesai"
-                class="form-control"
-                value="12:00"
-                min="10:00"
-                required
-              />
+
+            <div id="panel-detail" class="dash-tab-panel">
+              <p>
+                <strong>Ruang Diskusi</strong> tersedia gratis untuk mahasiswa
+                Jurusan Teknologi Informasi. Untuk acara besar, tersedia
+                <strong>Aula Mini</strong> dengan biaya sewa Rp 150.000 dan
+                uang muka (DP) Rp 50.000.
+              </p>
+            </div>
+
+            <div id="panel-fasilitas" class="dash-tab-panel">
+              <ul class="dash-pill-list">
+                <li class="dash-pill-item">Wi-Fi</li>
+                <li class="dash-pill-item">Proyektor</li>
+                <li class="dash-pill-item">Stop kontak</li>
+                <li class="dash-pill-item">AC</li>
+              </ul>
+            </div>
+
+            <div id="panel-jadwal" class="dash-tab-panel">
+              <p class="dash-subtitle">
+                Operasional: Senin sampai Jumat 08:00 - 16:00, Sabtu 08:00 -
+                12:00, Minggu Tutup.
+              </p>
+              <ul class="dash-pill-list">
+                <li class="dash-pill-item">08:00 — Kosong</li>
+                <li class="dash-pill-item">10:00 — Terisi</li>
+                <li class="dash-pill-item">13:00 — Dipilih</li>
+              </ul>
             </div>
           </div>
+        </section>
 
-          <div class="mb-3">
-            <label for="orang" class="form-label fw-medium">Jumlah Peserta</label>
-            <select id="orang" name="orang" class="form-select" required>
-              <option value="1">1 Orang</option>
-              <option value="2">2 Orang</option>
-              <option value="3">3 Orang</option>
-              <option value="4" selected>4 Orang</option>
-              <option value="5">5 Orang</option>
-              <option value="6">6 Orang</option>
-              <option value="8">8 Orang (Maksimal)</option>
-            </select>
+        <!-- Kartu Form Reservasi (Kolom Kiri) -->
+        <section class="dash-card dash-form" aria-labelledby="judul-form">
+          <div class="dash-card-header">
+            <h2 id="judul-form">Formulir Reservasi</h2>
+            <span class="label">Status: Dipilih</span>
+          </div>
+          <p class="dash-subtitle">
+            Periksa kembali data reservasi Anda sebelum mengirim.
+          </p>
+
+          <form action="hasil-reservasi.html" method="get">
+            <div class="dash-form-group">
+              <label for="tempat">Tempat</label>
+              <select id="tempat" name="tempat">
+                <option value="ruang-diskusi" selected>
+                  Ruang Diskusi (GRATIS)
+                </option>
+                <option value="aula-mini">Aula Mini (DP Rp 50.000)</option>
+              </select>
+            </div>
+
+            <div class="dash-form-row">
+              <div>
+                <label for="tanggal">Tanggal</label>
+                <input
+                  type="date"
+                  id="tanggal"
+                  name="tanggal"
+                  value="2026-10-28"
+                />
+              </div>
+              <div>
+                <label for="orang">Jumlah Orang</label>
+                <select id="orang" name="orang">
+                  <option value="">Pilih jumlah orang</option>
+                  <option value="2">2 orang</option>
+                  <option value="4" selected>4 orang</option>
+                  <option value="6">6 orang</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="dash-form-row">
+              <div>
+                <label for="mulai">Jam Mulai</label>
+                <input type="time" id="mulai" name="mulai" value="13:00" />
+              </div>
+              <div>
+                <label for="selesai">Jam Selesai</label>
+                <input type="time" id="selesai" name="selesai" value="15:00" />
+              </div>
+            </div>
+
+            <div class="dash-form-actions">
+              <button type="submit" class="dash-btn-full">
+                Kirim Reservasi
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <!-- Ringkasan Reservasi (Kolom Kanan Sticky di Desktop) -->
+        <aside class="dash-card dash-summary" aria-labelledby="judul-ringkasan">
+          <div class="dash-card-header">
+            <h2 id="judul-ringkasan" class="dash-card-title">
+              Ringkasan Reservasi
+            </h2>
+            <span class="label label-sukses">Terkonfirmasi</span>
           </div>
 
-          <div class="mb-4">
-            <label for="agenda" class="form-label fw-medium">Keperluan Pemesanan</label>
-            <input
-              type="text"
-              id="agenda"
-              name="agenda"
-              class="form-control"
-              placeholder="Contoh: Kerja kelompok tugas kuliah"
-              value="Diskusi Pengerjaan Project Workshop Desain Aplikasi"
-              required
-            />
+          <dl class="dash-summary-list">
+            <dt>Tempat</dt>
+            <dd>Ruang Diskusi (GRATIS)</dd>
+            <dt>Tanggal</dt>
+            <dd>Rabu, 28 Okt 2026</dd>
+            <dt>Jam</dt>
+            <dd>13:00 - 15:00</dd>
+            <dt>Jumlah Orang</dt>
+            <dd>4 orang</dd>
+          </dl>
+
+          <div class="dash-table-wrap">
+            <table>
+              <caption>Rincian Biaya Aula Mini (Jika Berbayar)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Keterangan</th>
+                  <th scope="col">Nominal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Biaya Tempat</td>
+                  <td>Rp 150.000</td>
+                </tr>
+                <tr>
+                  <td>DP</td>
+                  <td>Rp 50.000</td>
+                </tr>
+                <tr>
+                  <td>Sisa Dibayar di Tempat</td>
+                  <td>Rp 100.000</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
 
-          <div class="p-3 bg-light rounded border mb-4 small text-secondary">
-            <strong>Catatan Penggunaan:</strong> Ruangan ini bersifat <strong>GRATIS</strong> untuk mahasiswa Jurusan TI Polije. Harap menjaga kebersihan dan ketertiban selama berada di dalam ruangan.
-          </div>
-
-          <div class="d-flex gap-2">
-            <button type="submit" class="btn btn-primary px-4 py-2 fw-semibold">
-              Konfirmasi &amp; Kirim Reservasi &rarr;
-            </button>
-            <a href="dashboard.html" class="btn btn-light px-4 py-2">
-              Batal
+          <div class="dash-side-actions">
+            <a href="hasil-reservasi.html" class="tombol dash-btn-full">
+              Kirim Reservasi
+            </a>
+            <a
+              href="pembayaran.html"
+              class="tombol tombol-sekunder dash-btn-full"
+            >
+              Pembayaran DP
+            </a>
+            <a
+              href="ketersediaan.html"
+              class="tombol tombol-sekunder dash-btn-full"
+            >
+              Pilih Jadwal Lain
             </a>
           </div>
-        </form>
-      </section>
+        </aside>
+      </div>
     </main>
 
     <footer>
-      <p>&copy; 2026 Teras JTI - Politeknik Negeri Jember &middot; Kelompok 4 (NoBugNoCry)</p>
-      <p class="small text-muted">Seluruh data pada halaman ini adalah simulasi untuk keperluan evaluasi praktikum.</p>
+      <p>Teras JTI - Kelompok 4 NoBugNoCry</p>
     </footer>
-
-    <!-- Bootstrap 5 JS & Custom JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="assets/js/main.js"></script>
+    <script type="module" src="assets/js/components/app-shell.js"></script>
+    <script type="module" src="assets/js/booking-flow.js"></script>
   </body>
 </html>
