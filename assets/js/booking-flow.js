@@ -1,7 +1,7 @@
 /**
- * Fungsi file: menghubungkan halaman detail tempat dan formulir reservasi.
- * Dipakai oleh: detail-tempat.html, reservasi.html.
- * Jika dihapus: halaman tidak dapat memuat data tempat atau mengirim reservasi.
+ * File: assets/js/booking-flow.js
+ * Fungsi: Mengatur render halaman detail tempat serta alur formulir reservasi 3 langkah hingga membuat link WhatsApp kasir.
+ * Terhubung dengan: detail-tempat.html, reservasi.html, storage.js, menu-flow.js, data/tempat.js.
  */
 
 import { JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR } from "./data/tempat.js";
@@ -10,14 +10,30 @@ import { getTempat } from "./storage.js";
 
 const params = new URLSearchParams(window.location.search);
 
+/**
+ * Mengamankan teks sebelum dimasukkan ke innerHTML agar karakter HTML tidak dieksekusi (mencegah XSS).
+ * Input: teks (string/nilai apa saja).
+ * Output: string aman dengan karakter &, <, >, " ter-escape.
+ */
 function aman(teks) {
   return String(teks).replace(/[&<>"]/g, (karakter) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[karakter]);
 }
 
+/**
+ * Memformat angka menjadi format mata uang Rupiah tanpa desimal.
+ * Input: nilai (number).
+ * Output: string format Rupiah (contoh: "Rp 16.000").
+ */
 function rupiah(nilai) {
   return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(nilai);
 }
 
+/**
+ * Mengambil tanggal hari ini sesuai zona waktu WIB (Asia/Jakarta) dalam format YYYY-MM-DD
+ * agar batas minimal tanggal reservasi akurat di perangkat dengan timezone berbeda.
+ * Input: tidak ada.
+ * Output: string tanggal "YYYY-MM-DD".
+ */
 function tanggalWibHariIni() {
   const bagian = new Intl.DateTimeFormat("en-CA", {
     timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
@@ -26,6 +42,11 @@ function tanggalWibHariIni() {
   return `${nilai.year}-${nilai.month}-${nilai.day}`;
 }
 
+/**
+ * Mengubah tanggal YYYY-MM-DD menjadi indeks hari JavaScript (0 Minggu - 6 Sabtu) di zona WIB.
+ * Input: tanggal (string "YYYY-MM-DD").
+ * Output: number (0 sampai 6).
+ */
 function hariUntuk(tanggal) {
   return new Date(`${tanggal}T00:00:00+07:00`).getDay();
 }
@@ -39,6 +60,11 @@ function formatJam(menit) {
   return `${String(Math.floor(menit / 60)).padStart(2, "0")}:${String(menit % 60).padStart(2, "0")}`;
 }
 
+/**
+ * Merender gambar tempat atau kotak placeholder jika tempat belum memiliki foto.
+ * Input: tempat (object), className (string), altText (string opsional).
+ * Output: string HTML elemen <img> atau <div> placeholder.
+ */
 // Ambil foto utama atau tampilkan placeholder jika belum ada foto
 function renderFotoTempat(tempat, className, altText) {
   const src = tempat?.daftarFoto?.[0] || tempat?.foto;
@@ -49,10 +75,20 @@ function renderFotoTempat(tempat, className, altText) {
   return `<img src="${aman(src)}" alt="${aman(alt)}" class="${aman(className)}" loading="lazy" width="640" height="400" />`;
 }
 
+/**
+ * Menampilkan pesan error halaman secara aman dan tombol kembali ke beranda.
+ * Input: root (HTMLElement), pesan (string).
+ * Output: tidak mengembalikan nilai (mengubah isi root).
+ */
 function tampilkanMasalah(root, pesan) {
   root.innerHTML = `<section class="section-card"><h1>Halaman Tidak Dapat Ditampilkan</h1><p class="banner banner-gagal">${aman(pesan)}</p><a class="tombol" href="index.html">Kembali ke Beranda</a></section>`;
 }
 
+/**
+ * Merender halaman detail tempat (foto, galeri, fasilitas, jam operasional, tombol pilih) berdasarkan query ?tempat=.
+ * Input: root (HTMLElement target).
+ * Output: Promise<void>.
+ */
 async function tampilDetail(root) {
   const daftarTempat = await getTempat();
   const idDiminta = params.get("tempat");
@@ -80,6 +116,11 @@ async function tampilDetail(root) {
     <a class="btn-reservasi" href="reservasi.html?tempat=${encodeURIComponent(tempat.id)}">Pilih ${aman(tempat.nama)}</a></section></aside></div></div>`;
 }
 
+/**
+ * Menampilkan atau menghapus pesan error validasi di bawah input tertentu serta menandai aria-invalid.
+ * Input: id (string id input), pesan (string pesan error atau kosong).
+ * Output: tidak mengembalikan nilai.
+ */
 function pesanError(id, pesan) {
   const elemen = document.getElementById(`error-${id}`);
   if (elemen) elemen.textContent = pesan || "";
@@ -87,6 +128,11 @@ function pesanError(id, pesan) {
   if (input) input.setAttribute("aria-invalid", String(Boolean(pesan)));
 }
 
+/**
+ * Menginisialisasi formulir reservasi 3 langkah: pilihan tempat, validasi tanggal/jam, validasi data diri, ringkasan menu, dan kirim ke WhatsApp.
+ * Input: root (HTMLElement container [data-booking-page="reservasi"]).
+ * Output: Promise<void>.
+ */
 async function tampilFormulir(root) {
   const daftarTempat = await getTempat();
   const daftarPilihan = root.querySelector("#daftar-pilihan-tempat");
@@ -134,6 +180,11 @@ async function tampilFormulir(root) {
   const normalisasiNomorHp = (nilai) => String(nilai || "").replace(/[\s-]/g, "");
   const ringkasanMenu = hitungRingkasanKeranjang(bacaKeranjangMenu());
 
+  /**
+   * Memperbarui daftar pesanan menu opsional di panel ringkasan dari keranjang sessionStorage.
+   * Input: tidak ada (membaca ringkasanMenu).
+   * Output: tidak mengembalikan nilai.
+   */
   const perbaruiRingkasanMenu = () => {
     const menuListEl = root.querySelector("#ringkasan-menu-list");
     const menuTotalEl = root.querySelector("#ringkasan-menu-total");
@@ -151,6 +202,11 @@ async function tampilFormulir(root) {
     }
   };
 
+  /**
+   * Memperbarui panel ringkasan kanan (tempat, kapasitas, tanggal, jam, jumlah orang, badge langkah) secara real-time.
+   * Input: tidak ada.
+   * Output: tidak mengembalikan nilai.
+   */
   const perbaruiRingkasan = () => {
     const rTempat = root.querySelector("#ringkasan-tempat");
     const rKapasitas = root.querySelector("#ringkasan-kapasitas");
@@ -167,6 +223,11 @@ async function tampilFormulir(root) {
     if (inputJumlah && tempatDipilih) inputJumlah.max = String(tempatDipilih.kapasitas);
   };
 
+  /**
+   * Berpindah antar langkah formulir (1: Tempat, 2: Tanggal, 3: Data Diri) dan menyinkronkan stepper.
+   * Input: langkahBaru (number 1 | 2 | 3).
+   * Output: tidak mengembalikan nilai.
+   */
   const pindahLangkah = (langkahBaru) => {
     langkahAktif = langkahBaru;
     root.querySelectorAll("[data-step-panel]").forEach((panel) => {
@@ -182,6 +243,11 @@ async function tampilFormulir(root) {
     perbaruiRingkasan();
   };
 
+  /**
+   * Memvalidasi tanggal (tidak boleh lampau dan bukan hari Minggu) serta jam kedatangan (sesuai JAM_OPERASIONAL).
+   * Input: tidak ada (membaca nilai inputTanggal & inputJam).
+   * Output: boolean (true jika valid).
+   */
   const validasiTanggalDanJam = () => {
     const tanggal = inputTanggal.value;
     const jam = inputJam.value;
@@ -208,6 +274,11 @@ async function tampilFormulir(root) {
     return !pesanTanggal && !pesanJam;
   };
 
+  /**
+   * Memvalidasi nama (maks 80 karakter), nomor HP Indonesia, jumlah orang (1..kapasitas tempat), dan catatan (maks 300 karakter).
+   * Input: tidak ada (membaca input data diri).
+   * Output: boolean (true jika semua field valid).
+   */
   const validasiDataDiri = () => {
     const nama = inputNama?.value.trim() || "";
     const noHp = normalisasiNomorHp(inputHp?.value);
@@ -292,7 +363,8 @@ async function tampilFormulir(root) {
       }
       return;
     }
-    // Susun pesan terstruktur lalu arahkan ke WhatsApp kasir
+    // Susun pesan terstruktur (tempat, jadwal, pemesan, dan menu opsional) lalu buka WhatsApp kasir dengan teks ter-encode
+    const catatanTeks = inputCatatan?.value.trim() || "-";
     const catatanTeks = inputCatatan?.value.trim() || "-";
     const barisMenu = ringkasanMenu.rincian.length
       ? [

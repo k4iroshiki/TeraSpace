@@ -1,7 +1,7 @@
 /**
- * Fungsi file: memasang navbar dan footer yang sama pada halaman aplikasi.
- * Dipakai oleh: detail-tempat.html, reservasi.html.
- * Jika dihapus: halaman tidak menyeragamkan navbar/footer.
+ * File: assets/js/components/app-shell.js
+ * Fungsi: Komponen pembangun navbar/footer cadangan lama (tidak lagi dimuat halaman aktif setelah diseragamkan ke index.html).
+ * Terhubung dengan: (cadangan/tidak dipakai halaman aktif saat ini).
  */
 
 const MENU = [

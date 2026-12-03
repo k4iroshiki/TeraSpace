@@ -1,7 +1,7 @@
 /**
- * Pola C - Carousel Kartu Portrait Controller
- * Mendukung scroll per kartu, penonaktifan tombol di ujung rel (disabled state),
- * navigasi keyboard (panah kiri/kanan), dan touch-swipe scroll snap.
+ * File: assets/js/components/carousel-pola-c.js
+ * Fungsi: Mengatur tombol geser kiri/kanan, navigasi keyboard, dan status disabled tombol pada carousel galeri di index.html.
+ * Terhubung dengan: index.html (#galeri) dan patterns.css (.pola-c-*).
  */
 document.addEventListener("DOMContentLoaded", () => {
   const rail = document.getElementById("polaCCarouselRail");
@@ -10,6 +10,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   if (!rail || !prevBtn || !nextBtn) return;
 
+  /**
+   * Menghitung jarak geser horizontal untuk 1 kartu ditambah jarak antar kartu (gap).
+   * Input: tidak ada (membaca lebar elemen DOM).
+   * Output: number (jarak geser dalam piksel).
+   */
   const getScrollAmount = () => {
     const card = rail.querySelector(".pola-c-card");
     if (!card) return 240;
@@ -18,6 +23,11 @@ document.addEventListener("DOMContentLoaded", () => {
     return card.offsetWidth + gap;
   };
 
+  /**
+   * Menonaktifkan tombol prev/next saat rel sudah mentok di ujung kiri atau kanan.
+   * Input: tidak ada.
+   * Output: tidak mengembalikan nilai (mengubah properti disabled tombol).
+   */
   const updateButtonStates = () => {
     const scrollLeft = rail.scrollLeft;
     const maxScroll = rail.scrollWidth - rail.clientWidth;

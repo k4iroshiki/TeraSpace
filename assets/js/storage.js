@@ -1,7 +1,7 @@
 /**
- * Fungsi file: pintu tunggal baca/tulis data reservasi di browser.
- * Dipakai oleh: seluruh controller halaman reservasi.
- * Jika dihapus: halaman tidak dapat menyimpan, mencari, membayar, atau membatalkan reservasi.
+ * File: assets/js/storage.js
+ * Fungsi: Pintu akses data tempat (getTempat, getTempatById) serta fungsi cadangan baca/tulis reservasi di localStorage.
+ * Terhubung dengan: booking-flow.js dan data/tempat.js.
  */
 
 import {
@@ -81,6 +81,11 @@ function validasiDataReservasi(data, tempat) {
 
 /** CATATAN BACKEND: Semua fungsi publik mengembalikan Promise supaya penggantian ke fetch() tidak
  * memaksa halaman ditulis ulang. */
+/**
+ * Mengambil salinan daftar seluruh tempat dari data/tempat.js dalam bentuk Promise agar siap jika kelak diganti fetch() API.
+ * Input: tidak ada.
+ * Output: Promise<Array<object>> daftar tempat.
+ */
 export async function getTempat() {
   return TEMPAT.map((tempat) => ({
     ...tempat,
@@ -89,6 +94,11 @@ export async function getTempat() {
   }));
 }
 
+/**
+ * Mencari satu data tempat berdasarkan id ("indoor", "outdoor", atau "vip").
+ * Input: id (string).
+ * Output: Promise<object | null>.
+ */
 export async function getTempatById(id) {
   const tempat = TEMPAT.find((item) => item.id === id);
   return tempat

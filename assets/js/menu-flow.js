@@ -1,6 +1,7 @@
 /**
- * Logika katalog menu Teras JTI: menu andalan, filter kategori, modal detail,
- * dan keranjang opsional yang disimpan di sessionStorage.
+ * File: assets/js/menu-flow.js
+ * Fungsi: Mengatur katalog menu (menu andalan, filter kategori, pencarian, modal detail) dan keranjang opsional di sessionStorage.
+ * Terhubung dengan: menu.html, data/menu.js, dan booking-flow.js (mengimpor bacaKeranjangMenu & hitungRingkasanKeranjang).
  */
 
 import { KATEGORI_MENU, MENU } from "./data/menu.js";
@@ -15,10 +16,20 @@ const ID_MENU_ANDALAN = [
   "brownies-cheesecake",
 ];
 
+/**
+ * Mengamankan teks sebelum dimasukkan ke innerHTML untuk mencegah XSS.
+ * Input: teks (string).
+ * Output: string aman.
+ */
 function aman(teks) {
   return String(teks).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 }
 
+/**
+ * Memformat harga menu ke Rupiah; jika harga null/undefined ditampilkan "Tanya kasir".
+ * Input: harga (number | null | undefined).
+ * Output: string harga terformat.
+ */
 function formatRupiah(harga) {
   if (harga === null || harga === undefined) return "Tanya kasir";
   return new Intl.NumberFormat("id-ID", {
@@ -28,6 +39,11 @@ function formatRupiah(harga) {
   }).format(harga);
 }
 
+/**
+ * Membaca keranjang menu dari sessionStorage secara aman (mengembalikan objek kosong jika rusak/kosong).
+ * Input: tidak ada.
+ * Output: object peta { [idMenu]: jumlah }.
+ */
 export function bacaKeranjangMenu() {
   try {
     const mentah = window.sessionStorage.getItem(KUNCI_KERANJANG_MENU);
@@ -39,6 +55,11 @@ export function bacaKeranjangMenu() {
   }
 }
 
+/**
+ * Menyimpan objek keranjang menu ke sessionStorage agar tetap terbaca saat pengguna pindah ke reservasi.html.
+ * Input: keranjang (object).
+ * Output: tidak mengembalikan nilai.
+ */
 function simpanKeranjangMenu(keranjang) {
   try {
     window.sessionStorage.setItem(KUNCI_KERANJANG_MENU, JSON.stringify(keranjang));
@@ -47,6 +68,11 @@ function simpanKeranjangMenu(keranjang) {
   }
 }
 
+/**
+ * Menghitung jumlah total item, perkiraan total harga, dan daftar rincian menu dari objek keranjang.
+ * Input: keranjang (object { [idMenu]: jumlah }).
+ * Output: object { jumlahItem, perkiraanTotal, adaHargaBelumPasti, rincian }.
+ */
 export function hitungRingkasanKeranjang(keranjang) {
   let jumlahItem = 0;
   let perkiraanTotal = 0;
@@ -69,6 +95,11 @@ export function hitungRingkasanKeranjang(keranjang) {
   return { jumlahItem, perkiraanTotal, adaHargaBelumPasti, rincian };
 }
 
+/**
+ * Menyusun markup HTML satu kartu menu lengkap dengan tombol Detail dan kontrol jumlah (+/-).
+ * Input: item (object menu), qty (number), isAndalan (boolean).
+ * Output: string HTML <article class="menu-card">.
+ */
 function buatKartuMenu(item, qty, isAndalan = false) {
   return `
     <article class="menu-card" data-menu-id="${aman(item.id)}">

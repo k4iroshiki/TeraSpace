@@ -1,8 +1,11 @@
 /**
- * Sumber data tunggal daftar menu Teras JTI.
+ * File: assets/js/data/menu.js
+ * Fungsi: Sumber data tunggal daftar kategori dan 47 item menu Teras JTI (nama, harga, gambar, ketersediaan).
+ * Terhubung dengan: menu-flow.js (dan secara tidak langsung reservasi.html melalui keranjang sessionStorage).
  * Referensi nama & harga: docs/terasjti-menu.md.
  */
 
+/* Daftar tombol filter kategori yang muncul di halaman menu.html */
 export const KATEGORI_MENU = Object.freeze([
   "Semua",
   "Makanan",

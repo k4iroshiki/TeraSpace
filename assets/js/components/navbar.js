@@ -1,6 +1,7 @@
 /**
- * Navigasi Kapsul Melayang & Mobile Drawer Handler
- * Teras JTI - Kelompok 4 (NoBugNoCry)
+ * File: assets/js/components/navbar.js
+ * Fungsi: Mengatur efek bayangan navbar saat scroll, menutup sidebar mobile otomatis saat link diklik, smooth scroll, dan penanda menu aktif (ScrollSpy).
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (dan Bootstrap Offcanvas).
  */
 document.addEventListener("DOMContentLoaded", () => {
   const navbarWrapper = document.querySelector(".pola-navbar-wrapper");
@@ -61,6 +62,11 @@ document.addEventListener("DOMContentLoaded", () => {
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  /**
+   * Mengaktifkan atau menonaktifkan kelas aktif pada link navbar desktop dan mobile.
+   * Input: currentId (string id section yang sedang terlihat).
+   * Output: tidak mengembalikan nilai (memperbarui class .active dan aria-current).
+   */
   const setActiveLink = (currentId) => {
     allNavLinks.forEach((link) => {
       const href = link.getAttribute("href");

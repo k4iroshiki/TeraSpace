@@ -1,13 +1,13 @@
 /**
- * Fungsi file: sumber data resmi sementara untuk seluruh tempat reservasi.
- * Dipakai oleh: storage.js dan controller halaman reservasi pada fase berikutnya.
- * Jika dihapus: halaman tidak lagi memiliki acuan nama, biaya, kapasitas, atau jam layanan.
+ * File: assets/js/data/tempat.js
+ * Fungsi: Sumber data tunggal untuk 3 area reservasi, nomor WhatsApp kasir, jam operasional, dan status reservasi.
+ * Terhubung dengan: booking-flow.js dan storage.js.
  */
 
 /* Nomor WhatsApp kasir resmi (format internasional tanpa tanda +) */
 export const NOMOR_WHATSAPP_KASIR = "6289682034929";
 
-/* Data resmi 3 pilihan tempat reservasi Teras JTI */
+/* Daftar 3 ruangan resmi Teras JTI beserta kapasitas, lokasi, foto, dan fasilitasnya */
 export const TEMPAT = Object.freeze([
   {
     id: "indoor",
@@ -57,8 +57,8 @@ export const TEMPAT = Object.freeze([
   },
 ]);
 
-/* PENTING: Hari memakai angka JavaScript: 0 Minggu sampai 6 Sabtu.
- * Semua halaman kelak membaca aturan ini, agar tidak ada jam layanan yang berbeda-beda. */
+/* Aturan jam operasional memakai angka hari JavaScript (0 Minggu tutup, 1-6 Senin-Sabtu 08:00-17:00)
+ * agar validasi tanggal dan jam di semua halaman memakai acuan yang sama. */
 export const JAM_OPERASIONAL = Object.freeze({
   0: null,
   1: { mulai: "08:00", selesai: "17:00" },
