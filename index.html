@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  File: index.html
+  Fungsi: Halaman profil utama Teras JTI (beranda, tentang, fasilitas, menu favorit, galeri, alur, jadwal, FAQ, kontak).
+  Terhubung dengan: Bootstrap 5.3.3 CDN, base.css, layout.css, button.css, card.css, form.css, status.css, table.css, patterns.css, navbar.js, carousel-pola-c.js.
+-->
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -25,7 +30,8 @@
   </head>
   <body class="page-profil">
     <!-- ====================================================================
-         POLA 0: NAVBAR KAPSUL GELAP MELAYANG (Floating Dark Capsule)
+         NAVBAR KAPSUL MELAYANG + SIDEBAR MOBILE (Bootstrap Offcanvas)
+         Komponen Bootstrap: d-none d-xl-flex (desktop), d-xl-none & offcanvas-end (mobile)
          ==================================================================== -->
     <header class="pola-navbar-wrapper">
       <div class="pola-navbar-row">
@@ -105,7 +111,8 @@
     <div class="layout-wrapper">
       <main>
         <!-- ==================================================================
-             POLA A: HERO FOTO FULL (Cover Penuh, Tipografi Raksasa, Eager Load)
+             SECTION BERANDA / HERO: Foto ruang + gradasi navy + ilustrasi + tombol CTA utama
+             Komponen Bootstrap: pt-3 (spasi atas)
              ================================================================== -->
         <section id="beranda" class="layout-container pt-3">
           <div class="pola-hero">
@@ -150,7 +157,7 @@
         </section>
 
         <!-- ==================================================================
-             POLA B: INTRO 2 KOLOM (Teks & Statistik Kiri + 3 Kartu Fitur Kanan)
+             SECTION TENTANG: Penjelasan tujuan Teras JTI, 3 kanal kontak, dan statistik ringkas
              ================================================================== -->
         <section id="tentang" class="layout-container section-spacer">
           <div class="pola-b-grid">
@@ -265,7 +272,7 @@
         </section>
 
         <!-- ==================================================================
-             POLA D: BARIS 3 KARTU CAMPURAN (1 Lebar Slate-Blue + 2 Foto Cover)
+             SECTION FASILITAS: Ringkasan pilihan ruangan (Katalog, Area Indoor, Ruang VIP)
              ================================================================== -->
         <section id="fasilitas" class="layout-container section-spacer">
           <div class="pola-d-grid">
@@ -335,7 +342,7 @@
         </section>
 
         <!-- ==================================================================
-             MENU FAVORIT TERAS JTI (Cuplikan Menu & Tautan ke Halaman Menu)
+             SECTION MENU FAVORIT: Cuplikan 4 menu andalan + tombol ke halaman menu.html
              ================================================================== -->
         <section id="menu" class="layout-container section-spacer" aria-labelledby="judul-menu-favorit">
           <div class="section-title-wrap">
@@ -459,7 +466,7 @@
         </section>
 
         <!-- ==================================================================
-             POLA C: PANEL CAROUSEL KARTU PORTRAIT (Pita Full-Bleed Tanpa Border)
+             SECTION GALERI: Carousel foto ruangan (dikontrol oleh carousel-pola-c.js)
              ================================================================== -->
         <section id="galeri" class="pola-c-section-fullbleed">
           <div class="layout-container">
@@ -581,7 +588,7 @@
         </section>
 
         <!-- ==================================================================
-             POLA E: HEADING + 3 LANGKAH BERURUT (ALUR RESERVASI)
+             SECTION ALUR: 3 langkah singkat cara memesan ruangan di Teras JTI
              ================================================================== -->
         <section id="alur" class="layout-container section-spacer">
           <h2 class="pola-e-heading">Alur Praktis Reservasi Ruangan</h2>
@@ -614,7 +621,7 @@
         </section>
 
         <!-- ==================================================================
-             SECTION JADWAL & ATURAN (2 Kolom Seimbang)
+             SECTION JADWAL & ATURAN: Tabel jam operasional layanan dan tata tertib ruangan
              ================================================================== -->
         <section id="jadwal" class="layout-container section-spacer">
           <div class="jadwal-aturan-grid">
@@ -662,7 +669,8 @@
         </section>
 
         <!-- ==================================================================
-             SECTION FAQ (Accordion Bootstrap Bersih Terpusat 880px)
+             SECTION FAQ: Daftar pertanyaan umum memakai komponen Accordion Bootstrap
+             Komponen Bootstrap: .accordion, .accordion-item, .accordion-button, .accordion-collapse
              ================================================================== -->
         <section id="faq" class="layout-container section-spacer">
           <div class="layout-faq-content">
@@ -780,7 +788,7 @@
         </section>
 
         <!-- ==================================================================
-             SECTION KONTAK & LOKASI
+             SECTION KONTAK & LOKASI: Alamat Gedung JTI Polije, petunjuk arah, dan ajakan reservasi
              ================================================================== -->
         <section id="kontak" class="layout-container section-spacer">
           <div class="kontak-grid">
@@ -826,7 +834,7 @@
       </main>
 
       <!-- ====================================================================
-           POLA F: FOOTER NAVY FULL-WIDTH (Sudut Atas Membulat Radius 24px)
+           FOOTER: Identitas + logo, tautan navigasi, jam buka, dan grid ikon kontak
            ==================================================================== -->
       <footer class="pola-footer">
         <div class="layout-container">

@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  File: detail-tempat.html
+  Fungsi: Halaman detail ruangan (foto, fasilitas, jam operasional) yang dirender dinamis oleh booking-flow.js.
+  Terhubung dengan: Bootstrap 5.3.3 CDN, base.css, layout.css, button.css, card.css, form.css, status.css, table.css, patterns.css, detail-tempat.css, navbar.js, booking-flow.js.
+-->
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -21,6 +26,7 @@
     <link rel="stylesheet" href="assets/css/detail-tempat.css" />
   </head>
   <body class="page-profil">
+    <!-- Navbar kapsul utama + sidebar mobile (Bootstrap Offcanvas & d-xl-flex / d-xl-none) -->
     <header class="pola-navbar-wrapper">
       <div class="pola-navbar-row">
         <div class="pola-navbar-capsule">
@@ -101,7 +107,7 @@
         <div class="detail-grid">
           <!-- Kolom Kiri: Info Tempat & Kalender Ketersediaan -->
           <div class="detail-main-col">
-            <!-- Info Tempat Card -->
+            <!-- Section Info Tempat: foto, deskripsi, fasilitas, jam operasional, dan tata tertib -->
             <section class="detail-card">
               <div class="tempat-photo-box">
                 <img
@@ -149,7 +155,7 @@
               </div>
             </section>
 
-            <!-- Kalender Ketersediaan Interaktif -->
+            <!-- Section Kalender Ketersediaan: tampilan kalender statis (Bootstrap d-flex, badge) -->
             <section class="detail-card">
               <div class="d-flex justify-content-between align-items-center mb-3">
                 <h2 class="kalender-heading m-0">Pilih Tanggal &middot; November 2026</h2>
@@ -221,7 +227,7 @@
             </section>
           </div>
 
-          <!-- Kolom Kanan: Form Reservasi Cepat -->
+          <!-- Kolom Kanan: Form Reservasi Cepat (Bootstrap sticky-top & form-select) -->
           <aside class="detail-side-col">
             <section class="detail-card reservasi-card sticky-top" style="top: 80px;">
               <h2 class="reservasi-heading">Formulir Reservasi</h2>

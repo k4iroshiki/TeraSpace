@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  File: menu.html
+  Fungsi: Halaman katalog lengkap makanan, camilan, minuman, dan dessert Teras JTI beserta keranjang opsional.
+  Terhubung dengan: Bootstrap 5.3.3 CDN, base.css, layout.css, button.css, status.css, patterns.css, menu.css, navbar.js, menu-flow.js.
+-->
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -22,6 +27,7 @@
     <link rel="stylesheet" href="assets/css/menu.css" />
   </head>
   <body class="page-profil">
+    <!-- Navbar kapsul utama + sidebar mobile (Bootstrap Offcanvas & d-xl-flex / d-xl-none) -->
     <header class="pola-navbar-wrapper">
       <div class="pola-navbar-row">
         <div class="pola-navbar-capsule">
@@ -95,7 +101,7 @@
 
     <div class="layout-wrapper">
       <main class="layout-container menu-main">
-        <!-- Hero Halaman Menu -->
+        <!-- Section Hero Menu: judul halaman dan penjelasan pemesanan menu opsional -->
         <section class="menu-hero" aria-labelledby="judul-menu">
           <span class="menu-hero-eyebrow">TERAS JTI BY ARSENET</span>
           <h1 id="judul-menu" class="menu-hero-title">Daftar Menu Teras JTI</h1>
@@ -104,7 +110,7 @@
           </p>
         </section>
 
-        <!-- Menu Andalan -->
+        <!-- Section Menu Andalan: 4 item unggulan yang diisi otomatis oleh menu-flow.js -->
         <section class="menu-featured-section" aria-labelledby="judul-andalan">
           <div class="menu-section-head">
             <div>
@@ -115,7 +121,7 @@
           <div id="menu-andalan-grid" class="menu-featured-grid"></div>
         </section>
 
-        <!-- Semua Menu + Filter Kategori -->
+        <!-- Section Semua Menu: tombol filter kategori, pencarian (label visually-hidden Bootstrap), dan grid menu -->
         <section aria-labelledby="judul-semua-menu">
           <div class="menu-section-head">
             <div>
@@ -237,7 +243,7 @@
       </div>
     </aside>
 
-    <!-- Modal Detail Menu -->
+    <!-- Modal Detail Menu: komponen Bootstrap Modal untuk menampilkan detail tiap item -->
     <div class="modal fade" id="modal-detail-menu" tabindex="-1" aria-labelledby="judul-modal-detail" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -250,7 +256,7 @@
       </div>
     </div>
 
-    <!-- Modal Keranjang Menu -->
+    <!-- Modal Keranjang Menu: komponen Bootstrap Modal + list-group untuk meninjau pesanan sebelum reservasi -->
     <div class="modal fade" id="modal-keranjang" tabindex="-1" aria-labelledby="judul-modal-keranjang" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">

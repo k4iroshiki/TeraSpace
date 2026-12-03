@@ -1,4 +1,9 @@
 <!doctype html>
+<!--
+  File: reservasi.html
+  Fungsi: Halaman formulir reservasi 3 langkah (pilih tempat, tanggal & jam, data diri) yang dikirim ke WhatsApp kasir.
+  Terhubung dengan: Bootstrap 5.3.3 CDN, base.css, layout.css, button.css, card.css, form.css, status.css, table.css, patterns.css, reservasi.css, navbar.js, booking-flow.js.
+-->
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
@@ -20,6 +25,7 @@
     <link rel="stylesheet" href="assets/css/reservasi.css" />
   </head>
   <body class="page-profil dash-body">
+    <!-- Navbar kapsul utama + sidebar mobile (Bootstrap Offcanvas & d-xl-flex / d-xl-none) -->
     <header class="pola-navbar-wrapper">
       <div class="pola-navbar-row">
         <div class="pola-navbar-capsule">
@@ -98,7 +104,7 @@
       </div>
 
       <div class="dash-grid">
-        <!-- Area Langkah Reservasi (Kolom Kiri) -->
+        <!-- Section Formulir 3 Langkah: diatur perpindahan panelnya oleh booking-flow.js (Bootstrap visually-hidden) -->
         <section class="dash-card dash-form" aria-labelledby="judul-reservasi">
           <h2 id="judul-reservasi" class="visually-hidden">Alur Pemesanan Tempat</h2>
 
