@@ -1,12 +1,12 @@
 /**
- * Fungsi file: menghubungkan katalog, detail, slot, dan formulir reservasi.
- * Dipakai oleh: dashboard.html, detail-tempat.html, ketersediaan.html, reservasi.html.
- * Jika dihapus: halaman kembali menjadi tampilan statis dan tidak dapat membuat reservasi baru.
+ * Fungsi file: menghubungkan halaman detail tempat dan formulir reservasi.
+ * Dipakai oleh: detail-tempat.html, reservasi.html.
+ * Jika dihapus: halaman tidak dapat memuat data tempat atau mengirim reservasi.
  */
 
-import { JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR, STATUS_RESERVASI } from "./data/tempat.js";
+import { JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR } from "./data/tempat.js";
 import { bacaKeranjangMenu, hitungRingkasanKeranjang } from "./menu-flow.js";
-import { buatReservasi, cekBentrok, getReservasi, getTempat, getTempatById } from "./storage.js";
+import { getTempat } from "./storage.js";
 
 const params = new URLSearchParams(window.location.search);
 
@@ -39,14 +39,6 @@ function formatJam(menit) {
   return `${String(Math.floor(menit / 60)).padStart(2, "0")}:${String(menit % 60).padStart(2, "0")}`;
 }
 
-function tempatDariUrl(daftar) {
-  return daftar.find((item) => item.id === params.get("tempat")) || daftar[0] || null;
-}
-
-function infoBiaya(tempat) {
-  return tempat.dp > 0 ? `DP ${rupiah(tempat.dp)}` : "GRATIS";
-}
-
 // Ambil foto utama atau tampilkan placeholder jika belum ada foto
 function renderFotoTempat(tempat, className, altText) {
   const src = tempat?.daftarFoto?.[0] || tempat?.foto;
@@ -58,38 +50,7 @@ function renderFotoTempat(tempat, className, altText) {
 }
 
 function tampilkanMasalah(root, pesan) {
-  root.innerHTML = `<section class="section-card"><h1>Halaman Tidak Dapat Ditampilkan</h1><p class="banner banner-gagal">${aman(pesan)}</p><a class="tombol" href="dashboard.html">Kembali ke Katalog</a></section>`;
-}
-
-async function tampilDashboard(root) {
-  const tempat = await getTempat();
-  root.innerHTML = `
-    <section class="kat-hero" aria-labelledby="judul-halaman">
-      <div><p class="kat-breadcrumb">Beranda / Tempat</p><h1 id="judul-halaman" class="kat-hero-title">Tempat Tersedia</h1>
-      <p class="kat-hero-desc">Pilih tempat yang sesuai, lalu cek waktu yang masih tersedia.</p>
-      <label for="cari">Cari tempat atau fasilitas</label><input id="cari" type="search" placeholder="Contoh: Ruang Diskusi atau Proyektor"></div>
-    </section>
-    <section class="kat-results-area" aria-labelledby="judul-daftar">
-      <div class="kat-results-head"><h2 id="judul-daftar" class="kat-results-count">${tempat.length} tempat</h2></div>
-      <div class="kat-grid" id="daftar-tempat"></div>
-      <p id="tempat-kosong" class="banner d-none">Tidak ada tempat yang cocok dengan pencarian Anda.</p>
-    </section>`;
-
-  const grid = root.querySelector("#daftar-tempat");
-  const kosong = root.querySelector("#tempat-kosong");
-  const render = (kata = "") => {
-    const dicari = kata.trim().toLowerCase();
-    const hasil = tempat.filter((item) => [item.nama, ...item.fasilitas].join(" ").toLowerCase().includes(dicari));
-    grid.innerHTML = hasil.map((item) => `<article class="kat-card">
-      <figure><img src="${aman(item.foto)}" alt="Foto ${aman(item.nama)}" width="640" height="360"></figure>
-      <h3>${aman(item.nama)}</h3><p class="kat-card-desc">Kapasitas ${item.kapasitas} orang · ${aman(item.fasilitas.join(", "))}</p>
-      <div class="kat-card-meta"><span class="label ${item.dp > 0 ? "label-dp" : "label-gratis"}">${infoBiaya(item)}</span></div>
-      <div class="kat-card-actions"><a class="tombol" href="detail-tempat.html?tempat=${encodeURIComponent(item.id)}">Lihat Detail &amp; Jadwal</a></div>
-    </article>`).join("");
-    kosong.classList.toggle("d-none", hasil.length > 0);
-  };
-  root.querySelector("#cari").addEventListener("input", (event) => render(event.target.value));
-  render();
+  root.innerHTML = `<section class="section-card"><h1>Halaman Tidak Dapat Ditampilkan</h1><p class="banner banner-gagal">${aman(pesan)}</p><a class="tombol" href="index.html">Kembali ke Beranda</a></section>`;
 }
 
 async function tampilDetail(root) {
@@ -113,46 +74,10 @@ async function tampilDetail(root) {
     <p class="tempat-kapasitas">${aman(tempat.lokasi)} &middot; Kapasitas maksimal ${tempat.kapasitas} orang</p>
     <p>${aman(tempat.deskripsi || "")}</p>
     <h2>Fasilitas</h2><div class="fasilitas-list">${tempat.fasilitas.map((item) => `<span class="fasilitas-tag">${aman(item)}</span>`).join("")}</div>
-    <h2>Jam Operasional</h2><p>Senin–Jumat 08:00–16:00 WIB &middot; Sabtu 08:00–12:00 WIB &middot; Minggu tutup.</p></section>
+    <h2>Jam Operasional</h2><p>Senin–Sabtu 08:00–17:00 WIB &middot; Minggu tutup.</p></section>
     <aside class="detail-side-col"><section class="detail-card reservasi-card"><h2 class="reservasi-heading">Reservasi Tempat</h2>
     <p>Lanjutkan untuk memilih tanggal, jam, dan mengisi data diri.</p>
     <a class="btn-reservasi" href="reservasi.html?tempat=${encodeURIComponent(tempat.id)}">Pilih ${aman(tempat.nama)}</a></section></aside></div></div>`;
-}
-
-async function tampilKetersediaan(root) {
-  const tempat = await getTempatById(params.get("tempat"));
-  if (!tempat) return tampilkanMasalah(root, "Pilih tempat dari katalog terlebih dahulu.");
-  const minTanggal = tanggalWibHariIni();
-  const awal = params.get("tanggal") >= minTanggal ? params.get("tanggal") : minTanggal;
-  root.innerHTML = `<a class="kembali-link" href="detail-tempat.html?tempat=${encodeURIComponent(tempat.id)}">Kembali ke Detail Tempat</a>
-    <section class="section-card"><div class="page-header"><div><h1 class="page-heading">Ketersediaan · ${aman(tempat.nama)}</h1><p class="page-subheading">Pilih satu slot kosong untuk melanjutkan.</p></div><span class="label ${tempat.dp > 0 ? "label-dp" : "label-gratis"}">${infoBiaya(tempat)}</span></div>
-    <label for="tanggal-slot">Tanggal Reservasi</label><input id="tanggal-slot" type="date" min="${minTanggal}" value="${awal}">
-    <p id="slot-pesan" class="form-error-msg" aria-live="polite"></p><div class="table-responsive"><table><caption>Slot tersedia</caption><thead><tr><th>Waktu</th><th>Status</th><th>Pilih</th></tr></thead><tbody id="slot-list"></tbody></table></div>
-    <a id="lanjut-form" class="tombol" href="#" aria-disabled="true">Lanjut ke Formulir Reservasi</a></section>`;
-  const input = root.querySelector("#tanggal-slot");
-  const list = root.querySelector("#slot-list");
-  const pesan = root.querySelector("#slot-pesan");
-  const lanjut = root.querySelector("#lanjut-form");
-  let slotDipilih = null;
-  const render = async () => {
-    const aturan = JAM_OPERASIONAL[hariUntuk(input.value)];
-    slotDipilih = null; lanjut.href = "#"; lanjut.setAttribute("aria-disabled", "true");
-    if (!aturan) { list.innerHTML = ""; pesan.textContent = "Teras JTI tutup pada hari Minggu. Pilih hari lain."; return; }
-    pesan.textContent = "";
-    const mulai = jamKeMenit(aturan.mulai); const selesai = jamKeMenit(aturan.selesai);
-    const slots = [];
-    for (let menit = mulai; menit < selesai; menit += 60) slots.push([formatJam(menit), formatJam(menit + 60)]);
-    const hasil = await Promise.all(slots.map(async ([dari, sampai]) => ({ dari, sampai, bentrok: await cekBentrok(tempat.id, input.value, dari, sampai) })));
-    list.innerHTML = hasil.map(({ dari, sampai, bentrok }) => `<tr${bentrok ? " class=\"table-light text-muted\"" : ""}><td>${dari}–${sampai} WIB</td><td><span class="label ${bentrok ? "label-selesai" : "label-gratis"}">${bentrok ? "Terisi" : "Tersedia"}</span></td><td>${bentrok ? "Tidak tersedia" : `<input type="radio" name="slot" value="${dari}|${sampai}" aria-label="Pilih slot ${dari} sampai ${sampai}">`}</td></tr>`).join("");
-    list.querySelectorAll('input[name="slot"]').forEach((radio) => radio.addEventListener("change", () => {
-      slotDipilih = radio.value.split("|");
-      lanjut.href = `reservasi.html?tempat=${encodeURIComponent(tempat.id)}&tanggal=${input.value}&mulai=${slotDipilih[0]}&selesai=${slotDipilih[1]}`;
-      lanjut.setAttribute("aria-disabled", "false");
-    }));
-  };
-  input.addEventListener("change", () => { render().catch((error) => { pesan.textContent = error.message; }); });
-  lanjut.addEventListener("click", (event) => { if (!slotDipilih) event.preventDefault(); });
-  await render();
 }
 
 function pesanError(id, pesan) {
@@ -406,6 +331,6 @@ async function tampilFormulir(root) {
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("[data-booking-page]");
   if (!root) return;
-  const tampilan = { dashboard: tampilDashboard, detail: tampilDetail, ketersediaan: tampilKetersediaan, reservasi: tampilFormulir }[root.dataset.bookingPage];
-  tampilan(root).catch((error) => tampilkanMasalah(root, error.message));
+  const tampilan = { detail: tampilDetail, reservasi: tampilFormulir }[root.dataset.bookingPage];
+  if (tampilan) tampilan(root).catch((error) => tampilkanMasalah(root, error.message));
 });
