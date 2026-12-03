@@ -130,10 +130,11 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .section-subheading {
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: #64748b;
-  margin: 0;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: var(--abu, #4b5563);
+  max-width: 65ch;
+  margin: 0 auto;
 }
 
 /* Tombol Pill Standar (Target Sentuh Min 44px) */
@@ -209,37 +210,6 @@ body.page-profil footer:not(.pola-footer) {
 .btn-pill-outline-navy:hover {
   background-color: rgba(31, 42, 68, 0.08);
   color: var(--navy-hover, #151D30);
-}
-
-/* Varian Aksen Kuning (mencolok) — dipakai untuk pill Login di navbar.
-   Latar --kuning (#f59e0b), teks navy gelap agar kontras tinggi. */
-.btn-pill-accent {
-  background-color: var(--kuning, #f59e0b);
-  color: var(--navy, #1F2A44);
-  border-color: var(--kuning, #f59e0b);
-}
-
-.btn-pill-accent:hover {
-  background-color: var(--kuning-muda, #f9d130);
-  border-color: var(--kuning-muda, #f9d130);
-  color: var(--navy-hover, #151D30);
-  transform: translateY(-1px);
-}
-
-/* Spacing khusus untuk pill button di dalam kapsul navbar */
-.pola-navbar-capsule .btn-pill-accent {
-  margin-left: 16px;
-  flex-shrink: 0;
-}
-
-/* Override: warna teks navy tetap terjaga meski di dalam kapsul yang force-putih */
-.pola-navbar-capsule .btn-pill-accent,
-.pola-navbar-capsule .btn-pill-accent:link,
-.pola-navbar-capsule .btn-pill-accent:visited,
-.pola-navbar-capsule .btn-pill-accent:hover,
-.pola-navbar-capsule .btn-pill-accent:focus,
-.pola-navbar-capsule .btn-pill-accent:active {
-  color: var(--navy, #1F2A44) !important;
 }
 
 /* --------------------------------------------------------------------------
@@ -436,27 +406,6 @@ body.page-profil footer:not(.pola-footer) {
   flex: none;
 }
 
-/* Pill Masuk di luar kapsul navbar — ukuran standar .btn-pill (44px),
-   sejajar vertikal dengan tengah kapsul */
-.pola-navbar-login-pill {
-  flex: none;
-}
-
-/* Tautan Masuk di drawer mobile — aksen kuning */
-.pola-navbar-mobile-login {
-  background-color: var(--kuning, #f59e0b);
-  color: var(--navy, #1F2A44) !important;
-  font-weight: 700;
-  margin-top: 8px;
-  border: 1px solid transparent;
-}
-
-.pola-navbar-mobile-login:hover,
-.pola-navbar-mobile-login.active {
-  background-color: var(--kuning-muda, #f9d130);
-  color: var(--navy-hover, #151D30) !important;
-}
-
 /* Tombol Hamburger (< 1200px) */
 .pola-navbar-hamburger {
   display: grid;
@@ -619,10 +568,10 @@ body.page-profil footer:not(.pola-footer) {
 
 .pola-hero-desc {
   margin: 0 0 24px;
-  color: rgba(255, 255, 255, 0.95);
-  font-size: clamp(0.95rem, 1.5vw, 1.125rem);
+  color: rgba(255, 255, 255, 0.96);
+  font-size: clamp(1rem, 1.5vw, 1.125rem);
   line-height: 1.6;
-  max-width: 520px;
+  max-width: 65ch;
   text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -659,11 +608,11 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .pola-b-desc {
-  color: #4b5563;
+  color: #374151;
   font-size: 1rem;
   line-height: 1.65;
   margin: 0 0 20px;
-  max-width: 540px;
+  max-width: 65ch;
 }
 
 .pola-b-socials {
@@ -752,18 +701,18 @@ body.page-profil footer:not(.pola-footer) {
 .pola-b-card {
   background-color: var(--slate-blue, #5B6B8A);
   border-radius: var(--radius-card, 16px);
-  padding: 16px 18px;
+  padding: 18px 20px;
   display: flex;
   align-items: flex-start;
   gap: 16px;
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(91, 107, 138, 0.16);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 3px 8px rgba(15, 23, 42, 0.1);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .pola-b-card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(91, 107, 138, 0.24);
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.22), 0 6px 12px rgba(15, 23, 42, 0.14);
 }
 
 .pola-b-tile-icon {
@@ -787,9 +736,9 @@ body.page-profil footer:not(.pola-footer) {
 
 .pola-b-card-body p {
   margin: 0;
-  font-size: 0.8125rem;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.96);
 }
 
 /* --------------------------------------------------------------------------
@@ -814,6 +763,7 @@ body.page-profil footer:not(.pola-footer) {
   position: relative;
   display: flex;
   flex-direction: column;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14), 0 3px 8px rgba(15, 23, 42, 0.08);
 }
 
 /* Kartu 1: Lebar Slate-Blue */
@@ -822,21 +772,22 @@ body.page-profil footer:not(.pola-footer) {
   color: #ffffff;
   padding: clamp(24px, 3.5vw, 36px);
   justify-content: space-between;
-  box-shadow: 0 4px 16px rgba(91, 107, 138, 0.18);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 3px 8px rgba(15, 23, 42, 0.1);
 }
 
 .pola-d-card-wide h3 {
   font-family: var(--font-judul, "Montserrat", sans-serif);
-  font-size: 1.35rem;
+  font-size: clamp(1.25rem, 2vw, 1.45rem);
   font-weight: 700;
   color: #ffffff;
   margin: 0 0 10px;
 }
 
 .pola-d-card-wide p {
-  font-size: 0.9rem;
-  line-height: 1.55;
-  color: rgba(255, 255, 255, 0.95);
+  font-size: 1rem;
+  line-height: 1.6;
+  max-width: 65ch;
+  color: rgba(255, 255, 255, 0.96);
   margin: 0;
 }
 
@@ -906,9 +857,9 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .pola-d-photo-bottom p {
-  font-size: 0.8125rem;
-  line-height: 1.4;
-  color: rgba(255, 255, 255, 0.95);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.96);
   margin: 0;
 }
 
@@ -946,11 +897,15 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .pola-c-header-desc {
-  font-size: 0.9375rem;
-  line-height: 1.55;
-  color: #4b5563;
-  max-width: 440px;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
+  max-width: 65ch;
   margin: 0;
+}
+
+.pola-c-bottom-desc {
+  margin-top: 20px;
 }
 
 /* Carousel Rail */
@@ -989,7 +944,7 @@ body.page-profil footer:not(.pola-footer) {
   justify-content: space-between;
   padding: 16px;
   color: #ffffff;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16), 0 3px 8px rgba(15, 23, 42, 0.08);
 }
 
 @media (max-width: 1100px) {
@@ -1179,9 +1134,10 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .pola-e-body p {
-  font-size: 0.875rem;
-  line-height: 1.5;
-  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
+  max-width: 65ch;
   margin: 0;
 }
 
@@ -1206,7 +1162,7 @@ body.page-profil footer:not(.pola-footer) {
   border: 1px solid var(--garis, #d1d5db);
   border-radius: var(--radius-card, 16px);
   padding: clamp(20px, 3vw, 32px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 .info-card h3 {
@@ -1219,17 +1175,17 @@ body.page-profil footer:not(.pola-footer) {
 
 .info-card-note {
   color: var(--abu, #4b5563);
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   margin-top: 14px;
   margin-bottom: 0;
-  line-height: 1.45;
+  line-height: 1.55;
 }
 
 .tata-tertib-list {
   margin: 0;
   padding-left: 20px;
-  color: var(--abu, #4b5563);
-  font-size: 0.875rem;
+  color: #374151;
+  font-size: 1rem;
   line-height: 1.65;
 }
 
@@ -1246,12 +1202,13 @@ body.page-profil footer:not(.pola-footer) {
   margin-bottom: 12px;
   overflow: hidden;
   background-color: #ffffff;
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07), 0 2px 4px rgba(15, 23, 42, 0.04);
 }
 
 .faq-accordion .accordion-button {
   padding: 16px 20px;
   font-family: var(--font-isi, "Poppins", sans-serif);
-  font-size: 0.95rem;
+  font-size: 1rem;
   font-weight: 600;
   color: var(--navy, #1F2A44);
   background-color: #ffffff;
@@ -1271,9 +1228,9 @@ body.page-profil footer:not(.pola-footer) {
 
 .faq-accordion .accordion-body {
   padding: 16px 20px;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: #4b5563;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: #374151;
   border-top: 1px solid #f1f5f9;
 }
 
@@ -1298,7 +1255,7 @@ body.page-profil footer:not(.pola-footer) {
   border: 1px solid var(--garis, #d1d5db);
   border-radius: var(--radius-card, 16px);
   padding: clamp(20px, 3vw, 32px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.05);
 }
 
 .lokasi-box h3 {
@@ -1310,10 +1267,11 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .lokasi-alamat {
-  color: var(--abu, #4b5563);
-  font-size: 0.875rem;
+  color: #374151;
+  font-size: 1rem;
   margin-bottom: 14px;
-  line-height: 1.55;
+  line-height: 1.6;
+  max-width: 65ch;
 }
 
 .petunjuk-arah-box {
@@ -1321,9 +1279,9 @@ body.page-profil footer:not(.pola-footer) {
   border: 1px solid #e2e8f0;
   border-radius: 10px;
   padding: 14px 16px;
-  color: #475569;
-  font-size: 0.875rem;
-  line-height: 1.5;
+  color: #374151;
+  font-size: 1rem;
+  line-height: 1.6;
 }
 
 .kontak-list {
@@ -1333,8 +1291,9 @@ body.page-profil footer:not(.pola-footer) {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  font-size: 0.9rem;
-  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #374151;
 }
 
 .cta-banner-pola {
@@ -1344,7 +1303,7 @@ body.page-profil footer:not(.pola-footer) {
   padding: clamp(32px, 5vw, 48px) clamp(24px, 4vw, 40px);
   text-align: center;
   margin-top: 36px;
-  box-shadow: 0 8px 24px rgba(31, 42, 68, 0.18);
+  box-shadow: 0 14px 32px rgba(15, 23, 42, 0.22), 0 4px 10px rgba(15, 23, 42, 0.12);
 }
 
 .cta-banner-pola h2 {
@@ -1356,11 +1315,11 @@ body.page-profil footer:not(.pola-footer) {
 }
 
 .cta-banner-pola p {
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 600px;
+  color: rgba(255, 255, 255, 0.95);
+  max-width: 65ch;
   margin: 0 auto 24px;
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 /* --------------------------------------------------------------------------
@@ -1390,26 +1349,67 @@ body.page-profil footer:not(.pola-footer) {
   }
 }
 
+.pola-footer-brand-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 10px;
+}
+
+.pola-footer-logos {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 4px;
+}
+
+.pola-footer-logo-img {
+  display: block;
+  width: auto;
+  height: 64px;
+  max-width: 220px;
+  object-fit: contain;
+}
+
+.pola-footer-package-logo {
+  display: block;
+  width: auto;
+  height: 64px;
+  max-width: 240px;
+  object-fit: contain;
+  margin-top: 4px;
+}
+
 .pola-footer-brand-title {
   font-family: var(--font-judul, "Montserrat", sans-serif);
   font-size: 1.35rem;
   font-weight: 700;
   color: #ffffff;
-  margin: 0 0 10px;
+  margin: 0;
 }
 
 .pola-footer-desc {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+  max-width: 42ch;
+}
+
+.pola-footer-meta {
   font-size: 0.875rem;
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 0 0 16px;
-  max-width: 380px;
+  color: rgba(255, 255, 255, 0.85);
+  margin: 0;
 }
 
 .pola-footer-col h3 {
   font-family: var(--font-judul, "Montserrat", sans-serif);
   font-size: 1rem;
-  font-weight: 600;
+  font-weight: 700;
   color: #ffffff;
   margin: 0 0 14px;
 }
@@ -1424,25 +1424,34 @@ body.page-profil footer:not(.pola-footer) {
   margin-bottom: 10px;
 }
 
+.pola-footer-info li {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
 .pola-footer-links a {
-  color: rgba(255, 255, 255, 0.75);
+  display: inline-block;
+  padding: 4px 0;
+  color: rgba(255, 255, 255, 0.88);
   text-decoration: none;
-  font-size: 0.875rem;
+  font-size: 0.9375rem;
   transition: color 0.15s ease;
 }
 
 .pola-footer-links a:hover {
   color: #ffffff;
+  text-decoration: underline;
 }
 
 .pola-footer-bottom {
   padding-top: 24px;
-  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 14px;
-  font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.7);
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.85);
 }
