@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Daftar menu makanan, camilan, minuman, dan dessert Teras JTI Politeknik Negeri Jember."
+    />
+    <title>Menu - Teras JTI</title>
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS Modular -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components/button.css" />
+    <link rel="stylesheet" href="assets/css/components/status.css" />
+    <link rel="stylesheet" href="assets/css/components/patterns.css" />
+    <link rel="stylesheet" href="assets/css/menu.css" />
+  </head>
+  <body class="page-profil">
+    <header class="pola-navbar-wrapper">
+      <div class="pola-navbar-row">
+        <div class="pola-navbar-capsule">
+          <a class="pola-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
+            <div class="pola-navbar-logo-circle">
+              <img
+                src="assets/images/logo/Teras-JTI-logo.webp"
+                alt="Logo Teras JTI Polije"
+                width="26"
+                height="26"
+              />
+            </div>
+            <span class="pola-navbar-brand-name">TeraSpace</span>
+          </a>
+
+          <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Utama">
+            <ul class="pola-navbar-links">
+              <li><a class="pola-navbar-link" href="index.html#beranda">Beranda</a></li>
+              <li><a class="pola-navbar-link" href="index.html#tentang">Tentang</a></li>
+              <li><a class="pola-navbar-link" href="index.html#fasilitas">Fasilitas</a></li>
+              <li><a class="pola-navbar-link active" aria-current="page" href="menu.html">Menu</a></li>
+              <li><a class="pola-navbar-link" href="index.html#jadwal">Jadwal</a></li>
+              <li><a class="pola-navbar-link" href="index.html#kontak">Kontak</a></li>
+            </ul>
+          </nav>
+
+          <a href="reservasi.html" class="btn-pill btn-pill-accent d-none d-xl-flex" aria-label="Buat Reservasi Teras JTI">
+            Reservasi
+          </a>
+
+          <div class="pola-navbar-actions d-xl-none">
+            <button
+              class="pola-navbar-hamburger"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navMobilePanel"
+              aria-controls="navMobilePanel"
+              aria-expanded="false"
+              aria-label="Buka menu navigasi"
+            >
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <nav class="collapse d-xl-none pola-navbar-mobile-panel" id="navMobilePanel" aria-label="Navigasi mobile">
+        <ul class="pola-navbar-mobile-links">
+          <li><a class="pola-navbar-mobile-link" href="index.html#beranda">Beranda</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#tentang">Tentang</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#fasilitas">Fasilitas</a></li>
+          <li><a class="pola-navbar-mobile-link active" aria-current="page" href="menu.html">Menu</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#jadwal">Jadwal</a></li>
+          <li><a class="pola-navbar-mobile-link pola-navbar-mobile-login" href="reservasi.html">Reservasi</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <div class="layout-wrapper">
+      <main class="layout-container menu-main">
+        <!-- Hero Halaman Menu -->
+        <section class="menu-hero" aria-labelledby="judul-menu">
+          <span class="menu-hero-eyebrow">TERAS JTI BY ARSENET</span>
+          <h1 id="judul-menu" class="menu-hero-title">Daftar Menu Teras JTI</h1>
+          <p class="menu-hero-desc">
+            Pilih makanan, camilan, minuman, atau dessert untuk menemani waktu kolaborasi Anda. Pemesanan menu bersifat opsional dan dapat langsung disisipkan ke pesan reservasi WhatsApp.
+          </p>
+        </section>
+
+        <!-- Menu Andalan -->
+        <section class="menu-featured-section" aria-labelledby="judul-andalan">
+          <div class="menu-section-head">
+            <div>
+              <h2 id="judul-andalan" class="menu-section-title">Menu Andalan</h2>
+              <p class="menu-section-sub">Pilihan utama dari katalog Teras JTI (termasuk signature Brown Sugar Latte).</p>
+            </div>
+          </div>
+          <div id="menu-andalan-grid" class="menu-featured-grid"></div>
+        </section>
+
+        <!-- Semua Menu + Filter Kategori -->
+        <section aria-labelledby="judul-semua-menu">
+          <div class="menu-section-head">
+            <div>
+              <h2 id="judul-semua-menu" class="menu-section-title">Jelajahi Semua Menu</h2>
+              <p class="menu-section-sub">Klik Detail untuk melihat informasi menu, atau gunakan tombol + untuk memasukkan ke pesanan.</p>
+            </div>
+          </div>
+
+          <div class="menu-controls">
+            <div id="menu-filter-list" class="menu-filter-list" role="group" aria-label="Filter kategori menu"></div>
+            <div class="menu-search-wrap">
+              <label for="menu-cari" class="visually-hidden">Cari nama menu</label>
+              <input
+                type="search"
+                id="menu-cari"
+                class="menu-search-input"
+                placeholder="Cari menu (contoh: Latte, Katsu)..."
+              />
+            </div>
+          </div>
+
+          <div id="menu-grid" class="menu-grid"></div>
+          <p id="menu-kosong" class="banner mt-3" hidden>Menu tidak ditemukan untuk pencarian atau kategori tersebut.</p>
+        </section>
+      </main>
+
+      <!-- Footer Sama Dengan Halaman Utama -->
+      <footer class="pola-footer">
+        <div class="layout-container">
+          <div class="pola-footer-grid">
+            <div class="pola-footer-col">
+              <p class="pola-footer-brand-title">Teras JTI</p>
+              <p class="pola-footer-desc">
+                Pusat kolaborasi akademik dan fasilitas co-working space Jurusan Teknologi Informasi Politeknik Negeri Jember.
+              </p>
+              <small class="text-white-50 d-block">
+                Halaman Sisi Utara, Gedung Jurusan TI POLIJE
+              </small>
+            </div>
+
+            <div class="pola-footer-col">
+              <h3>Navigasi Layanan</h3>
+              <ul class="pola-footer-links">
+                <li><a href="reservasi.html">Buat Reservasi</a></li>
+                <li><a href="menu.html">Daftar Menu</a></li>
+                <li><a href="index.html#fasilitas">Fasilitas Ruang</a></li>
+                <li><a href="about/tentang.html">Dokumentasi Tim</a></li>
+              </ul>
+            </div>
+
+            <div class="pola-footer-col">
+              <h3>Bantuan</h3>
+              <ul class="pola-footer-links">
+                <li><a href="index.html#faq">Pusat Bantuan FAQ</a></li>
+                <li><a href="index.html#jadwal">Jam Operasional</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="pola-footer-bottom">
+            <p class="mb-0">&copy; 2026 Teras JTI &middot; Kelompok 4 (NoBugNoCry)</p>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Bar Keranjang Mengambang -->
+    <aside id="menu-cart-bar" class="menu-cart-bar" aria-label="Ringkasan pesanan menu" hidden>
+      <div class="menu-cart-summary">
+        <span id="menu-cart-count" class="menu-cart-count">0 item dipilih</span>
+        <span id="menu-cart-total" class="menu-cart-total">Perkiraan: Rp 0</span>
+      </div>
+      <div class="menu-cart-actions">
+        <button type="button" class="btn-pill btn-pill-outline-white" data-bs-toggle="modal" data-bs-target="#modal-keranjang">
+          Lihat Keranjang
+        </button>
+        <a href="reservasi.html" class="btn-pill btn-pill-white">
+          Lanjut ke Reservasi &rarr;
+        </a>
+      </div>
+    </aside>
+
+    <!-- Modal Detail Menu -->
+    <div class="modal fade" id="modal-detail-menu" tabindex="-1" aria-labelledby="judul-modal-detail" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="judul-modal-detail">Detail Menu</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="modal-detail-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Keranjang Menu -->
+    <div class="modal fade" id="modal-keranjang" tabindex="-1" aria-labelledby="judul-modal-keranjang" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="judul-modal-keranjang">Keranjang Menu (Opsional)</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <ul id="keranjang-list" class="list-group list-group-flush mb-3"></ul>
+            <div class="d-flex justify-content-between fw-bold border-top pt-2">
+              <span>Perkiraan Total</span>
+              <span id="keranjang-modal-total">Rp 0</span>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+              Catatan: Pembayaran (termasuk opsi QRIS pada tahap berikutnya) dilakukan setelah konfirmasi kasir.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" id="btn-kosongkan-keranjang" class="btn btn-outline-secondary btn-sm">
+              Kosongkan
+            </button>
+            <a href="reservasi.html" class="btn btn-primary">Lanjut ke Reservasi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="assets/js/menu-flow.js"></script>
+  </body>
+</html>
