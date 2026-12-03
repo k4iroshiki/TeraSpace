@@ -56,7 +56,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileLinks = document.querySelectorAll(".pola-navbar-mobile-link[href^='#']");
   const allNavLinks = [...desktopLinks, ...mobileLinks];
 
-  const sectionIds = ["beranda", "tentang", "fasilitas", "galeri", "alur", "jadwal", "faq", "kontak"];
+  const sectionIds = ["beranda", "tentang", "fasilitas", "menu", "galeri", "alur", "jadwal", "faq", "kontak"];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
