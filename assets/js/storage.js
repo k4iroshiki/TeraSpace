@@ -82,12 +82,22 @@ function validasiDataReservasi(data, tempat) {
 /** CATATAN BACKEND: Semua fungsi publik mengembalikan Promise supaya penggantian ke fetch() tidak
  * memaksa halaman ditulis ulang. */
 export async function getTempat() {
-  return TEMPAT.map((tempat) => ({ ...tempat, fasilitas: [...tempat.fasilitas] }));
+  return TEMPAT.map((tempat) => ({
+    ...tempat,
+    fasilitas: [...tempat.fasilitas],
+    daftarFoto: [...(tempat.daftarFoto || [])],
+  }));
 }
 
 export async function getTempatById(id) {
   const tempat = TEMPAT.find((item) => item.id === id);
-  return tempat ? { ...tempat, fasilitas: [...tempat.fasilitas] } : null;
+  return tempat
+    ? {
+        ...tempat,
+        fasilitas: [...tempat.fasilitas],
+        daftarFoto: [...(tempat.daftarFoto || [])],
+      }
+    : null;
 }
 
 export async function getReservasi() {

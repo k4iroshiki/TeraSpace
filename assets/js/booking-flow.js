@@ -46,6 +46,16 @@ function infoBiaya(tempat) {
   return tempat.dp > 0 ? `DP ${rupiah(tempat.dp)}` : "GRATIS";
 }
 
+// Ambil foto utama atau tampilkan placeholder jika belum ada foto
+function renderFotoTempat(tempat, className, altText) {
+  const src = tempat?.daftarFoto?.[0] || tempat?.foto;
+  if (!src) {
+    return `<div class="${aman(className)} tempat-placeholder" role="img" aria-label="Foto ${aman(tempat?.nama || "tempat")} belum tersedia">Foto belum tersedia</div>`;
+  }
+  const alt = altText || `Foto area ${tempat.nama} Teras JTI`;
+  return `<img src="${aman(src)}" alt="${aman(alt)}" class="${aman(className)}" loading="lazy" width="640" height="400" />`;
+}
+
 function tampilkanMasalah(root, pesan) {
   root.innerHTML = `<section class="section-card"><h1>Halaman Tidak Dapat Ditampilkan</h1><p class="banner banner-gagal">${aman(pesan)}</p><a class="tombol" href="dashboard.html">Kembali ke Katalog</a></section>`;
 }
@@ -82,30 +92,30 @@ async function tampilDashboard(root) {
 }
 
 async function tampilDetail(root) {
-  const tempat = await getTempatById(params.get("tempat"));
+  const daftarTempat = await getTempat();
+  const idDiminta = params.get("tempat");
+  const tempat = idDiminta
+    ? daftarTempat.find((item) => item.id === idDiminta)
+    : daftarTempat[0];
   if (!tempat) return tampilkanMasalah(root, "Tempat yang dipilih tidak ditemukan.");
-  const minTanggal = tanggalWibHariIni();
-  root.innerHTML = `<div class="detail-container"><a class="kembali-link" href="dashboard.html">Kembali ke Katalog</a>
-    <div class="detail-grid"><section class="detail-card"><img class="tempat-photo-img" src="${aman(tempat.foto)}" alt="Foto ${aman(tempat.nama)}">
-    <div class="tempat-header"><h1 class="tempat-title">${aman(tempat.nama)}</h1><span class="dp-badge">${infoBiaya(tempat)}</span></div>
-    <p class="tempat-kapasitas">Kapasitas maksimal ${tempat.kapasitas} orang · ${aman(tempat.lokasi)}</p>
-    <h2>Fasilitas</h2><ul>${tempat.fasilitas.map((item) => `<li>${aman(item)}</li>`).join("")}</ul>
-    <h2>Jam Operasional</h2><p>Senin–Jumat 08:00–16:00 WIB · Sabtu 08:00–12:00 WIB · Minggu tutup.</p></section>
-    <aside class="detail-side-col"><section class="detail-card reservasi-card"><h2 class="reservasi-heading">Pilih Jadwal</h2>
-    <p>Pilih tanggal terlebih dahulu untuk melihat slot yang tersedia.</p><label for="tanggal-detail">Tanggal Reservasi</label>
-    <input id="tanggal-detail" type="date" min="${minTanggal}" value="${minTanggal}"><p id="tanggal-detail-error" class="form-error-msg" aria-live="polite"></p>
-    <a id="lanjut-slot" class="btn-reservasi" href="#">Cek Ketersediaan Slot</a></section></aside></div></div>`;
-  const input = root.querySelector("#tanggal-detail");
-  const lanjut = root.querySelector("#lanjut-slot");
-  const perbaruiTautan = () => {
-    const tutup = !JAM_OPERASIONAL[hariUntuk(input.value)];
-    root.querySelector("#tanggal-detail-error").textContent = tutup ? "Teras JTI tutup pada hari Minggu. Pilih hari lain." : "";
-    lanjut.href = tutup ? "#" : `ketersediaan.html?tempat=${encodeURIComponent(tempat.id)}&tanggal=${input.value}`;
-    lanjut.setAttribute("aria-disabled", String(tutup));
-  };
-  input.addEventListener("change", perbaruiTautan);
-  lanjut.addEventListener("click", (event) => { if (lanjut.getAttribute("aria-disabled") === "true") event.preventDefault(); });
-  perbaruiTautan();
+
+  const daftarFoto = tempat.daftarFoto?.length ? tempat.daftarFoto : (tempat.foto ? [tempat.foto] : []);
+  const galeriHtml = daftarFoto.length
+    ? `<div class="detail-gallery">${daftarFoto.map((foto, idx) => `<img src="${aman(foto)}" alt="Foto ${aman(tempat.nama)} ${idx + 1}" class="detail-gallery-img" loading="lazy" width="320" height="200" />`).join("")}</div>`
+    : `<div class="tempat-placeholder" role="img" aria-label="Foto ${aman(tempat.nama)} belum tersedia">Foto belum tersedia</div>`;
+
+  root.innerHTML = `<div class="detail-container"><a class="kembali-link" href="index.html">Kembali ke Beranda</a>
+    <div class="detail-grid"><section class="detail-card">
+    <div class="tempat-photo-box">${renderFotoTempat(tempat, "tempat-photo-img", `Foto utama ${tempat.nama} Teras JTI`)}</div>
+    ${daftarFoto.length > 1 ? galeriHtml : ""}
+    <div class="tempat-header"><h1 class="tempat-title">${aman(tempat.nama)}</h1><span class="dp-badge">Maks. ${tempat.kapasitas} orang</span></div>
+    <p class="tempat-kapasitas">${aman(tempat.lokasi)} &middot; Kapasitas maksimal ${tempat.kapasitas} orang</p>
+    <p>${aman(tempat.deskripsi || "")}</p>
+    <h2>Fasilitas</h2><div class="fasilitas-list">${tempat.fasilitas.map((item) => `<span class="fasilitas-tag">${aman(item)}</span>`).join("")}</div>
+    <h2>Jam Operasional</h2><p>Senin–Jumat 08:00–16:00 WIB &middot; Sabtu 08:00–12:00 WIB &middot; Minggu tutup.</p></section>
+    <aside class="detail-side-col"><section class="detail-card reservasi-card"><h2 class="reservasi-heading">Reservasi Tempat</h2>
+    <p>Lanjutkan untuk memilih tanggal, jam, dan mengisi data diri.</p>
+    <a class="btn-reservasi" href="reservasi.html?tempat=${encodeURIComponent(tempat.id)}">Pilih ${aman(tempat.nama)}</a></section></aside></div></div>`;
 }
 
 async function tampilKetersediaan(root) {
@@ -177,13 +187,14 @@ async function tampilFormulir(root) {
         class="visually-hidden"
         ${tempatDipilih?.id === item.id ? "checked" : ""}
       />
-      <img src="${aman(item.foto)}" alt="Foto ${aman(item.nama)}" class="tempat-card-img" width="640" height="360" />
+      ${renderFotoTempat(item, "tempat-card-img")}
       <div class="tempat-card-body">
         <div class="tempat-card-head">
           <h3>${aman(item.nama)}</h3>
           <span class="label label-gratis">Maks. ${item.kapasitas} orang</span>
         </div>
-        <p class="tempat-card-meta">${aman(item.lokasi)} · ${aman(item.fasilitas.join(", "))}</p>
+        <p class="tempat-card-meta">${aman(item.deskripsi || item.lokasi)}</p>
+        <p class="tempat-card-meta">${aman(item.fasilitas.join(" · "))}</p>
       </div>
     </label>
   `).join("");
