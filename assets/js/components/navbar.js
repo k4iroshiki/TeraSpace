@@ -20,14 +20,14 @@ document.addEventListener("DOMContentLoaded", () => {
     handleScrollShadow();
   }
 
-  // 2. Tutup otomatis menu mobile setelah salah satu tautan diklik
+  // 2. Tutup otomatis sidebar mobile setelah salah satu tautan diklik
   if (mobilePanel && window.bootstrap) {
     mobileNavLinks.forEach((link) => {
       link.addEventListener("click", () => {
         if (mobilePanel.classList.contains("show")) {
-          const bsCollapse = window.bootstrap.Collapse.getInstance(mobilePanel);
-          if (bsCollapse) {
-            bsCollapse.hide();
+          const bsOffcanvas = window.bootstrap.Offcanvas.getInstance(mobilePanel);
+          if (bsOffcanvas) {
+            bsOffcanvas.hide();
           }
         }
       });
