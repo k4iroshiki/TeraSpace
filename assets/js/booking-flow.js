@@ -5,6 +5,7 @@
  */
 
 import { JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR, STATUS_RESERVASI } from "./data/tempat.js";
+import { bacaKeranjangMenu, hitungRingkasanKeranjang } from "./menu-flow.js";
 import { buatReservasi, cekBentrok, getReservasi, getTempat, getTempatById } from "./storage.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -206,6 +207,24 @@ async function tampilFormulir(root) {
   const inputCatatan = root.querySelector("#catatan");
 
   const normalisasiNomorHp = (nilai) => String(nilai || "").replace(/[\s-]/g, "");
+  const ringkasanMenu = hitungRingkasanKeranjang(bacaKeranjangMenu());
+
+  const perbaruiRingkasanMenu = () => {
+    const menuListEl = root.querySelector("#ringkasan-menu-list");
+    const menuTotalEl = root.querySelector("#ringkasan-menu-total");
+    if (menuListEl) {
+      menuListEl.innerHTML = ringkasanMenu.rincian.length
+        ? ringkasanMenu.rincian
+            .map((m) => `<li>${aman(m.nama)} &times; ${m.qty} (${m.harga !== null ? aman(rupiah(m.harga * m.qty)) : "Tanya kasir"})</li>`)
+            .join("")
+        : "<li>Belum ada menu dipilih (opsional).</li>";
+    }
+    if (menuTotalEl) {
+      menuTotalEl.textContent = ringkasanMenu.rincian.length
+        ? `${rupiah(ringkasanMenu.perkiraanTotal)}${ringkasanMenu.adaHargaBelumPasti ? "+" : ""}`
+        : "-";
+    }
+  };
 
   const perbaruiRingkasan = () => {
     const rTempat = root.querySelector("#ringkasan-tempat");
@@ -333,7 +352,8 @@ async function tampilFormulir(root) {
   form?.addEventListener("submit", (event) => {
     event.preventDefault();
     if (!tempatDipilih) {
-      pindahLangkah(1);
+      perbaruiRingkasanMenu();
+  pindahLangkah(1);
       pesanError("tempat", "Pilih salah satu tempat terlebih dahulu.");
       return;
     }
@@ -349,6 +369,16 @@ async function tampilFormulir(root) {
     }
     // Susun pesan terstruktur lalu arahkan ke WhatsApp kasir
     const catatanTeks = inputCatatan?.value.trim() || "-";
+    const barisMenu = ringkasanMenu.rincian.length
+      ? [
+          "- Pesanan Menu (Opsional):",
+          ...ringkasanMenu.rincian.map(
+            (m) => `  * ${m.nama} x${m.qty} (${m.harga !== null ? rupiah(m.harga * m.qty) : "Tanya kasir"})`
+          ),
+          `- Perkiraan Total Menu: ${rupiah(ringkasanMenu.perkiraanTotal)}${ringkasanMenu.adaHargaBelumPasti ? " (+ menu tanya kasir)" : ""}`,
+        ]
+      : ["- Pesanan Menu: Tidak ada (hanya reservasi tempat)"];
+
     const pesanWa = [
       "Halo Kasir Teras JTI, saya ingin reservasi tempat:",
       `- Tempat: ${tempatDipilih.nama}`,
@@ -358,6 +388,7 @@ async function tampilFormulir(root) {
       `- No. HP: ${normalisasiNomorHp(inputHp.value)}`,
       `- Jumlah Orang: ${inputJumlah.value} orang`,
       `- Catatan: ${catatanTeks}`,
+      ...barisMenu,
     ].join("\n");
 
     const urlWa = `https://wa.me/${NOMOR_WHATSAPP_KASIR}?text=${encodeURIComponent(pesanWa)}`;
@@ -368,6 +399,7 @@ async function tampilFormulir(root) {
     }
   });
 
+  perbaruiRingkasanMenu();
   pindahLangkah(1);
 }
 
