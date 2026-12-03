@@ -146,6 +146,31 @@
   outline-offset: 2px;
 }
 
+.app-navbar-link-cta,
+.app-navbar-mobile-link-cta {
+  background-color: var(--kuning-muda, #f9d130);
+  color: var(--navy, #1F2A44) !important;
+  font-weight: 600;
+}
+
+.app-navbar-link-cta {
+  padding: 6px 16px;
+}
+
+.app-navbar-mobile-link-cta {
+  margin-top: 4px;
+  border-radius: var(--radius-pill, 9999px);
+  justify-content: center;
+}
+
+.app-navbar-link-cta:hover,
+.app-navbar-link-cta:focus-visible,
+.app-navbar-mobile-link-cta:hover,
+.app-navbar-mobile-link-cta:focus-visible {
+  background-color: var(--kuning, #f59e0b);
+  color: var(--navy, #1F2A44) !important;
+}
+
 /* Pill Keluar (Jembatan kembali ke Profil Publik) */
 .app-navbar-exit-pill {
   display: inline-flex;
