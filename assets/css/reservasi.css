@@ -294,6 +294,147 @@ main.dash-main {
   gap: 8px;
 }
 
+/* Indikator Langkah & Kartu Pilihan Tempat (Alur 3 Langkah) */
+.dash-stepper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  list-style: none;
+  padding: 0 0 12px;
+  margin: 0 0 16px;
+  border-bottom: 1px solid var(--garis);
+}
+
+.dash-step-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid var(--garis);
+  background-color: var(--latar);
+  color: var(--abu);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.dash-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background-color: var(--abu-muda);
+  color: var(--teks);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.dash-step-item.is-active {
+  background-color: var(--biru-muda);
+  border-color: var(--biru);
+  color: var(--biru-tua);
+}
+
+.dash-step-item.is-active .dash-step-num {
+  background-color: var(--biru);
+  color: #ffffff;
+}
+
+.dash-step-item.is-done {
+  background-color: var(--hijau-muda);
+  border-color: var(--hijau);
+  color: #14532d;
+}
+
+.dash-step-item.is-done .dash-step-num {
+  background-color: var(--hijau);
+  color: #ffffff;
+}
+
+.tempat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.tempat-card {
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--garis);
+  border-radius: var(--radius-besar);
+  background-color: var(--kartu);
+  overflow: hidden;
+  cursor: pointer;
+  margin: 0;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.tempat-card:hover {
+  border-color: var(--biru);
+}
+
+.tempat-card:has(input:focus-visible) {
+  outline: 2px solid var(--biru);
+  outline-offset: 2px;
+}
+
+.tempat-card.is-selected {
+  border-color: var(--biru);
+  background-color: #f0f6ff;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
+}
+
+.tempat-card-img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.tempat-card-body {
+  padding: 12px 14px;
+}
+
+.tempat-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.tempat-card-head h3 {
+  margin: 0;
+  font-size: 1rem;
+  color: var(--teks);
+}
+
+.tempat-card-meta {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--abu);
+}
+
+.dash-step-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+@media (min-width: 600px) {
+  .tempat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .dash-step-actions-split {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+}
+
 /* Contoh Tampilan */
 .dash-examples {
   display: flex;
