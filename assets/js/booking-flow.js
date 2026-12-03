@@ -365,7 +365,6 @@ async function tampilFormulir(root) {
     }
     // Susun pesan terstruktur (tempat, jadwal, pemesan, dan menu opsional) lalu buka WhatsApp kasir dengan teks ter-encode
     const catatanTeks = inputCatatan?.value.trim() || "-";
-    const catatanTeks = inputCatatan?.value.trim() || "-";
     const barisMenu = ringkasanMenu.rincian.length
       ? [
           "- Pesanan Menu (Opsional):",
