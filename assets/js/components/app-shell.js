@@ -44,7 +44,8 @@ function buatFooter() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".app-navbar-wrapper").forEach((header) => {
+  /* Kecualikan navbar khusus alur reservasi agar tidak ditimpa menu aplikasi lama */
+  document.querySelectorAll(".app-navbar-wrapper:not([data-navbar-custom])").forEach((header) => {
     const aktif = header.querySelector('[aria-current="page"]')?.getAttribute("href") || "";
     header.innerHTML = buatNavbar(aktif, header.dataset.prefix || "");
   });

@@ -4,7 +4,7 @@
  * Jika dihapus: halaman kembali menjadi tampilan statis dan tidak dapat membuat reservasi baru.
  */
 
-import { JAM_OPERASIONAL, STATUS_RESERVASI } from "./data/tempat.js";
+import { JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR, STATUS_RESERVASI } from "./data/tempat.js";
 import { buatReservasi, cekBentrok, getReservasi, getTempat, getTempatById } from "./storage.js";
 
 const params = new URLSearchParams(window.location.search);
@@ -152,42 +152,212 @@ function pesanError(id, pesan) {
 }
 
 async function tampilFormulir(root) {
-  const tempat = await getTempatById(params.get("tempat"));
-  const tanggal = params.get("tanggal"); const mulai = params.get("mulai"); const selesai = params.get("selesai");
-  if (!tempat || !tanggal || !mulai || !selesai) return tampilkanMasalah(root, "Pilih tempat dan slot dari halaman ketersediaan terlebih dahulu.");
-  if (tanggal < tanggalWibHariIni()) return tampilkanMasalah(root, `Jadwal yang dipilih (${tanggal}) sudah lampau. Silakan pilih jadwal baru dari halaman ketersediaan.`);
-  root.innerHTML = `<a class="kembali-link" href="ketersediaan.html?tempat=${encodeURIComponent(tempat.id)}&tanggal=${tanggal}">Kembali ke Slot</a>
-    <section class="dash-card dash-form"><h1>Formulir Reservasi</h1><p>Data hanya disimpan di perangkat browser ini.</p><div id="form-status" role="status" aria-live="polite"></div>
-    <dl><dt>Tempat</dt><dd>${aman(tempat.nama)}</dd><dt>Jadwal</dt><dd>${tanggal} · ${mulai}–${selesai} WIB</dd><dt>Biaya</dt><dd>${infoBiaya(tempat)}</dd></dl>
-    <form id="form-booking" novalidate><div><label for="nama">Nama Lengkap</label><input id="nama" maxlength="80" autocomplete="name"><p id="error-nama" class="form-error-msg"></p></div>
-    <div><label for="kontak">Email atau Nomor WhatsApp</label><input id="kontak" maxlength="120" autocomplete="email" inputmode="email"><p id="error-kontak" class="form-error-msg"></p></div>
-    <div><label for="jumlah">Jumlah Orang</label><input id="jumlah" type="number" min="1" max="${tempat.kapasitas}" inputmode="numeric"><p id="error-jumlah" class="form-error-msg"></p></div>
-    <div><label for="agenda">Keperluan / Agenda</label><textarea id="agenda" maxlength="300" rows="4"></textarea><p id="error-agenda" class="form-error-msg"></p></div>
-    <button class="dash-btn-full" type="submit">Simpan Reservasi</button></form></section>`;
-  const form = root.querySelector("#form-booking"); let sedangMengirim = false;
-  form.addEventListener("submit", async (event) => {
-    event.preventDefault(); if (sedangMengirim) return;
-    const nilai = Object.fromEntries(new FormData(form));
+  const daftarTempat = await getTempat();
+  const daftarPilihan = root.querySelector("#daftar-pilihan-tempat");
+  const inputTanggal = root.querySelector("#tanggal");
+  const inputJam = root.querySelector("#jam");
+  const statusEl = root.querySelector("#form-status");
+  if (!daftarPilihan || !inputTanggal || !inputJam) return;
+
+  const hariIni = tanggalWibHariIni();
+  inputTanggal.min = hariIni;
+  if (!inputTanggal.value || inputTanggal.value < hariIni) inputTanggal.value = hariIni;
+
+  // Simpan state langkah saat ini dan pilihan pengguna
+  let langkahAktif = 1;
+  let tempatDipilih = daftarTempat.find((item) => item.id === params.get("tempat")) || daftarTempat[0] || null;
+
+  // Render kartu pilihan tempat (Indoor, Outdoor, Ruang VIP)
+  daftarPilihan.innerHTML = daftarTempat.map((item) => `
+    <label class="tempat-card${tempatDipilih?.id === item.id ? " is-selected" : ""}" data-tempat-id="${aman(item.id)}">
+      <input
+        type="radio"
+        name="tempat"
+        value="${aman(item.id)}"
+        class="visually-hidden"
+        ${tempatDipilih?.id === item.id ? "checked" : ""}
+      />
+      <img src="${aman(item.foto)}" alt="Foto ${aman(item.nama)}" class="tempat-card-img" width="640" height="360" />
+      <div class="tempat-card-body">
+        <div class="tempat-card-head">
+          <h3>${aman(item.nama)}</h3>
+          <span class="label label-gratis">Maks. ${item.kapasitas} orang</span>
+        </div>
+        <p class="tempat-card-meta">${aman(item.lokasi)} · ${aman(item.fasilitas.join(", "))}</p>
+      </div>
+    </label>
+  `).join("");
+
+  const form = root.querySelector("#form-booking");
+  const inputNama = root.querySelector("#nama");
+  const inputHp = root.querySelector("#no_hp");
+  const inputJumlah = root.querySelector("#jumlah");
+  const inputCatatan = root.querySelector("#catatan");
+
+  const normalisasiNomorHp = (nilai) => String(nilai || "").replace(/[\s-]/g, "");
+
+  const perbaruiRingkasan = () => {
+    const rTempat = root.querySelector("#ringkasan-tempat");
+    const rKapasitas = root.querySelector("#ringkasan-kapasitas");
+    const rTanggal = root.querySelector("#ringkasan-tanggal");
+    const rJam = root.querySelector("#ringkasan-jam");
+    const rJumlah = root.querySelector("#ringkasan-jumlah");
+    const rBadge = root.querySelector("#ringkasan-badge");
+    if (rTempat) rTempat.textContent = tempatDipilih ? tempatDipilih.nama : "Belum dipilih";
+    if (rKapasitas) rKapasitas.textContent = tempatDipilih ? `${tempatDipilih.kapasitas} orang` : "-";
+    if (rTanggal) rTanggal.textContent = inputTanggal.value || "-";
+    if (rJam) rJam.textContent = inputJam.value ? `${inputJam.value} WIB` : "-";
+    if (rJumlah) rJumlah.textContent = inputJumlah?.value ? `${inputJumlah.value} orang` : "-";
+    if (rBadge) rBadge.textContent = `Langkah ${langkahAktif}/3`;
+    if (inputJumlah && tempatDipilih) inputJumlah.max = String(tempatDipilih.kapasitas);
+  };
+
+  const pindahLangkah = (langkahBaru) => {
+    langkahAktif = langkahBaru;
+    root.querySelectorAll("[data-step-panel]").forEach((panel) => {
+      panel.hidden = Number(panel.dataset.stepPanel) !== langkahAktif;
+    });
+    // Sinkronkan indikator langkah di dalam halaman maupun navbar (jika tersedia)
+    document.querySelectorAll("[data-step-indicator]").forEach((indikator) => {
+      const urutan = Number(indikator.dataset.stepIndicator);
+      indikator.classList.toggle("is-active", urutan === langkahAktif);
+      indikator.classList.toggle("is-done", urutan < langkahAktif);
+    });
+    if (statusEl) statusEl.innerHTML = "";
+    perbaruiRingkasan();
+  };
+
+  const validasiTanggalDanJam = () => {
+    const tanggal = inputTanggal.value;
+    const jam = inputJam.value;
+    let pesanTanggal = "";
+    let pesanJam = "";
+
+    if (!tanggal) {
+      pesanTanggal = "Tanggal reservasi wajib dipilih.";
+    } else if (tanggal < tanggalWibHariIni()) {
+      pesanTanggal = `Tanggal tidak boleh lampau. Pilih mulai ${tanggalWibHariIni()}.`;
+    } else {
+      const aturan = JAM_OPERASIONAL[hariUntuk(tanggal)];
+      if (!aturan) {
+        pesanTanggal = "Teras JTI tutup pada hari Minggu. Pilih hari lain.";
+      } else if (!jam) {
+        pesanJam = "Jam kedatangan wajib diisi.";
+      } else if (jam < aturan.mulai || jam > aturan.selesai) {
+        pesanJam = `Jam harus di antara ${aturan.mulai}–${aturan.selesai} WIB.`;
+      }
+    }
+
+    pesanError("tanggal", pesanTanggal);
+    pesanError("jam", pesanJam);
+    return !pesanTanggal && !pesanJam;
+  };
+
+  const validasiDataDiri = () => {
+    const nama = inputNama?.value.trim() || "";
+    const noHp = normalisasiNomorHp(inputHp?.value);
+    const jumlah = Number(inputJumlah?.value);
+    const catatan = inputCatatan?.value.trim() || "";
+    const maks = tempatDipilih?.kapasitas || 1;
     const errors = {};
-    if (!nilai.nama?.trim()) errors.nama = "Nama lengkap wajib diisi.";
-    if (!nilai.kontak?.trim()) errors.kontak = "Email atau nomor WhatsApp wajib diisi.";
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(nilai.kontak) && !/^\+?[0-9][0-9\s-]{7,14}$/.test(nilai.kontak)) errors.kontak = "Masukkan email atau nomor WhatsApp yang valid.";
-    if (!nilai.jumlah || Number(nilai.jumlah) < 1 || Number(nilai.jumlah) > tempat.kapasitas) errors.jumlah = `Jumlah orang harus 1 sampai ${tempat.kapasitas}.`;
-    if (!nilai.agenda?.trim()) errors.agenda = "Keperluan reservasi wajib diisi.";
-    if (nilai.agenda?.length > 300) errors.agenda = "Keperluan maksimal 300 karakter.";
-    ["nama", "kontak", "jumlah", "agenda"].forEach((id) => pesanError(id, errors[id]));
-    if (Object.keys(errors).length) { root.querySelector("#form-status").innerHTML = '<p class="banner banner-gagal">Periksa kolom yang diberi pesan merah.</p>'; return; }
-    sedangMengirim = true; const tombol = form.querySelector("button"); tombol.disabled = true; tombol.textContent = "Menyimpan...";
-    try {
-      if (await cekBentrok(tempat.id, tanggal, mulai, selesai)) throw new Error("Slot baru saja terisi. Silakan pilih jadwal lain.");
-      const reservasi = await buatReservasi({ tempatId: tempat.id, tanggal, mulai, selesai, jumlahOrang: nilai.jumlah, agenda: nilai.agenda, pemesan: { nama: nilai.nama, kontak: nilai.kontak } });
-      const tujuan = reservasi.status === STATUS_RESERVASI.MENUNGGU_PEMBAYARAN ? "pembayaran.html" : "hasil-reservasi.html";
-      window.location.assign(`${tujuan}?kode=${encodeURIComponent(reservasi.kode)}`);
-    } catch (error) {
-      root.querySelector("#form-status").innerHTML = `<p class="banner banner-gagal">${aman(error.message)}</p>`;
-      sedangMengirim = false; tombol.disabled = false; tombol.textContent = "Simpan Reservasi";
+
+    if (!nama) errors.nama = "Nama lengkap wajib diisi.";
+    else if (nama.length > 80) errors.nama = "Nama lengkap maksimal 80 karakter.";
+
+    if (!noHp) errors.no_hp = "Nomor HP / WhatsApp wajib diisi.";
+    else if (!/^(?:\+62|62|0)8[1-9][0-9]{7,11}$/.test(noHp)) {
+      errors.no_hp = "Format nomor HP tidak valid (contoh: 081234567890 atau +6281234567890).";
+    }
+
+    if (!inputJumlah?.value || !Number.isInteger(jumlah) || jumlah < 1 || jumlah > maks) {
+      errors.jumlah = `Jumlah orang wajib diisi antara 1 sampai ${maks} orang.`;
+    }
+
+    if (catatan.length > 300) errors.catatan = "Catatan maksimal 300 karakter.";
+
+    ["nama", "no_hp", "jumlah", "catatan"].forEach((id) => pesanError(id, errors[id]));
+    return Object.keys(errors).length === 0;
+  };
+
+  daftarPilihan.querySelectorAll('input[name="tempat"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      tempatDipilih = daftarTempat.find((item) => item.id === radio.value) || null;
+      daftarPilihan.querySelectorAll(".tempat-card").forEach((card) => {
+        card.classList.toggle("is-selected", card.dataset.tempatId === radio.value);
+      });
+      pesanError("tempat", "");
+      perbaruiRingkasan();
+    });
+  });
+
+  inputTanggal.addEventListener("change", () => {
+    validasiTanggalDanJam();
+    perbaruiRingkasan();
+  });
+  inputJam.addEventListener("change", () => {
+    validasiTanggalDanJam();
+    perbaruiRingkasan();
+  });
+
+  root.querySelector("#btn-ke-step-2")?.addEventListener("click", () => {
+    if (!tempatDipilih) {
+      pesanError("tempat", "Pilih salah satu tempat terlebih dahulu.");
+      return;
+    }
+    pindahLangkah(2);
+  });
+
+  root.querySelector("#btn-kembali-step-1")?.addEventListener("click", () => pindahLangkah(1));
+  root.querySelector("#btn-ke-step-3")?.addEventListener("click", () => {
+    if (!validasiTanggalDanJam()) return;
+    pindahLangkah(3);
+  });
+  root.querySelector("#btn-kembali-step-2")?.addEventListener("click", () => pindahLangkah(2));
+
+  inputJumlah?.addEventListener("input", perbaruiRingkasan);
+  [inputNama, inputHp, inputJumlah, inputCatatan].forEach((el) => {
+    el?.addEventListener("blur", () => validasiDataDiri());
+  });
+
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!tempatDipilih) {
+      pindahLangkah(1);
+      pesanError("tempat", "Pilih salah satu tempat terlebih dahulu.");
+      return;
+    }
+    if (!validasiTanggalDanJam()) {
+      pindahLangkah(2);
+      return;
+    }
+    if (!validasiDataDiri()) {
+      if (statusEl) {
+        statusEl.innerHTML = '<p class="banner banner-gagal">Periksa kembali kolom yang bertanda merah.</p>';
+      }
+      return;
+    }
+    // Susun pesan terstruktur lalu arahkan ke WhatsApp kasir
+    const catatanTeks = inputCatatan?.value.trim() || "-";
+    const pesanWa = [
+      "Halo Kasir Teras JTI, saya ingin reservasi tempat:",
+      `- Tempat: ${tempatDipilih.nama}`,
+      `- Tanggal: ${inputTanggal.value}`,
+      `- Jam: ${inputJam.value} WIB`,
+      `- Nama: ${inputNama.value.trim()}`,
+      `- No. HP: ${normalisasiNomorHp(inputHp.value)}`,
+      `- Jumlah Orang: ${inputJumlah.value} orang`,
+      `- Catatan: ${catatanTeks}`,
+    ].join("\n");
+
+    const urlWa = `https://wa.me/${NOMOR_WHATSAPP_KASIR}?text=${encodeURIComponent(pesanWa)}`;
+    window.open(urlWa, "_blank", "noopener,noreferrer");
+
+    if (statusEl) {
+      statusEl.innerHTML = `<p class="banner banner-sukses">WhatsApp dibuka. Silakan tekan tombol <strong>Kirim</strong> di WhatsApp dan tunggu konfirmasi kasir. <a href="${aman(urlWa)}" target="_blank" rel="noopener noreferrer">Buka ulang WhatsApp</a> jika tab tidak terbuka otomatis.</p>`;
     }
   });
+
+  pindahLangkah(1);
 }
 
 document.addEventListener("DOMContentLoaded", () => {

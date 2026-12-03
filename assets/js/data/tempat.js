@@ -4,28 +4,40 @@
  * Jika dihapus: halaman tidak lagi memiliki acuan nama, biaya, kapasitas, atau jam layanan.
  */
 
-/* PENTING: Nilai kapasitas berikut dipilih untuk menyatukan angka yang sebelumnya berbeda di
- * beberapa halaman. Pemilik proyek perlu menggantinya dengan data fasilitas yang sudah resmi. */
+/* Nomor WhatsApp kasir resmi (format internasional tanpa tanda +) */
+export const NOMOR_WHATSAPP_KASIR = "6289682034929";
+
+/* Data resmi 3 pilihan tempat reservasi Teras JTI */
 export const TEMPAT = Object.freeze([
   {
-    id: "ruang-diskusi",
-    nama: "Ruang Diskusi",
-    kapasitas: 8,
-    biaya: 150000,
-    dp: 50000,
-    lokasi: "Teras JTI",
-    foto: "assets/images/tempat.jpeg",
-    fasilitas: ["Wi-Fi", "Proyektor", "Stop kontak", "AC"],
-  },
-  {
-    id: "ruang-umum",
-    nama: "Ruang Umum",
-    kapasitas: 8,
+    id: "indoor",
+    nama: "Indoor",
+    kapasitas: 20,
     biaya: 0,
     dp: 0,
-    lokasi: "Teras JTI",
-    foto: "assets/images/aulamini.webp",
-    fasilitas: ["Wi-Fi", "Stop kontak", "AC"],
+    lokasi: "Area Dalam Teras JTI",
+    foto: "assets/images/indoor/indoor-01.webp",
+    fasilitas: ["Wi-Fi", "AC", "Stop kontak"],
+  },
+  {
+    id: "outdoor",
+    nama: "Outdoor",
+    kapasitas: 25,
+    biaya: 0,
+    dp: 0,
+    lokasi: "Area Terbuka Teras JTI",
+    foto: "assets/images/outdoor/outdoor-01.jpg",
+    fasilitas: ["Wi-Fi", "Area Terbuka", "Stop kontak"],
+  },
+  {
+    id: "ruang-vip",
+    nama: "Ruang VIP",
+    kapasitas: 15,
+    biaya: 0,
+    dp: 0,
+    lokasi: "Ruang Privat Teras JTI",
+    foto: "assets/images/vip/ruang-vip.png",
+    fasilitas: ["Wi-Fi", "AC", "Proyektor", "Privat"],
   },
 ]);
 
