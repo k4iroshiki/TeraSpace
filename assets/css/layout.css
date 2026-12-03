@@ -1,3 +1,10 @@
+/*
+ * File: assets/css/layout.css
+ * Fungsi: Mengatur kerangka tata letak umum (body, header/nav/main/footer standar, tombol aksi, dan pesan error form).
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (memakai variabel --gutter, --lebar, --biru dari base.css).
+ */
+
+/* Susunan flex vertikal agar footer selalu terdorong ke bagian paling bawah layar */
 body {
   display: flex;
   flex-direction: column;
@@ -226,6 +233,7 @@ body:has(main + nav) {
   max-width: 440px;
 }
 
+/* Penyesuaian layar kecil (< 480px): merapatkan padding section dan mengubah daftar <dl> menjadi 1 kolom */
 @media (max-width: 480px) {
   main {
     padding: 16px 16px 24px;

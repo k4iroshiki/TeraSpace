@@ -1,7 +1,11 @@
+/*
+ * File: assets/css/reservasi.css
+ * Fungsi: Mengatur tata letak halaman reservasi 3 langkah (stepper, kartu pilihan tempat, form data diri, dan ringkasan).
+ * Terhubung dengan: reservasi.html dan markup langkah reservasi dari booking-flow.js (memakai variabel dari base.css).
+ */
 /* =========================================
    HALAMAN DASHBOARD RESERVASI (2 KOLOM)
    Mobile-first (< 900px: 1 kolom, >= 900px: 2 kolom)
-   Menggunakan token warna & tipografi dari base.css
    ========================================= */
 
 .dash-header-inner {
@@ -295,6 +299,7 @@ main.dash-main {
 }
 
 /* Indikator Langkah & Kartu Pilihan Tempat (Alur 3 Langkah) */
+/* Stepper progres 3 langkah (Tempat -> Tanggal -> Data Diri) */
 .dash-stepper {
   display: flex;
   flex-wrap: wrap;
@@ -353,6 +358,7 @@ main.dash-main {
   color: #ffffff;
 }
 
+/* Grid kartu pilihan tempat (Indoor, Outdoor, Ruang VIP) */
 .tempat-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -438,7 +444,8 @@ main.dash-main {
 }
 
 @media (min-width: 600px) {
-  .tempat-grid {
+  /* Grid kartu pilihan tempat (Indoor, Outdoor, Ruang VIP) */
+.tempat-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 

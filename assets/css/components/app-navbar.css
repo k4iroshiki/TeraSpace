@@ -1,10 +1,11 @@
+/*
+ * File: assets/css/components/app-navbar.css
+ * Fungsi: Gaya navbar varian aplikasi (tidak lagi dimuat halaman aktif setelah diseragamkan ke patterns.css).
+ * Terhubung dengan: (cadangan/tidak dipakai halaman aktif saat ini).
+ */
 /* ==========================================================================
-   NAVBAR APLIKASI (Varian Pasca-Login)
-   Berbagi token persis dengan Navbar Publik (Pola 0 di patterns.css):
-   - Tinggi bar: min-height 64px
-   - Radius: var(--radius-pill, 9999px)
-   - Warna: --navy (#1F2A44), teks #ffffff, pill aktif putih/--navy
-   - Font: --font-judul (Montserrat) & --font-isi (Poppins)
+   NAVBAR APLIKASI (Cadangan Lama)
+   Memakai variabel --navy, --radius-pill, --font-judul, --font-isi dari base.css
    ========================================================================== */
 
 .app-navbar-wrapper {

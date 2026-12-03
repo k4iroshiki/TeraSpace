@@ -1,12 +1,12 @@
-/* ==========================================================================
-   SPESIFIKASI POLA LAYOUT & DESIGN SYSTEM — TERAS JTI (KELOMPOK 4 NOBUGNOCRY)
-   Satu Sumber Kebenaran (Single Source of Truth) untuk Halaman Profil
-   ========================================================================== */
+/*
+ * File: assets/css/components/patterns.css
+ * Fungsi: Mengatur komponen desain utama lintas halaman (navbar kapsul, sidebar mobile, hero, menu favorit, galeri, jadwal, FAQ, kontak, dan footer).
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
 
 /* --------------------------------------------------------------------------
-   1. ISOLASI ATURAN WARISAN UNTUK HALAMAN PROFIL (index.html)
-   Menghilangkan bocoran layout.css (main > section, header, nav, footer)
-   tanpa merusak halaman lain (dashboard, login, riwayat, dll.)
+   1. ISOLASI ATURAN WARISAN (body.page-profil)
+   Mencegah aturan umum layout.css menimpa tampilan navbar kapsul, section, dan footer pola
    -------------------------------------------------------------------------- */
 body.page-profil {
   background-color: var(--latar, #f8fafc);
@@ -610,6 +610,7 @@ body.page-profil footer:not(.pola-footer) {
   max-width: min(680px, 58%);
 }
 
+/* Media query (< 992px): kecilkan ilustrasi hero di tablet agar tidak bertabrakan dengan teks */
 @media (max-width: 991.98px) {
   .pola-hero-ilustrasi {
     height: 70%;
@@ -1734,6 +1735,7 @@ body.page-profil footer:not(.pola-footer) {
   text-align: left;
 }
 
+/* Media query (< 1024px dan < 576px): ubah grid menu favorit dari 4 kolom menjadi 2 kolom lalu 1 kolom */
 @media (max-width: 1024px) {
   .pola-menu-grid {
     grid-template-columns: repeat(2, 1fr);

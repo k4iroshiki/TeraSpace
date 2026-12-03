@@ -1,8 +1,13 @@
+/*
+ * File: assets/css/menu.css
+ * Fungsi: Mengatur tampilan hero menu, kartu menu andalan, filter kategori, kontrol jumlah (+/-), dan bar keranjang melayang.
+ * Terhubung dengan: menu.html dan elemen dinamis dari menu-flow.js (memakai variabel dari base.css).
+ */
 /* =========================================
    HALAMAN KATALOG MENU TERAS JTI
-   Mengikuti token desain dari docs/design-token.md
    ========================================= */
 
+/* Ruang bawah tambahan agar konten terbawah tidak tertutup bar keranjang mengambang */
 .menu-main {
   padding-bottom: 104px;
 }
@@ -138,6 +143,7 @@
 }
 
 /* Grid Utama Menu */
+/* Grid responsif kartu menu (otomatis menyesuaikan jumlah kolom sesuai lebar layar) */
 .menu-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -277,6 +283,7 @@
 }
 
 /* Bar Keranjang Mengambang */
+/* Bar keranjang mengambang di bawah layar saat ada menu yang dipilih */
 .menu-cart-bar {
   position: fixed;
   left: 50%;
@@ -330,7 +337,8 @@
 
 @media (min-width: 600px) {
   .menu-featured-grid,
-  .menu-grid {
+  /* Grid responsif kartu menu (otomatis menyesuaikan jumlah kolom sesuai lebar layar) */
+.menu-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -346,13 +354,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .menu-grid {
+  /* Grid responsif kartu menu (otomatis menyesuaikan jumlah kolom sesuai lebar layar) */
+.menu-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1200px) {
-  .menu-grid {
+  /* Grid responsif kartu menu (otomatis menyesuaikan jumlah kolom sesuai lebar layar) */
+.menu-grid {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

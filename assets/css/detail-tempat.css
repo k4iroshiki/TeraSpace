@@ -1,3 +1,8 @@
+/*
+ * File: assets/css/detail-tempat.css
+ * Fungsi: Mengatur tata letak 2 kolom halaman detail tempat, galeri foto, fasilitas, kalender, dan kartu form cepat.
+ * Terhubung dengan: detail-tempat.html (juga dipakai elemen yang dirender oleh booking-flow.js).
+ */
 /* =========================================
    HALAMAN DETAIL, JADWAL & FORM RESERVASI
    ========================================= */
@@ -383,12 +388,14 @@
 }
 
 /* Responsif */
+/* Penyesuaian tablet (< 820px): mengubah grid 2 kolom detail menjadi 1 kolom vertikal */
 @media (max-width: 820px) {
   .detail-grid {
     grid-template-columns: 1fr;
   }
 }
 
+/* Penyesuaian mobile (< 600px): mengecilkan padding samping agar konten lebih lega */
 @media (max-width: 600px) {
   .detail-page {
     padding: 14px 14px 28px;

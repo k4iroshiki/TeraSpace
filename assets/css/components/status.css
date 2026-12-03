@@ -1,3 +1,10 @@
+/*
+ * File: assets/css/components/status.css
+ * Fungsi: Mengatur badge status (.label*) dan kotak pesan umpan balik (.banner*) untuk hasil validasi atau informasi.
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
+
+/* Badge pill kecil untuk menandai status (buka, libur, kapasitas, jam operasional) */
 .label {
   display: inline-block;
   padding: 2px 10px;
@@ -31,6 +38,7 @@
   color: var(--abu);
 }
 
+/* Kotak banner notifikasi (sukses, menunggu, gagal) yang dipakai juga oleh booking-flow.js */
 .banner {
   margin-bottom: 16px;
   padding: 16px;

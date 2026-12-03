@@ -1,3 +1,10 @@
+/*
+ * File: assets/css/components/card.css
+ * Fungsi: Mengatur grid kartu artikel dasar dan gambar di dalam section.
+ * Terhubung dengan: index.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
+
+/* Grid otomatis untuk section yang berisi daftar <article> */
 main > section:has(> article) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -9,6 +16,7 @@ main > section:has(> article) > :not(article) {
   margin: 0;
 }
 
+/* Gaya dasar kartu <article> dan gambar di dalamnya */
 article {
   display: flex;
   flex-direction: column;
