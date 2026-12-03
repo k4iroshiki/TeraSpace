@@ -46,8 +46,10 @@ body.res-body {
 }
 
 .res-brand-logo {
-  border-radius: 50%;
-  object-fit: cover;
+  height: 64px;
+  width: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .res-stepper {
