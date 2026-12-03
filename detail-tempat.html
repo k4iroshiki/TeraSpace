@@ -17,46 +17,67 @@
     <link rel="stylesheet" href="assets/css/components/form.css" />
     <link rel="stylesheet" href="assets/css/components/status.css" />
     <link rel="stylesheet" href="assets/css/components/table.css" />
+    <link rel="stylesheet" href="assets/css/components/patterns.css" />
     <link rel="stylesheet" href="assets/css/detail-tempat.css" />
-    <link rel="stylesheet" href="assets/css/components/app-navbar.css" />
   </head>
-  <body>
-    <header class="app-navbar-wrapper">
-      <div class="app-navbar-row">
-        <div class="app-navbar-capsule">
-          <a class="app-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
-            <div class="app-navbar-logo-circle">
+  <body class="page-profil">
+    <header class="pola-navbar-wrapper">
+      <div class="pola-navbar-row">
+        <div class="pola-navbar-capsule">
+          <a class="pola-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
+            <div class="pola-navbar-logo-circle">
               <img src="assets/images/logo/teras-jti-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
             </div>
-            <span class="app-navbar-brand-name">Teras JTI</span>
+            <span class="pola-navbar-brand-name">Teras JTI</span>
           </a>
 
-          <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
-            <ul class="app-navbar-links">
-              <li><a class="app-navbar-link" href="index.html">Beranda</a></li>
-              <li><a class="app-navbar-link active" aria-current="page" href="detail-tempat.html">Detail</a></li>
-              <li><a class="app-navbar-link" href="menu.html">Menu</a></li>
-              <li><a class="app-navbar-link app-navbar-link-cta" href="reservasi.html">Reservasi</a></li>
+          <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Utama">
+            <ul class="pola-navbar-links">
+              <li><a class="pola-navbar-link" href="index.html#beranda">Beranda</a></li>
+              <li><a class="pola-navbar-link" href="index.html#tentang">Tentang</a></li>
+              <li><a class="pola-navbar-link" href="index.html#fasilitas">Fasilitas</a></li>
+              <li><a class="pola-navbar-link" href="menu.html">Menu</a></li>
+              <li><a class="pola-navbar-link" href="index.html#galeri">Galeri</a></li>
+              <li><a class="pola-navbar-link" href="index.html#alur">Alur</a></li>
+              <li><a class="pola-navbar-link" href="index.html#jadwal">Jadwal</a></li>
+              <li><a class="pola-navbar-link" href="index.html#faq">FAQ</a></li>
+              <li><a class="pola-navbar-link" href="index.html#kontak">Kontak</a></li>
+              <li><a class="pola-navbar-link pola-navbar-link-cta" href="reservasi.html">Reservasi</a></li>
             </ul>
           </nav>
 
-          <details class="app-navbar-mobile-details">
-            <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
-            <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
-              <ul class="app-navbar-mobile-links">
-                <li><a class="app-navbar-mobile-link" href="index.html">Beranda</a></li>
-                <li><a class="app-navbar-mobile-link active" aria-current="page" href="detail-tempat.html">Detail</a></li>
-                <li><a class="app-navbar-mobile-link" href="menu.html">Menu</a></li>
-                <li><a class="app-navbar-mobile-link app-navbar-mobile-link-cta" href="reservasi.html">Reservasi</a></li>
-              </ul>
-            </nav>
-          </details>
+          <div class="pola-navbar-actions d-xl-none">
+            <button
+              class="pola-navbar-hamburger"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#navMobilePanel"
+              aria-controls="navMobilePanel"
+              aria-expanded="false"
+              aria-label="Buka menu navigasi"
+            >
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
         </div>
-
-        <a href="index.html" class="app-navbar-exit-pill" aria-label="Keluar ke halaman profil publik">
-          Keluar
-        </a>
       </div>
+
+      <nav class="collapse d-xl-none pola-navbar-mobile-panel" id="navMobilePanel" aria-label="Navigasi mobile">
+        <ul class="pola-navbar-mobile-links">
+          <li><a class="pola-navbar-mobile-link" href="index.html#beranda">Beranda</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#tentang">Tentang</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#fasilitas">Fasilitas</a></li>
+          <li><a class="pola-navbar-mobile-link" href="menu.html">Menu</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#galeri">Galeri</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#alur">Alur</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#jadwal">Jadwal</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#faq">FAQ</a></li>
+          <li><a class="pola-navbar-mobile-link" href="index.html#kontak">Kontak</a></li>
+          <li><a class="pola-navbar-mobile-link pola-navbar-mobile-link-cta" href="reservasi.html">Reservasi</a></li>
+        </ul>
+      </nav>
     </header>
 
     <main class="detail-page" data-booking-page="detail">
@@ -280,13 +301,72 @@
       </div>
     </main>
 
-    <footer class="detail-footer">
-      <p>&copy; 2026 Teras JTI - Politeknik Negeri Jember &middot; Kelompok 4 (NoBugNoCry)</p>
+    <footer class="pola-footer">
+      <div class="layout-container">
+        <div class="pola-footer-grid">
+          <div class="pola-footer-col pola-footer-brand-col">
+            <div class="pola-footer-logos">
+              <img
+                src="assets/images/logo/teras-jti-logo.webp"
+                alt="Logo Teras JTI Polije"
+                class="pola-footer-logo-img"
+                height="64"
+                loading="lazy"
+              />
+              <img
+                src="assets/images/logo/logo-2.png"
+                alt="Logo Jurusan Teknologi Informasi Polije"
+                class="pola-footer-logo-img"
+                height="64"
+                loading="lazy"
+              />
+            </div>
+            <p class="pola-footer-brand-title">Teras JTI</p>
+            <p class="pola-footer-desc">
+              Pusat kolaborasi akademik dan fasilitas co-working space Jurusan Teknologi Informasi Politeknik Negeri Jember.
+            </p>
+            <img
+              src="assets/images/logo/package-logo.png"
+              alt="Logo Paket Teras JTI Polije"
+              class="pola-footer-package-logo"
+              height="64"
+              loading="lazy"
+            />
+          </div>
+
+          <div class="pola-footer-col">
+            <h3>Navigasi</h3>
+            <ul class="pola-footer-links">
+              <li><a href="reservasi.html">Buat Reservasi</a></li>
+              <li><a href="menu.html">Daftar Menu</a></li>
+              <li><a href="index.html#fasilitas">Fasilitas Ruang</a></li>
+              <li><a href="index.html#faq">Pusat Bantuan FAQ</a></li>
+            </ul>
+          </div>
+
+          <div class="pola-footer-col">
+            <h3>Kontak &amp; Jam Buka</h3>
+            <ul class="pola-footer-links pola-footer-info">
+              <li>Senin &ndash; Sabtu: 08:00 &ndash; 17:00 WIB</li>
+              <li>Minggu: Libur</li>
+              <li>
+                <a href="https://wa.me/6289682034929" target="_blank" rel="noopener noreferrer">
+                  WhatsApp Kasir (+62 896-8203-4929)
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pola-footer-bottom">
+          <span>&copy; 2026 Teras JTI &middot; Politeknik Negeri Jember</span>
+        </div>
+      </div>
     </footer>
 
     <!-- Bootstrap 5 JS & Custom JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script type="module" src="assets/js/components/app-shell.js"></script>
+    <script src="assets/js/components/navbar.js"></script>
     <script type="module" src="assets/js/booking-flow.js"></script>
   </body>
 </html>
