@@ -61,12 +61,12 @@ export const TEMPAT = Object.freeze([
  * Semua halaman kelak membaca aturan ini, agar tidak ada jam layanan yang berbeda-beda. */
 export const JAM_OPERASIONAL = Object.freeze({
   0: null,
-  1: { mulai: "08:00", selesai: "16:00" },
-  2: { mulai: "08:00", selesai: "16:00" },
-  3: { mulai: "08:00", selesai: "16:00" },
-  4: { mulai: "08:00", selesai: "16:00" },
-  5: { mulai: "08:00", selesai: "16:00" },
-  6: { mulai: "08:00", selesai: "12:00" },
+  1: { mulai: "08:00", selesai: "17:00" },
+  2: { mulai: "08:00", selesai: "17:00" },
+  3: { mulai: "08:00", selesai: "17:00" },
+  4: { mulai: "08:00", selesai: "17:00" },
+  5: { mulai: "08:00", selesai: "17:00" },
+  6: { mulai: "08:00", selesai: "17:00" },
 });
 
 export const STATUS_RESERVASI = Object.freeze({
