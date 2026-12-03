@@ -226,6 +226,22 @@ body.page-profil footer:not(.pola-footer) {
   transform: translateY(-1px);
 }
 
+/* Spacing khusus untuk pill button di dalam kapsul navbar */
+.pola-navbar-capsule .btn-pill-accent {
+  margin-left: 16px;
+  flex-shrink: 0;
+}
+
+/* Override: warna teks navy tetap terjaga meski di dalam kapsul yang force-putih */
+.pola-navbar-capsule .btn-pill-accent,
+.pola-navbar-capsule .btn-pill-accent:link,
+.pola-navbar-capsule .btn-pill-accent:visited,
+.pola-navbar-capsule .btn-pill-accent:hover,
+.pola-navbar-capsule .btn-pill-accent:focus,
+.pola-navbar-capsule .btn-pill-accent:active {
+  color: var(--navy, #1F2A44) !important;
+}
+
 /* --------------------------------------------------------------------------
    POLA 0: NAVBAR KAPSUL GELAP MELAYANG (Floating Dark Capsule)
    Radius penuh (999px), tinggi ±56-64px, latar navy gelap, melayang di tengah
