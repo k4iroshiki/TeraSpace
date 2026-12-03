@@ -1,33 +1,35 @@
 /**
- * Fungsi file: memasang navbar dan footer yang sama pada halaman aplikasi.
- * Dipakai oleh: dashboard, detail, ketersediaan, reservasi, pembayaran, tiket, dan riwayat.
- * Jika dihapus: halaman tetap punya markup cadangan lama, tetapi menu/footer tidak terseragamkan.
+ * File: assets/js/components/app-shell.js
+ * Fungsi: Komponen pembangun navbar/footer cadangan lama (tidak lagi dimuat halaman aktif setelah diseragamkan ke index.html).
+ * Terhubung dengan: (cadangan/tidak dipakai halaman aktif saat ini).
  */
 
 const MENU = [
-  { href: "dashboard.html", label: "Beranda" },
-  { href: "riwayat.html", label: "Riwayat" },
-  { href: "riwayat.html#cek-reservasi", label: "Cek Reservasi" },
+  { href: "index.html", label: "Beranda" },
+  { href: "menu.html", label: "Menu" },
+  { href: "reservasi.html", label: "Reservasi" },
 ];
 
 function buatNavbar(halamanAktif, prefix = "") {
   const linkDesktop = MENU.map(({ href, label }) => {
     const tujuan = `${prefix}${href}`;
     const aktif = tujuan === halamanAktif;
-    return `<li><a class="app-navbar-link${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
+    const cta = href === "reservasi.html" ? " app-navbar-link-cta" : "";
+    return `<li><a class="app-navbar-link${cta}${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
   }).join("");
   const linkMobile = MENU.map(({ href, label }) => {
     const tujuan = `${prefix}${href}`;
     const aktif = tujuan === halamanAktif;
-    return `<li><a class="app-navbar-mobile-link${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
+    const cta = href === "reservasi.html" ? " app-navbar-mobile-link-cta" : "";
+    return `<li><a class="app-navbar-mobile-link${cta}${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
   }).join("");
 
   return `
     <div class="app-navbar-row">
       <div class="app-navbar-capsule">
-        <a class="app-navbar-brand" href="${prefix}dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
-          <span class="app-navbar-logo-circle"><img src="${prefix}assets/images/logo.png" alt="Logo Teras JTI Polije" width="26" height="26"></span>
-          <span class="app-navbar-brand-name">TeraSpace</span>
+        <a class="app-navbar-brand" href="${prefix}index.html" aria-label="Beranda Teras JTI">
+          <span class="app-navbar-logo-circle"><img src="${prefix}assets/images/logo/teras-jti-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26"></span>
+          <span class="app-navbar-brand-name">Teras JTI</span>
         </a>
         <nav class="app-navbar-nav" aria-label="Navigasi aplikasi"><ul class="app-navbar-links">${linkDesktop}</ul></nav>
         <details class="app-navbar-mobile-details">
@@ -44,7 +46,8 @@ function buatFooter() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.querySelectorAll(".app-navbar-wrapper").forEach((header) => {
+  /* Kecualikan navbar khusus alur reservasi agar tidak ditimpa menu aplikasi lama */
+  document.querySelectorAll(".app-navbar-wrapper:not([data-navbar-custom])").forEach((header) => {
     const aktif = header.querySelector('[aria-current="page"]')?.getAttribute("href") || "";
     header.innerHTML = buatNavbar(aktif, header.dataset.prefix || "");
   });

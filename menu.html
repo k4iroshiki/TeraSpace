@@ -1,0 +1,483 @@
+<!doctype html>
+<!--
+  File: menu.html
+  Fungsi: Halaman katalog lengkap makanan, camilan, minuman, dan dessert Teras JTI beserta keranjang opsional.
+  Terhubung dengan: Bootstrap 5.3.3 CDN, base.css, layout.css, button.css, status.css, patterns.css, menu.css, navbar.js, menu-flow.js.
+-->
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Daftar menu makanan, camilan, minuman, dan dessert Teras JTI Politeknik Negeri Jember."
+    />
+    <title>Menu - Teras JTI</title>
+    <link rel="icon" type="image/png" href="assets/images/logo/TeraSpace-Logo.png?v=2" />
+    <link rel="shortcut icon" type="image/png" href="assets/images/logo/TeraSpace-Logo.png?v=2" />
+    <!-- Bootstrap 5 CSS via CDN -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS Modular -->
+    <link rel="stylesheet" href="assets/css/base.css" />
+    <link rel="stylesheet" href="assets/css/layout.css" />
+    <link rel="stylesheet" href="assets/css/components/button.css" />
+    <link rel="stylesheet" href="assets/css/components/status.css" />
+    <link rel="stylesheet" href="assets/css/components/patterns.css" />
+    <link rel="stylesheet" href="assets/css/menu.css" />
+  </head>
+  <body class="page-profil">
+    <!-- Navbar kapsul utama + sidebar mobile (Bootstrap Offcanvas & d-xl-flex / d-xl-none) -->
+    <header class="pola-navbar-wrapper">
+      <div class="pola-navbar-row">
+        <div class="pola-navbar-capsule">
+          <a class="pola-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
+            <div class="pola-navbar-logo-circle">
+              <img
+                src="assets/images/logo/teras-jti-logo.webp"
+                alt="Logo Teras JTI Polije"
+                width="26"
+                height="26"
+              />
+            </div>
+            <span class="pola-navbar-brand-name">TeraSpace</span>
+          </a>
+
+          <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Utama">
+            <ul class="pola-navbar-links">
+              <li><a class="pola-navbar-link" href="index.html#beranda">Beranda</a></li>
+              <li><a class="pola-navbar-link" href="index.html#tentang">Tentang</a></li>
+              <li><a class="pola-navbar-link" href="index.html#fasilitas">Fasilitas</a></li>
+              <li><a class="pola-navbar-link active" aria-current="page" href="menu.html">Menu</a></li>
+              <li><a class="pola-navbar-link" href="index.html#galeri">Galeri</a></li>
+              <li><a class="pola-navbar-link" href="index.html#alur">Alur</a></li>
+              <li><a class="pola-navbar-link" href="index.html#jadwal">Jadwal</a></li>
+              <li><a class="pola-navbar-link" href="index.html#faq">FAQ</a></li>
+              <li><a class="pola-navbar-link" href="index.html#kontak">Kontak</a></li>
+              <li><a class="pola-navbar-link pola-navbar-link-cta" href="reservasi.html">Reservasi</a></li>
+            </ul>
+          </nav>
+
+          <div class="pola-navbar-actions d-xl-none">
+            <button
+              class="pola-navbar-hamburger"
+              type="button"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#navMobilePanel"
+              aria-controls="navMobilePanel"
+              aria-label="Buka menu navigasi"
+            >
+              <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <aside class="offcanvas offcanvas-end d-xl-none pola-navbar-mobile-panel" tabindex="-1" id="navMobilePanel" aria-labelledby="navMobilePanelLabel">
+        <div class="offcanvas-header pola-navbar-mobile-header">
+          <span class="pola-navbar-mobile-title" id="navMobilePanelLabel">Teras JTI</span>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup menu navigasi"></button>
+        </div>
+        <div class="offcanvas-body pola-navbar-mobile-body">
+          <nav aria-label="Navigasi mobile">
+            <ul class="pola-navbar-mobile-links">
+              <li><a class="pola-navbar-mobile-link" href="index.html#beranda">Beranda</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#tentang">Tentang</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#fasilitas">Fasilitas</a></li>
+              <li><a class="pola-navbar-mobile-link active" aria-current="page" href="menu.html">Menu</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#galeri">Galeri</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#alur">Alur</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#jadwal">Jadwal</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#faq">FAQ</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html#kontak">Kontak</a></li>
+              <li><a class="pola-navbar-mobile-link pola-navbar-mobile-link-cta" href="reservasi.html">Reservasi</a></li>
+            </ul>
+          </nav>
+        </div>
+      </aside>
+    </header>
+
+    <div class="layout-wrapper">
+      <main class="menu-main">
+        <!-- Section Hero Menu 2 Kolom: judul 3 baris, CTA kuning, 3 ikon kecil, dan foto blob -->
+        <section class="layout-container pt-3" aria-labelledby="judul-menu">
+          <div class="menu-hero-card">
+            <div class="menu-hero-grid">
+              <div class="menu-hero-kiri">
+                <span class="menu-hero-eyebrow">TERAS JTI BY ARSENET</span>
+                <h1 id="judul-menu" class="menu-hero-title">
+                  Hangatkan Fokusmu<br />
+                  Dengan Sajian<br />
+                  Teras JTI
+                </h1>
+                <p class="menu-hero-desc">
+                  Pilih makanan, camilan, minuman, atau dessert untuk menemani waktu diskusi dan kolaborasi Anda. Pesanan menu bersifat opsional dan ikut ke reservasi.
+                </p>
+                <div class="menu-hero-cta">
+                  <a href="#semua-menu" class="btn-pill menu-btn-kuning">
+                    Lihat Menu &darr;
+                  </a>
+                </div>
+                <!-- 3 ikon keunggulan kecil sejajar -->
+                <ul class="menu-hero-highlights">
+                  <li class="menu-hero-highlight-item">
+                    <span class="menu-hero-highlight-icon" aria-hidden="true">
+                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 8h1a4 4 0 010 8h-1M3 8h14v9a4 4 0 01-4 4H7a4 4 0 01-4-4V8zm3-4h8" />
+                      </svg>
+                    </span>
+                    <span>Racikan Segar</span>
+                  </li>
+                  <li class="menu-hero-highlight-item">
+                    <span class="menu-hero-highlight-icon" aria-hidden="true">
+                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                    </span>
+                    <span>Praktis &amp; Cepat</span>
+                  </li>
+                  <li class="menu-hero-highlight-item">
+                    <span class="menu-hero-highlight-icon" aria-hidden="true">
+                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5a1.99 1.99 0 011.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                      </svg>
+                    </span>
+                    <span>Harga Mahasiswa</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="menu-hero-kanan">
+                <div class="menu-hero-blob-wrap">
+                  <img
+                    src="assets/images/menu/brown-sugar-latte.jpg"
+                    alt="Brown Sugar Latte signature Teras JTI"
+                    class="menu-hero-blob-img"
+                    width="500"
+                    height="500"
+                    fetchpriority="high"
+                  />
+                  <span class="menu-hero-badge">Signature &middot; Rp 16.000</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Pemisah gelombang lembut SVG -->
+        <div class="menu-wave-divider" aria-hidden="true">
+          <svg viewBox="0 0 1440 72" fill="none" preserveAspectRatio="none">
+            <path d="M0 36C240 72 480 0 720 36C960 72 1200 0 1440 36V72H0V36Z" fill="currentColor" />
+          </svg>
+        </div>
+
+        <!-- Section 4 Kolom Keunggulan -->
+        <section class="menu-keunggulan-band" aria-labelledby="judul-keunggulan">
+          <div class="layout-container">
+            <h2 id="judul-keunggulan" class="visually-hidden">Keunggulan Sajian Teras JTI</h2>
+            <div class="menu-keunggulan-grid">
+              <article class="menu-keunggulan-item">
+                <div class="menu-keunggulan-icon" aria-hidden="true">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M18 8h1a4 4 0 010 8h-1M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8zm4-4h8" />
+                  </svg>
+                </div>
+                <h3 class="menu-keunggulan-title">Menu Lengkap</h3>
+                <p class="menu-keunggulan-desc">Tersedia minuman kopi, non-kopi, makanan berat, camilan, hingga dessert.</p>
+              </article>
+
+              <article class="menu-keunggulan-item">
+                <div class="menu-keunggulan-icon" aria-hidden="true">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                  </svg>
+                </div>
+                <h3 class="menu-keunggulan-title">Ikut Reservasi</h3>
+                <p class="menu-keunggulan-desc">Pesanan tersimpan otomatis dan langsung terlampir saat Anda memesan ruang.</p>
+              </article>
+
+              <article class="menu-keunggulan-item">
+                <div class="menu-keunggulan-icon" aria-hidden="true">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                </div>
+                <h3 class="menu-keunggulan-title">Harga Terjangkau</h3>
+                <p class="menu-keunggulan-desc">Nominal ramah kantong civitas akademika dengan pilihan mulai dari Rp 4.000.</p>
+              </article>
+
+              <article class="menu-keunggulan-item">
+                <div class="menu-keunggulan-icon" aria-hidden="true">
+                  <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <h3 class="menu-keunggulan-title">Konfirmasi Kasir</h3>
+                <p class="menu-keunggulan-desc">Pembayaran fleksibel setelah konfirmasi kasir, termasuk dukungan QRIS.</p>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Panel Menu Populer: kotak aksen navy dengan 3 minuman berfoto bulat -->
+        <section class="layout-container section-spacer" aria-labelledby="judul-populer">
+          <div class="menu-populer-panel">
+            <div class="menu-populer-grid">
+              <div class="menu-populer-kiri">
+                <h2 id="judul-populer" class="menu-populer-title">Menu Populer</h2>
+                <p class="menu-populer-desc">
+                  Minuman favorit civitas akademika untuk menemani diskusi, coding, maupun santai di Teras JTI.
+                </p>
+                <a href="#semua-menu" class="btn-pill menu-btn-kuning">
+                  Lihat Semua &rarr;
+                </a>
+              </div>
+              <div id="menu-populer-list" class="menu-populer-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Section Rekomendasi: judul tengah diapit garis & ikon, diikuti 3 card horizontal -->
+        <section class="layout-container section-spacer menu-featured-section" aria-labelledby="judul-andalan">
+          <div class="menu-rekomendasi-head">
+            <span class="menu-rekomendasi-line" aria-hidden="true"></span>
+            <h2 id="judul-andalan" class="menu-rekomendasi-title">
+              <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
+              </svg>
+              <span>Rekomendasi</span>
+            </h2>
+            <span class="menu-rekomendasi-line" aria-hidden="true"></span>
+          </div>
+          <div id="menu-andalan-grid" class="menu-hcard-grid"></div>
+        </section>
+
+        <!-- Section Semua Menu: tombol filter kategori, pencarian (label visually-hidden Bootstrap), dan grid menu -->
+        <section id="semua-menu" class="layout-container section-spacer" aria-labelledby="judul-semua-menu">
+          <div class="menu-section-head">
+            <div>
+              <h2 id="judul-semua-menu" class="menu-section-title">Jelajahi Semua Menu</h2>
+              <p class="menu-section-sub">Klik Detail untuk melihat informasi menu, atau gunakan tombol + untuk memasukkan ke pesanan.</p>
+            </div>
+          </div>
+
+          <div class="menu-controls">
+            <div id="menu-filter-list" class="menu-filter-list" role="group" aria-label="Filter kategori menu"></div>
+            <div class="menu-search-wrap">
+              <label for="menu-cari" class="visually-hidden">Cari nama menu</label>
+              <input
+                type="search"
+                id="menu-cari"
+                class="menu-search-input"
+                placeholder="Cari menu (contoh: Latte, Katsu)..."
+              />
+            </div>
+          </div>
+
+          <div id="menu-grid" class="menu-hcard-grid"></div>
+          <p id="menu-kosong" class="banner mt-3" hidden>Menu tidak ditemukan untuk pencarian atau kategori tersebut.</p>
+        </section>
+
+        <!-- Section Banner Ajakan Reservasi: kiri teks & CTA kuning, kanan foto tempat melengkung -->
+        <section class="layout-container section-spacer" aria-labelledby="judul-banner-reservasi">
+          <div class="menu-banner-card">
+            <div class="menu-banner-grid">
+              <div class="menu-banner-kiri">
+                <h2 id="judul-banner-reservasi" class="menu-banner-title">
+                  Siap Diskusi Lebih Nyaman di Teras JTI?
+                </h2>
+                <p class="menu-banner-desc">
+                  Pesan ruang belajar atau rapat kelompok Anda sekarang. Menu yang sudah dipilih akan otomatis terbawa ke form reservasi.
+                </p>
+                <div class="menu-banner-cta">
+                  <a href="reservasi.html" class="btn-pill menu-btn-kuning">
+                    Reservasi &rarr;
+                  </a>
+                </div>
+                <ul class="menu-hero-highlights">
+                  <li class="menu-hero-highlight-item">
+                    <span class="menu-hero-highlight-icon" aria-hidden="true">
+                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.14 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0" />
+                      </svg>
+                    </span>
+                    <span>Wi-Fi Kencang</span>
+                  </li>
+                  <li class="menu-hero-highlight-item">
+                    <span class="menu-hero-highlight-icon" aria-hidden="true">
+                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+                      </svg>
+                    </span>
+                    <span>Indoor &amp; Outdoor</span>
+                  </li>
+                  <li class="menu-hero-highlight-item">
+                    <span class="menu-hero-highlight-icon" aria-hidden="true">
+                      <svg width="18" height="18" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                    </span>
+                    <span>Jadwal Teratur</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="menu-banner-kanan">
+                <img
+                  src="assets/images/tempat/indoor/indoor-01.webp"
+                  alt="Suasana ruang kolaborasi indoor Teras JTI Politeknik Negeri Jember"
+                  class="menu-banner-img"
+                  width="1599"
+                  height="899"
+                  loading="lazy"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer Sama Dengan Halaman Utama -->
+      <footer class="pola-footer">
+        <div class="layout-container">
+          <div class="pola-footer-grid">
+            <div class="pola-footer-col pola-footer-brand-col">
+              <div class="pola-footer-logos">
+                <img
+                  src="assets/images/logo/teras-jti-logo.webp"
+                  alt="Logo Teras JTI Polije"
+                  class="pola-footer-logo-img"
+                  height="64"
+                  loading="lazy"
+                />
+                <img
+                  src="assets/images/logo/logo-2.png"
+                  alt="Logo Jurusan Teknologi Informasi Polije"
+                  class="pola-footer-logo-img"
+                  height="64"
+                  loading="lazy"
+                />
+              </div>
+              <p class="pola-footer-brand-title">Teras JTI</p>
+              <p class="pola-footer-desc">
+                Pusat kolaborasi akademik dan fasilitas co-working space Jurusan Teknologi Informasi Politeknik Negeri Jember.
+              </p>
+              <img
+                src="assets/images/logo/package-logo.png"
+                alt="Logo Paket Teras JTI Polije"
+                class="pola-footer-package-logo"
+                height="64"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="pola-footer-col">
+              <h3>Navigasi</h3>
+              <ul class="pola-footer-links">
+                <li><a href="reservasi.html">Buat Reservasi</a></li>
+                <li><a href="menu.html">Daftar Menu</a></li>
+                <li><a href="index.html#fasilitas">Fasilitas Ruang</a></li>
+                <li><a href="index.html#faq">Pusat Bantuan FAQ</a></li>
+              </ul>
+            </div>
+
+            <div class="pola-footer-col">
+              <h3>Kontak &amp; Jam Buka</h3>
+              <ul class="pola-footer-links pola-footer-info">
+                <li>Senin &ndash; Sabtu: 08:00 &ndash; 17:00 WIB</li>
+                <li>Minggu: Libur</li>
+              </ul>
+              <div class="pola-footer-socials">
+                <a href="https://wa.me/6289682034929" target="_blank" rel="noopener noreferrer" class="pola-footer-social-link" aria-label="WhatsApp Kasir Teras JTI">
+                  <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.44 19.65L5.27 16.61L5.09 16.32C4.24 14.97 3.8 13.41 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
+                  </svg>
+                </a>
+                <a href="mailto:terasjti@gmail.com" class="pola-footer-social-link" aria-label="Email Resmi Teras JTI">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                  </svg>
+                </a>
+                <a href="https://instagram.com/terasjti" target="_blank" rel="noopener noreferrer" class="pola-footer-social-link" aria-label="Instagram Resmi Teras JTI">
+                  <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                    <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
+                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="pola-footer-bottom">
+            <span>&copy; 2026 Teras JTI &middot; Politeknik Negeri Jember</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Bar Keranjang Mengambang -->
+    <aside id="menu-cart-bar" class="menu-cart-bar" aria-label="Ringkasan pesanan menu" hidden>
+      <div class="menu-cart-summary">
+        <span id="menu-cart-count" class="menu-cart-count">0 item dipilih</span>
+        <span id="menu-cart-total" class="menu-cart-total">Perkiraan: Rp 0</span>
+      </div>
+      <div class="menu-cart-actions">
+        <button type="button" class="btn-pill btn-pill-outline-white" data-bs-toggle="modal" data-bs-target="#modal-keranjang">
+          Lihat Keranjang
+        </button>
+        <a href="reservasi.html" class="btn-pill btn-pill-white">
+          Lanjut ke Reservasi &rarr;
+        </a>
+      </div>
+    </aside>
+
+    <!-- Modal Detail Menu: komponen Bootstrap Modal untuk menampilkan detail tiap item -->
+    <div class="modal fade" id="modal-detail-menu" tabindex="-1" aria-labelledby="judul-modal-detail" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="judul-modal-detail">Detail Menu</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body" id="modal-detail-body"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal Keranjang Menu: komponen Bootstrap Modal + list-group untuk meninjau pesanan sebelum reservasi -->
+    <div class="modal fade" id="modal-keranjang" tabindex="-1" aria-labelledby="judul-modal-keranjang" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title fs-5" id="judul-modal-keranjang">Keranjang Menu (Opsional)</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+          </div>
+          <div class="modal-body">
+            <ul id="keranjang-list" class="list-group list-group-flush mb-3"></ul>
+            <div class="d-flex justify-content-between fw-bold border-top pt-2">
+              <span>Perkiraan Total</span>
+              <span id="keranjang-modal-total">Rp 0</span>
+            </div>
+            <p class="small text-muted mt-2 mb-0">
+              Catatan: Pembayaran (termasuk opsi QRIS pada tahap berikutnya) dilakukan setelah konfirmasi kasir.
+            </p>
+          </div>
+          <div class="modal-footer justify-content-between">
+            <button type="button" id="btn-kosongkan-keranjang" class="btn btn-outline-secondary btn-sm">
+              Kosongkan
+            </button>
+            <a href="reservasi.html" class="btn btn-primary">Lanjut ke Reservasi</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/components/navbar.js"></script>
+    <script type="module" src="assets/js/menu-flow.js"></script>
+  </body>
+</html>

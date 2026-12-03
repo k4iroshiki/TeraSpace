@@ -1,6 +1,7 @@
 /**
- * Navigasi Kapsul Melayang & Mobile Drawer Handler
- * Teras JTI - Kelompok 4 (NoBugNoCry)
+ * File: assets/js/components/navbar.js
+ * Fungsi: Mengatur efek bayangan navbar saat scroll, menutup sidebar mobile otomatis saat link diklik, smooth scroll, dan penanda menu aktif (ScrollSpy).
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (dan Bootstrap Offcanvas).
  */
 document.addEventListener("DOMContentLoaded", () => {
   const navbarWrapper = document.querySelector(".pola-navbar-wrapper");
@@ -20,14 +21,14 @@ document.addEventListener("DOMContentLoaded", () => {
     handleScrollShadow();
   }
 
-  // 2. Tutup otomatis menu mobile setelah salah satu tautan diklik
+  // 2. Tutup otomatis sidebar mobile setelah salah satu tautan diklik
   if (mobilePanel && window.bootstrap) {
     mobileNavLinks.forEach((link) => {
       link.addEventListener("click", () => {
         if (mobilePanel.classList.contains("show")) {
-          const bsCollapse = window.bootstrap.Collapse.getInstance(mobilePanel);
-          if (bsCollapse) {
-            bsCollapse.hide();
+          const bsOffcanvas = window.bootstrap.Offcanvas.getInstance(mobilePanel);
+          if (bsOffcanvas) {
+            bsOffcanvas.hide();
           }
         }
       });
@@ -56,11 +57,16 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileLinks = document.querySelectorAll(".pola-navbar-mobile-link[href^='#']");
   const allNavLinks = [...desktopLinks, ...mobileLinks];
 
-  const sectionIds = ["beranda", "tentang", "fasilitas", "galeri", "alur", "jadwal", "faq", "kontak"];
+  const sectionIds = ["beranda", "tentang", "fasilitas", "menu", "galeri", "alur", "jadwal", "faq", "kontak"];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
+  /**
+   * Mengaktifkan atau menonaktifkan kelas aktif pada link navbar desktop dan mobile.
+   * Input: currentId (string id section yang sedang terlihat).
+   * Output: tidak mengembalikan nilai (memperbarui class .active dan aria-current).
+   */
   const setActiveLink = (currentId) => {
     allNavLinks.forEach((link) => {
       const href = link.getAttribute("href");

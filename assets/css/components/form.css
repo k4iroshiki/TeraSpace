@@ -1,3 +1,10 @@
+/*
+ * File: assets/css/components/form.css
+ * Fungsi: Mengatur gaya dasar elemen formulir (label, input, select, textarea, fokus, dan kondisi readonly/disabled).
+ * Terhubung dengan: index.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
+
+/* Jarak antar field formulir dan label */
 form {
   margin: 0;
 }
@@ -19,6 +26,7 @@ label + br {
   display: none;
 }
 
+/* Input teks, dropdown, dan textarea dengan tinggi minimal 48px agar mudah diklik/sentuh */
 input,
 select,
 textarea {
@@ -37,6 +45,7 @@ input::placeholder {
   color: #6b7280;
 }
 
+/* Indikator fokus yang jelas untuk aksesibilitas navigasi keyboard */
 input:focus,
 select:focus,
 textarea:focus {

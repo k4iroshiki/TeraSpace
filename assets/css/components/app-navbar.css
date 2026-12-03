@@ -1,10 +1,11 @@
+/*
+ * File: assets/css/components/app-navbar.css
+ * Fungsi: Gaya navbar varian aplikasi (tidak lagi dimuat halaman aktif setelah diseragamkan ke patterns.css).
+ * Terhubung dengan: (cadangan/tidak dipakai halaman aktif saat ini).
+ */
 /* ==========================================================================
-   NAVBAR APLIKASI (Varian Pasca-Login)
-   Berbagi token persis dengan Navbar Publik (Pola 0 di patterns.css):
-   - Tinggi bar: min-height 64px
-   - Radius: var(--radius-pill, 9999px)
-   - Warna: --navy (#1F2A44), teks #ffffff, pill aktif putih/--navy
-   - Font: --font-judul (Montserrat) & --font-isi (Poppins)
+   NAVBAR APLIKASI (Cadangan Lama)
+   Memakai variabel --navy, --radius-pill, --font-judul, --font-isi dari base.css
    ========================================================================== */
 
 .app-navbar-wrapper {
@@ -146,6 +147,31 @@
   outline-offset: 2px;
 }
 
+.app-navbar-link-cta,
+.app-navbar-mobile-link-cta {
+  background-color: var(--kuning-muda, #f9d130);
+  color: var(--navy, #1F2A44) !important;
+  font-weight: 600;
+}
+
+.app-navbar-link-cta {
+  padding: 6px 16px;
+}
+
+.app-navbar-mobile-link-cta {
+  margin-top: 4px;
+  border-radius: var(--radius-pill, 9999px);
+  justify-content: center;
+}
+
+.app-navbar-link-cta:hover,
+.app-navbar-link-cta:focus-visible,
+.app-navbar-mobile-link-cta:hover,
+.app-navbar-mobile-link-cta:focus-visible {
+  background-color: var(--kuning, #f59e0b);
+  color: var(--navy, #1F2A44) !important;
+}
+
 /* Pill Keluar (Jembatan kembali ke Profil Publik) */
 .app-navbar-exit-pill {
   display: inline-flex;
@@ -270,6 +296,76 @@
   }
 
   .app-navbar-mobile-details {
+    display: none;
+  }
+}
+
+/* Indikator Langkah Khusus Navbar Halaman Reservasi */
+.app-navbar-steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.app-navbar-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill, 9999px);
+  font-family: var(--font-isi, "Poppins", sans-serif);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.78);
+  white-space: nowrap;
+}
+
+.app-navbar-step-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.app-navbar-step.is-active {
+  background-color: #ffffff;
+  color: var(--navy, #1F2A44);
+  font-weight: 600;
+}
+
+.app-navbar-step.is-active .app-navbar-step-num {
+  background-color: var(--navy, #1F2A44);
+  color: #ffffff;
+}
+
+.app-navbar-step.is-done {
+  background-color: rgba(220, 252, 231, 0.22);
+  color: #dcfce7;
+}
+
+.app-navbar-step.is-done .app-navbar-step-num {
+  background-color: var(--hijau, #15803d);
+  color: #ffffff;
+}
+
+.app-navbar-step-sep {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.8125rem;
+  user-select: none;
+}
+
+@media (max-width: 699px) {
+  .app-navbar-steps {
     display: none;
   }
 }

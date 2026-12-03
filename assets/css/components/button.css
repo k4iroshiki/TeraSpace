@@ -1,3 +1,10 @@
+/*
+ * File: assets/css/components/button.css
+ * Fungsi: Mengatur tampilan tombol standar (.tombol), varian sekunder, varian bahaya, dan kondisi disabled.
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
+
+/* Tombol utama dan tombol sekunder/bahaya dengan tinggi minimal 48px agar nyaman disentuh di layar HP */
 button,
 .tombol {
   display: inline-flex;
@@ -32,6 +39,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
+/* Varian tombol putih berbingkai biru untuk aksi kedua (mis. kembali atau pilih menu) */
 .tombol-sekunder {
   background: var(--kartu);
   color: var(--biru);
@@ -43,6 +51,7 @@ button:disabled {
   color: var(--biru-tua);
 }
 
+/* Varian tombol merah untuk aksi pembatalan atau peringatan */
 .tombol-bahaya {
   background: var(--merah);
   border-color: var(--merah);
@@ -53,7 +62,14 @@ button:disabled {
   border-color: #991b1b;
 }
 
-form p > button,
+form p > /*
+ * File: assets/css/components/button.css
+ * Fungsi: Mengatur tampilan tombol standar (.tombol), varian sekunder, varian bahaya, dan kondisi disabled.
+ * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
+
+/* Tombol utama dan tombol sekunder/bahaya dengan tinggi minimal 48px agar nyaman disentuh di layar HP */
+button,
 .aksi button {
   width: 100%;
 }

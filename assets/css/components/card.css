@@ -1,3 +1,10 @@
+/*
+ * File: assets/css/components/card.css
+ * Fungsi: Mengatur grid kartu artikel dasar dan gambar di dalam section.
+ * Terhubung dengan: index.html, detail-tempat.html, reservasi.html (memakai variabel dari base.css).
+ */
+
+/* Grid otomatis untuk section yang berisi daftar <article> */
 main > section:has(> article) {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -9,6 +16,7 @@ main > section:has(> article) > :not(article) {
   margin: 0;
 }
 
+/* Gaya dasar kartu <article> dan gambar di dalamnya */
 article {
   display: flex;
   flex-direction: column;
@@ -56,104 +64,4 @@ article > p:last-child {
 article .tombol {
   display: flex;
   width: 100%;
-}
-
-.chip-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.chip-list li {
-  margin: 0;
-}
-
-.chip-list a {
-  display: inline-block;
-  padding: 8px 16px;
-  border: 1px solid var(--garis);
-  border-radius: 999px;
-  color: var(--teks);
-  font-size: .875rem;
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.chip-list a:hover {
-  border-color: var(--biru);
-  color: var(--biru);
-}
-
-.profil-kartu {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-bottom: 8px;
-  padding-bottom: 16px;
-  border-bottom: 1px solid var(--garis);
-}
-
-.profil-kartu p {
-  margin: 0;
-  color: var(--abu);
-}
-
-.profil-kartu b {
-  font-family: var(--font-judul);
-  font-size: 1.125rem;
-}
-
-.foto {
-  display: grid;
-  place-items: center;
-  flex: none;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: var(--biru-muda);
-  font-size: 1.5rem;
-}
-
-.daftar-menu {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.daftar-menu li {
-  margin: 0;
-}
-
-.daftar-menu li + li {
-  border-top: 1px solid var(--garis);
-}
-
-.daftar-menu a {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 56px;
-  color: var(--teks);
-  font-weight: 500;
-  text-decoration: none;
-}
-
-.daftar-menu a:hover {
-  color: var(--biru);
-}
-
-.daftar-menu a span:nth-child(2) {
-  flex: 1;
-}
-
-.daftar-menu a span:last-child {
-  color: var(--abu);
-}
-
-.daftar-menu .keluar,
-.daftar-menu .keluar span:last-child {
-  color: var(--merah);
 }

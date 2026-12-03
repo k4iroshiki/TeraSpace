@@ -1,0 +1,677 @@
+/*
+ * File: assets/css/menu.css
+ * Fungsi: Mengatur tampilan hero menu, kartu menu andalan, filter kategori, kontrol jumlah (+/-), dan bar keranjang melayang.
+ * Terhubung dengan: menu.html dan elemen dinamis dari menu-flow.js (memakai variabel dari base.css).
+ */
+/* =========================================
+   HALAMAN KATALOG MENU TERAS JTI
+   ========================================= */
+
+/* Ruang bawah tambahan agar konten terbawah tidak tertutup bar keranjang mengambang */
+.menu-main {
+  padding-bottom: 104px;
+}
+
+/* Tombol utama kuning sesuai design-token (kontras gelap di atas kuning hangat) */
+.menu-btn-kuning {
+  background-color: var(--kuning-muda, #f9d130);
+  color: var(--navy, #1f2a44);
+  border: 1.5px solid var(--kuning-muda, #f9d130);
+  font-weight: 700;
+}
+
+.menu-btn-kuning:hover {
+  background-color: var(--kuning, #f59e0b);
+  border-color: var(--kuning, #f59e0b);
+  color: var(--navy, #1f2a44);
+}
+
+/* Hero 2 kolom: latar terang hangat, radius panel konsisten dengan index.html */
+.menu-hero-card {
+  background: linear-gradient(135deg, #fffdf8 0%, #fef7e6 100%);
+  border: 1px solid #efe6d5;
+  border-radius: var(--radius-panel, 24px);
+  padding: clamp(28px, 4.5vw, 56px);
+  box-shadow: 0 12px 36px rgba(31, 42, 68, 0.06);
+}
+
+.menu-hero-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+}
+
+.menu-hero-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--amber, #92400e);
+  background-color: var(--amber-muda, #fef3c7);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill, 9999px);
+  margin-bottom: 16px;
+}
+
+.menu-hero-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: clamp(2rem, 4.2vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: var(--navy, #1f2a44);
+}
+
+.menu-hero-desc {
+  max-width: 520px;
+  margin: 0 0 24px;
+  color: var(--abu, #4b5563);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.menu-hero-cta {
+  margin-bottom: 28px;
+}
+
+.menu-hero-highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.menu-hero-highlight-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--navy, #1f2a44);
+}
+
+.menu-hero-highlight-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--kartu, #ffffff);
+  border: 1px solid #e7decb;
+  color: var(--navy, #1f2a44);
+}
+
+.menu-hero-kanan {
+  display: flex;
+  justify-content: center;
+}
+
+/* Bingkai lengkung organik (blob) untuk foto menu hero */
+.menu-hero-blob-wrap {
+  position: relative;
+  width: min(100%, 380px);
+  aspect-ratio: 1 / 1;
+}
+
+.menu-hero-blob-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%;
+  box-shadow: 0 18px 40px rgba(31, 42, 68, 0.14);
+  border: 6px solid var(--kartu, #ffffff);
+}
+
+.menu-hero-badge {
+  position: absolute;
+  right: 8px;
+  bottom: 16px;
+  background-color: var(--navy, #1f2a44);
+  color: #ffffff;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill, 9999px);
+  box-shadow: 0 8px 20px rgba(31, 42, 68, 0.22);
+}
+
+/* Pemisah gelombang lembut SVG & 4 kolom keunggulan */
+.menu-wave-divider {
+  color: #ffffff;
+  line-height: 0;
+  margin-top: clamp(24px, 3vw, 40px);
+}
+
+.menu-wave-divider svg {
+  display: block;
+  width: 100%;
+  height: clamp(32px, 5vw, 64px);
+}
+
+.menu-keunggulan-band {
+  background-color: var(--kartu, #ffffff);
+  padding: clamp(32px, 5vw, 56px) 0;
+  border-bottom: 1px solid var(--panel-border, #d8dae2);
+}
+
+.menu-keunggulan-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.menu-keunggulan-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  border-radius: 20px;
+  background-color: #fffcf6;
+  border: 1px solid #f0e8d8;
+}
+
+.menu-keunggulan-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: var(--amber-muda, #fef3c7);
+  color: var(--navy, #1f2a44);
+}
+
+.menu-keunggulan-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
+  margin: 0;
+}
+
+.menu-keunggulan-desc {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--abu, #4b5563);
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .menu-hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+
+  .menu-keunggulan-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .menu-keunggulan-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.menu-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.menu-section-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
+  margin: 0;
+}
+
+.menu-section-sub {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--abu, #4b5563);
+}
+
+/* Menu Andalan (Highlight Horizontal / Grid) */
+.menu-featured-section {
+  margin-bottom: 32px;
+}
+
+/* Panel Menu Populer: kotak aksen navy dengan radius besar */
+.menu-populer-panel {
+  background-color: var(--navy, #1f2a44);
+  color: #ffffff;
+  border-radius: var(--radius-panel, 24px);
+  padding: clamp(28px, 4.5vw, 48px);
+  box-shadow: 0 14px 36px rgba(31, 42, 68, 0.16);
+}
+
+.menu-populer-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.menu-populer-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 12px;
+}
+
+.menu-populer-desc {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+
+.menu-populer-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.menu-populer-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 8px 16px;
+}
+
+.menu-populer-img {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.28);
+  margin-bottom: 12px;
+}
+
+.menu-populer-name {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px;
+}
+
+.menu-populer-meta {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0 0 6px;
+}
+
+.menu-populer-price {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--kuning-muda, #f9d130);
+  margin: 0;
+}
+
+/* Judul tengah Rekomendasi diapit garis horizontal & ikon */
+.menu-rekomendasi-head {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.menu-rekomendasi-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--garis, #d1d5db);
+}
+
+.menu-rekomendasi-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
+  margin: 0;
+  white-space: nowrap;
+}
+
+.menu-rekomendasi-title svg {
+  color: var(--kuning, #f59e0b);
+}
+
+/* Grid & Card Horizontal untuk Rekomendasi dan Semua Menu */
+.menu-hcard-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.menu-hcard {
+  display: flex;
+  align-items: stretch;
+  gap: 14px;
+  padding: 14px;
+  background-color: var(--kartu, #ffffff);
+  border: 1px solid #ece7dc;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgba(31, 42, 68, 0.05);
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.menu-hcard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(31, 42, 68, 0.09);
+}
+
+.menu-hcard-media {
+  flex: 0 0 104px;
+  width: 104px;
+  height: 104px;
+  padding: 0;
+  border: none;
+  border-radius: 16px;
+  overflow: hidden;
+  background-color: var(--panel-bg, #e9eaef);
+  cursor: pointer;
+  align-self: center;
+}
+
+.menu-hcard-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.menu-hcard-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.menu-hcard-title {
+  margin: 0 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.menu-hcard-title-btn {
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--navy, #1f2a44);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menu-hcard-title-btn:hover {
+  text-decoration: underline;
+}
+
+.menu-hcard-desc {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--abu, #4b5563);
+}
+
+.menu-hcard-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.menu-hcard-price {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--biru, #1d4ed8);
+}
+
+@media (min-width: 640px) {
+  .menu-hcard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 768px) {
+  .menu-populer-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0;
+  }
+
+  /* Garis pemisah vertikal tipis antar minuman di desktop/tablet */
+  .menu-populer-item:not(:last-child) {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+  }
+}
+
+@media (min-width: 992px) {
+  .menu-populer-grid {
+    grid-template-columns: 1fr 1.85fr;
+    gap: 36px;
+  }
+
+  .menu-hcard-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* Filter & Pencarian */
+.menu-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.menu-filter-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu-filter-pill {
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill, 9999px);
+  border: 1px solid var(--garis, #d1d5db);
+  background-color: var(--kartu, #ffffff);
+  color: var(--teks, #111827);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.menu-filter-pill:hover {
+  border-color: var(--navy, #1f2a44);
+}
+
+.menu-filter-pill.is-active {
+  background-color: var(--navy, #1f2a44);
+  border-color: var(--navy, #1f2a44);
+  color: #ffffff;
+}
+
+.menu-search-wrap {
+  max-width: 360px;
+  width: 100%;
+}
+
+.menu-search-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: var(--radius-pill, 9999px);
+  background-color: var(--kartu, #ffffff);
+  font-size: 0.9rem;
+}
+
+/* Banner Ajakan Reservasi */
+.menu-banner-card {
+  background: linear-gradient(135deg, #fffdf8 0%, #fef7e6 100%);
+  border: 1px solid #efe6d5;
+  border-radius: var(--radius-panel, 24px);
+  padding: clamp(28px, 4.5vw, 48px);
+  box-shadow: 0 12px 32px rgba(31, 42, 68, 0.06);
+}
+
+.menu-banner-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(24px, 4vw, 40px);
+  align-items: center;
+}
+
+.menu-banner-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: clamp(1.5rem, 2.8vw, 2.15rem);
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
+  margin: 0 0 12px;
+}
+
+.menu-banner-desc {
+  color: var(--abu, #4b5563);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  margin: 0 0 22px;
+  max-width: 520px;
+}
+
+.menu-banner-cta {
+  margin-bottom: 24px;
+}
+
+.menu-banner-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 24px 64px 24px 64px;
+  box-shadow: 0 14px 32px rgba(31, 42, 68, 0.12);
+  border: 4px solid var(--kartu, #ffffff);
+  display: block;
+}
+
+@media (min-width: 600px) {
+  .menu-controls {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+@media (min-width: 768px) {
+  .menu-banner-grid {
+    grid-template-columns: 1.1fr 0.9fr;
+  }
+}
+
+.menu-qty-control {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.menu-qty-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius, 8px);
+  border: 1px solid var(--garis, #d1d5db);
+  background-color: var(--latar, #f8fafc);
+  color: var(--teks, #111827);
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-grid;
+  place-items: center;
+}
+
+.menu-qty-btn-add {
+  background-color: var(--navy, #1f2a44);
+  border-color: var(--navy, #1f2a44);
+  color: #ffffff;
+}
+
+.menu-qty-val {
+  min-width: 24px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9375rem;
+}
+
+/* Bar Keranjang Mengambang */
+/* Bar keranjang mengambang di bawah layar saat ada menu yang dipilih */
+.menu-cart-bar {
+  position: fixed;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  width: min(calc(100% - 24px), 860px);
+  background-color: var(--navy, #1f2a44);
+  color: #ffffff;
+  border-radius: var(--radius-card, 16px);
+  padding: 12px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+  z-index: 1025;
+}
+
+.menu-cart-bar[hidden] {
+  display: none;
+}
+
+.menu-cart-summary {
+  display: flex;
+  flex-direction: column;
+}
+
+.menu-cart-count {
+  font-size: 0.8125rem;
+  color: rgba(255, 255, 255, 0.82);
+}
+
+.menu-cart-total {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.menu-cart-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.menu-modal-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: var(--radius, 8px);
+}

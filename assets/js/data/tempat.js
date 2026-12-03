@@ -1,44 +1,72 @@
 /**
- * Fungsi file: sumber data resmi sementara untuk seluruh tempat reservasi.
- * Dipakai oleh: storage.js dan controller halaman reservasi pada fase berikutnya.
- * Jika dihapus: halaman tidak lagi memiliki acuan nama, biaya, kapasitas, atau jam layanan.
+ * File: assets/js/data/tempat.js
+ * Fungsi: Sumber data tunggal untuk 3 area reservasi, nomor WhatsApp kasir, jam operasional, dan status reservasi.
+ * Terhubung dengan: booking-flow.js dan storage.js.
  */
 
-/* PENTING: Nilai kapasitas berikut dipilih untuk menyatukan angka yang sebelumnya berbeda di
- * beberapa halaman. Pemilik proyek perlu menggantinya dengan data fasilitas yang sudah resmi. */
+/* Nomor WhatsApp kasir resmi (format internasional tanpa tanda +) */
+export const NOMOR_WHATSAPP_KASIR = "6289682034929";
+
+/* Daftar 3 ruangan resmi Teras JTI beserta kapasitas, lokasi, foto, dan fasilitasnya */
 export const TEMPAT = Object.freeze([
   {
-    id: "ruang-diskusi",
-    nama: "Ruang Diskusi",
-    kapasitas: 8,
-    biaya: 150000,
-    dp: 50000,
-    lokasi: "Teras JTI",
-    foto: "assets/images/tempat.jpeg",
-    fasilitas: ["Wi-Fi", "Proyektor", "Stop kontak", "AC"],
-  },
-  {
-    id: "ruang-umum",
-    nama: "Ruang Umum",
-    kapasitas: 8,
+    id: "indoor",
+    nama: "Indoor",
+    deskripsi: "Area dalam ruangan Teras JTI dengan fasilitas Wi-Fi, AC, dan stop kontak untuk diskusi maupun kerja kelompok.",
+    kapasitas: 20,
     biaya: 0,
     dp: 0,
-    lokasi: "Teras JTI",
-    foto: "assets/images/aulamini.webp",
-    fasilitas: ["Wi-Fi", "Stop kontak", "AC"],
+    lokasi: "Area Dalam Teras JTI",
+    foto: "assets/images/tempat/indoor/indoor-01.webp",
+    daftarFoto: Object.freeze([
+      "assets/images/tempat/indoor/indoor-01.webp",
+      "assets/images/tempat/indoor/indoor-02.webp",
+      "assets/images/tempat/indoor/indoor-03.jpeg",
+    ]),
+    fasilitas: ["Wi-Fi", "AC", "Stop kontak"],
+  },
+  {
+    id: "outdoor",
+    nama: "Outdoor",
+    deskripsi: "Area terbuka Teras JTI dengan sirkulasi udara alami, dilengkapi Wi-Fi dan stop kontak untuk kegiatan santai maupun kelompok besar.",
+    kapasitas: 25,
+    biaya: 0,
+    dp: 0,
+    lokasi: "Area Terbuka Teras JTI",
+    foto: "assets/images/tempat/outdoor/outdoor-01.jpg",
+    daftarFoto: Object.freeze([
+      "assets/images/tempat/outdoor/outdoor-01.jpg",
+      "assets/images/tempat/outdoor/outdoor-02.jpeg",
+      "assets/images/tempat/outdoor/outdoor-03.webp",
+    ]),
+    fasilitas: ["Wi-Fi", "Area Terbuka", "Stop kontak"],
+  },
+  {
+    id: "vip",
+    nama: "Ruang VIP",
+    deskripsi: "Ruang privat ber-AC di Teras JTI yang dilengkapi Wi-Fi dan proyektor untuk rapat atau presentasi kelompok.",
+    kapasitas: 15,
+    biaya: 0,
+    dp: 0,
+    lokasi: "Ruang Privat Teras JTI",
+    foto: "assets/images/tempat/vip/vip-01.png",
+    daftarFoto: Object.freeze([
+      "assets/images/tempat/vip/vip-01.png",
+    ]),
+    fasilitas: ["Wi-Fi", "AC", "Proyektor", "Privat"],
   },
 ]);
 
-/* PENTING: Hari memakai angka JavaScript: 0 Minggu sampai 6 Sabtu.
- * Semua halaman kelak membaca aturan ini, agar tidak ada jam layanan yang berbeda-beda. */
+/* Aturan jam operasional memakai angka hari JavaScript (0 Minggu tutup, 1-6 Senin-Sabtu 08:00-17:00)
+ * agar validasi tanggal dan jam di semua halaman memakai acuan yang sama. */
 export const JAM_OPERASIONAL = Object.freeze({
   0: null,
-  1: { mulai: "08:00", selesai: "16:00" },
-  2: { mulai: "08:00", selesai: "16:00" },
-  3: { mulai: "08:00", selesai: "16:00" },
-  4: { mulai: "08:00", selesai: "16:00" },
-  5: { mulai: "08:00", selesai: "16:00" },
-  6: { mulai: "08:00", selesai: "12:00" },
+  1: { mulai: "08:00", selesai: "17:00" },
+  2: { mulai: "08:00", selesai: "17:00" },
+  3: { mulai: "08:00", selesai: "17:00" },
+  4: { mulai: "08:00", selesai: "17:00" },
+  5: { mulai: "08:00", selesai: "17:00" },
+  6: { mulai: "08:00", selesai: "17:00" },
 });
 
 export const STATUS_RESERVASI = Object.freeze({
