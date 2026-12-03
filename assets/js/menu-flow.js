@@ -8,13 +8,9 @@ import { KATEGORI_MENU, MENU } from "./data/menu.js";
 
 export const KUNCI_KERANJANG_MENU = "teras_jti_menu_cart";
 
-// Item andalan (Brown Sugar Latte berlabel Signature pada docs/terasjti-menu.md)
-const ID_MENU_ANDALAN = [
-  "brown-sugar-latte",
-  "nasi-telur-sambal",
-  "nasi-katsu",
-  "brownies-cheesecake",
-];
+// 3 minuman untuk panel Menu Populer dan 3 item untuk section Rekomendasi
+const ID_MENU_POPULER = ["brown-sugar-latte", "americano", "caramel-latte"];
+const ID_MENU_ANDALAN = ["nasi-katsu", "brownies-cheesecake", "garlic-bread"];
 
 /**
  * Mengamankan teks sebelum dimasukkan ke innerHTML untuk mencegah XSS.
@@ -96,38 +92,41 @@ export function hitungRingkasanKeranjang(keranjang) {
 }
 
 /**
- * Menyusun markup HTML satu kartu menu lengkap dengan tombol Detail dan kontrol jumlah (+/-).
- * Input: item (object menu), qty (number), isAndalan (boolean).
- * Output: string HTML <article class="menu-card">.
+ * Menyusun markup HTML satu kartu menu horizontal (foto membulat di kiri, info di kanan, kontrol +/- di pojok kanan bawah).
+ * Input: item (object menu), qty (number).
+ * Output: string HTML <article class="menu-hcard">.
  */
-function buatKartuMenu(item, qty, isAndalan = false) {
+function buatKartuMenu(item, qty) {
+  const statusTeks = item.tersedia ? `${item.kategori} · Tersedia` : `${item.kategori} · Habis`;
   return `
-    <article class="menu-card" data-menu-id="${aman(item.id)}">
-      <div class="menu-card-media">
+    <article class="menu-hcard" data-menu-id="${aman(item.id)}">
+      <button
+        type="button"
+        class="menu-hcard-media"
+        data-action="detail"
+        data-id="${aman(item.id)}"
+        aria-label="Lihat detail ${aman(item.nama)}"
+      >
         <img
           src="${aman(item.gambar)}"
           alt="Foto menu ${aman(item.nama)} Teras JTI"
-          class="menu-card-img"
+          class="menu-hcard-img"
           loading="lazy"
-          width="500"
-          height="500"
+          width="112"
+          height="112"
         />
-        <span class="menu-badge-kat">${aman(item.kategori)}</span>
-        ${isAndalan ? '<span class="menu-badge-featured">Andalan</span>' : ""}
-      </div>
-      <div class="menu-card-body">
-        <h3 class="menu-card-title">${aman(item.nama)}</h3>
-        <p class="menu-card-price">${aman(formatRupiah(item.harga))}</p>
-        <div class="menu-card-actions">
-          <button
-            type="button"
-            class="menu-detail-btn"
-            data-action="detail"
-            data-id="${aman(item.id)}"
-            aria-label="Lihat detail ${aman(item.nama)}"
-          >
-            Detail
-          </button>
+      </button>
+      <div class="menu-hcard-body">
+        <div class="menu-hcard-info">
+          <h3 class="menu-hcard-title">
+            <button type="button" class="menu-hcard-title-btn" data-action="detail" data-id="${aman(item.id)}">
+              ${aman(item.nama)}
+            </button>
+          </h3>
+          <p class="menu-hcard-desc">${aman(statusTeks)}</p>
+        </div>
+        <div class="menu-hcard-foot">
+          <p class="menu-hcard-price">${aman(formatRupiah(item.harga))}</p>
           <div class="menu-qty-control" aria-label="Jumlah ${aman(item.nama)}">
             ${qty > 0 ? `
               <button type="button" class="menu-qty-btn" data-action="kurang" data-id="${aman(item.id)}" aria-label="Kurangi ${aman(item.nama)}">-</button>
@@ -140,7 +139,30 @@ function buatKartuMenu(item, qty, isAndalan = false) {
     </article>`;
 }
 
+/**
+ * Menyusun markup item minuman untuk panel Menu Populer.
+ * Input: item (object menu).
+ * Output: string HTML <article class="menu-populer-item">.
+ */
+function buatItemPopuler(item) {
+  return `
+    <article class="menu-populer-item">
+      <img
+        src="${aman(item.gambar)}"
+        alt="Foto minuman ${aman(item.nama)} Teras JTI"
+        class="menu-populer-img"
+        loading="lazy"
+        width="84"
+        height="84"
+      />
+      <h3 class="menu-populer-name">${aman(item.nama)}</h3>
+      <p class="menu-populer-meta">${aman(item.kategori)} &middot; Tersedia</p>
+      <p class="menu-populer-price">${aman(formatRupiah(item.harga))}</p>
+    </article>`;
+}
+
 document.addEventListener("DOMContentLoaded", () => {
+  const listPopuler = document.getElementById("menu-populer-list");
   const gridAndalan = document.getElementById("menu-andalan-grid");
   const filterContainer = document.getElementById("menu-filter-list");
   const gridUtama = document.getElementById("menu-grid");
@@ -184,9 +206,15 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+  const renderPopuler = () => {
+    if (!listPopuler) return;
+    const items = ID_MENU_POPULER.map((id) => MENU.find((m) => m.id === id)).filter(Boolean);
+    listPopuler.innerHTML = items.map((item) => buatItemPopuler(item)).join("");
+  };
+
   const renderAndalan = () => {
     const items = ID_MENU_ANDALAN.map((id) => MENU.find((m) => m.id === id)).filter(Boolean);
-    gridAndalan.innerHTML = items.map((item) => buatKartuMenu(item, keranjang[item.id] || 0, true)).join("");
+    gridAndalan.innerHTML = items.map((item) => buatKartuMenu(item, keranjang[item.id] || 0)).join("");
   };
 
   const renderFilter = () => {
@@ -245,7 +273,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (baru === 0) delete keranjang[id];
     else keranjang[id] = baru;
     simpanKeranjangMenu(keranjang);
-    renderAndalan();
+    renderPopuler();
+  renderAndalan();
     renderGrid();
     perbaruiKeranjangUI();
     const modalQty = document.getElementById("modal-detail-qty");
@@ -279,11 +308,13 @@ document.addEventListener("DOMContentLoaded", () => {
   document.getElementById("btn-kosongkan-keranjang")?.addEventListener("click", () => {
     keranjang = {};
     simpanKeranjangMenu(keranjang);
-    renderAndalan();
+    renderPopuler();
+  renderAndalan();
     renderGrid();
     perbaruiKeranjangUI();
   });
 
+  renderPopuler();
   renderAndalan();
   renderFilter();
   renderGrid();

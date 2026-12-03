@@ -376,7 +376,7 @@ async function tampilFormulir(root) {
       : ["- Pesanan Menu: Tidak ada (hanya reservasi tempat)"];
 
     const pesanWa = [
-      "Halo Kasir Teras JTI, saya ingin reservasi tempat:",
+      "Halo Kak, saya ingin reservasi tempat:",
       `- Tempat: ${tempatDipilih.nama}`,
       `- Tanggal: ${inputTanggal.value}`,
       `- Jam: ${inputJam.value} WIB`,
