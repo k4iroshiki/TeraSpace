@@ -14,12 +14,14 @@ function buatNavbar(halamanAktif, prefix = "") {
   const linkDesktop = MENU.map(({ href, label }) => {
     const tujuan = `${prefix}${href}`;
     const aktif = tujuan === halamanAktif;
-    return `<li><a class="app-navbar-link${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
+    const cta = href === "reservasi.html" ? " app-navbar-link-cta" : "";
+    return `<li><a class="app-navbar-link${cta}${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
   }).join("");
   const linkMobile = MENU.map(({ href, label }) => {
     const tujuan = `${prefix}${href}`;
     const aktif = tujuan === halamanAktif;
-    return `<li><a class="app-navbar-mobile-link${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
+    const cta = href === "reservasi.html" ? " app-navbar-mobile-link-cta" : "";
+    return `<li><a class="app-navbar-mobile-link${cta}${aktif ? " active" : ""}"${aktif ? ' aria-current="page"' : ""} href="${tujuan}">${label}</a></li>`;
   }).join("");
 
   return `
