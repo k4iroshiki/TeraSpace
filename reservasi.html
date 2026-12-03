@@ -25,7 +25,7 @@
     <link rel="stylesheet" href="assets/css/reservasi.css" />
   </head>
   <body class="page-profil dash-body">
-    <!-- Navbar kapsul utama + sidebar mobile (Bootstrap Offcanvas & d-xl-flex / d-xl-none) -->
+    <!-- Navbar kapsul khusus halaman reservasi + sidebar mobile (Bootstrap Offcanvas & d-xl-flex / d-xl-none) -->
     <header class="pola-navbar-wrapper">
       <div class="pola-navbar-row">
         <div class="pola-navbar-capsule">
@@ -33,20 +33,13 @@
             <div class="pola-navbar-logo-circle">
               <img src="assets/images/logo/teras-jti-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
             </div>
-            <span class="pola-navbar-brand-name">Teras JTI</span>
+            <span class="pola-navbar-brand-name">TeraSpace</span>
           </a>
 
-          <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Utama">
+          <nav class="pola-navbar-nav d-none d-xl-flex" aria-label="Navigasi Reservasi">
             <ul class="pola-navbar-links">
-              <li><a class="pola-navbar-link" href="index.html#beranda">Beranda</a></li>
-              <li><a class="pola-navbar-link" href="index.html#tentang">Tentang</a></li>
-              <li><a class="pola-navbar-link" href="index.html#fasilitas">Fasilitas</a></li>
-              <li><a class="pola-navbar-link" href="menu.html">Menu</a></li>
-              <li><a class="pola-navbar-link" href="index.html#galeri">Galeri</a></li>
-              <li><a class="pola-navbar-link" href="index.html#alur">Alur</a></li>
-              <li><a class="pola-navbar-link" href="index.html#jadwal">Jadwal</a></li>
-              <li><a class="pola-navbar-link" href="index.html#faq">FAQ</a></li>
-              <li><a class="pola-navbar-link" href="index.html#kontak">Kontak</a></li>
+              <li><a class="pola-navbar-link" href="index.html">Beranda</a></li>
+              <li><a class="pola-navbar-link" href="menu.html">Daftar Menu</a></li>
               <li><a class="pola-navbar-link pola-navbar-link-cta active" aria-current="page" href="reservasi.html">Reservasi</a></li>
             </ul>
           </nav>
@@ -74,17 +67,10 @@
           <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Tutup menu navigasi"></button>
         </div>
         <div class="offcanvas-body pola-navbar-mobile-body">
-          <nav aria-label="Navigasi mobile">
+          <nav aria-label="Navigasi reservasi mobile">
             <ul class="pola-navbar-mobile-links">
-              <li><a class="pola-navbar-mobile-link" href="index.html#beranda">Beranda</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#tentang">Tentang</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#fasilitas">Fasilitas</a></li>
-              <li><a class="pola-navbar-mobile-link" href="menu.html">Menu</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#galeri">Galeri</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#alur">Alur</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#jadwal">Jadwal</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#faq">FAQ</a></li>
-              <li><a class="pola-navbar-mobile-link" href="index.html#kontak">Kontak</a></li>
+              <li><a class="pola-navbar-mobile-link" href="index.html">Beranda</a></li>
+              <li><a class="pola-navbar-mobile-link" href="menu.html">Daftar Menu</a></li>
               <li><a class="pola-navbar-mobile-link pola-navbar-mobile-link-cta active" aria-current="page" href="reservasi.html">Reservasi</a></li>
             </ul>
           </nav>
@@ -295,82 +281,6 @@
       </div>
     </main>
 
-    <footer class="pola-footer">
-      <div class="layout-container">
-        <div class="pola-footer-grid">
-          <div class="pola-footer-col pola-footer-brand-col">
-            <div class="pola-footer-logos">
-              <img
-                src="assets/images/logo/teras-jti-logo.webp"
-                alt="Logo Teras JTI Polije"
-                class="pola-footer-logo-img"
-                height="64"
-                loading="lazy"
-              />
-              <img
-                src="assets/images/logo/logo-2.png"
-                alt="Logo Jurusan Teknologi Informasi Polije"
-                class="pola-footer-logo-img"
-                height="64"
-                loading="lazy"
-              />
-            </div>
-            <p class="pola-footer-brand-title">Teras JTI</p>
-            <p class="pola-footer-desc">
-              Pusat kolaborasi akademik dan fasilitas co-working space Jurusan Teknologi Informasi Politeknik Negeri Jember.
-            </p>
-            <img
-              src="assets/images/logo/package-logo.png"
-              alt="Logo Paket Teras JTI Polije"
-              class="pola-footer-package-logo"
-              height="64"
-              loading="lazy"
-            />
-          </div>
-
-          <div class="pola-footer-col">
-            <h3>Navigasi</h3>
-            <ul class="pola-footer-links">
-              <li><a href="reservasi.html">Buat Reservasi</a></li>
-              <li><a href="menu.html">Daftar Menu</a></li>
-              <li><a href="index.html#fasilitas">Fasilitas Ruang</a></li>
-              <li><a href="index.html#faq">Pusat Bantuan FAQ</a></li>
-            </ul>
-          </div>
-
-          <div class="pola-footer-col">
-            <h3>Kontak &amp; Jam Buka</h3>
-            <ul class="pola-footer-links pola-footer-info">
-              <li>Senin &ndash; Sabtu: 08:00 &ndash; 17:00 WIB</li>
-              <li>Minggu: Libur</li>
-            </ul>
-            <div class="pola-footer-socials">
-              <a href="https://wa.me/6289682034929" target="_blank" rel="noopener noreferrer" class="pola-footer-social-link" aria-label="WhatsApp Kasir Teras JTI">
-                <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91C2.13 13.66 2.59 15.36 3.45 16.86L2.05 22L7.3 20.62C8.75 21.41 10.38 21.83 12.04 21.83C17.5 21.83 21.95 17.38 21.95 11.92C21.95 9.27 20.92 6.78 19.05 4.91C17.18 3.03 14.69 2 12.04 2M12.05 3.67C14.25 3.67 16.31 4.53 17.87 6.09C19.42 7.65 20.28 9.72 20.28 11.92C20.28 16.46 16.58 20.15 12.04 20.15C10.56 20.15 9.11 19.76 7.85 19L7.55 18.83L4.44 19.65L5.27 16.61L5.09 16.32C4.24 14.97 3.8 13.41 3.8 11.91C3.81 7.37 7.5 3.67 12.05 3.67Z"/>
-                </svg>
-              </a>
-              <a href="mailto:terasjti@gmail.com" class="pola-footer-social-link" aria-label="Email Resmi Teras JTI">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                </svg>
-              </a>
-              <a href="https://instagram.com/terasjti" target="_blank" rel="noopener noreferrer" class="pola-footer-social-link" aria-label="Instagram Resmi Teras JTI">
-                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
-                  <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"/>
-                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
-                </svg>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <div class="pola-footer-bottom">
-          <span>&copy; 2026 Teras JTI &middot; Politeknik Negeri Jember</span>
-        </div>
-      </div>
-    </footer>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/components/navbar.js"></script>
     <script type="module" src="assets/js/booking-flow.js"></script>
