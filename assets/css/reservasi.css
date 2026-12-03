@@ -1,521 +1,573 @@
 /*
  * File: assets/css/reservasi.css
- * Fungsi: Mengatur tata letak halaman reservasi 3 langkah (stepper, kartu pilihan tempat, form data diri, dan ringkasan).
- * Terhubung dengan: reservasi.html dan markup langkah reservasi dari booking-flow.js (memakai variabel dari base.css).
+ * Fungsi: Mengatur tata letak halaman reservasi bergaya katalog e-commerce modern (sidebar filter 25% + grid card 75%).
+ * Terhubung dengan: reservasi.html dan markup kartu tempat dari booking-flow.js.
  */
-/* =========================================
-   HALAMAN DASHBOARD RESERVASI (2 KOLOM)
-   Mobile-first (< 900px: 1 kolom, >= 900px: 2 kolom)
-   ========================================= */
 
-.dash-header-inner {
+body.res-body {
+  background-color: #ffffff;
+  color: var(--teks, #111827);
+}
+
+.res-container {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(16px, 3vw, 24px);
+  padding-right: clamp(16px, 3vw, 24px);
+}
+
+/* Navbar: logo | indikator Tempat > Tanggal > Data Diri | Kembali */
+.res-navbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--garis, #d1d5db);
+}
+
+.res-navbar-inner {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
-  max-width: 1120px;
-  margin: 0 auto 14px;
-}
-
-.dash-header-left {
-  display: flex;
-  align-items: center;
   gap: 16px;
-  min-width: 0;
+  min-height: 68px;
+  padding-top: 10px;
+  padding-bottom: 10px;
 }
 
-.dash-back-link {
+.res-brand {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-width: 44px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 1px solid var(--garis);
-  border-radius: var(--radius);
-  background-color: var(--kartu);
-  color: var(--teks);
-  font-size: 0.875rem;
-  font-weight: 600;
+  gap: 10px;
   text-decoration: none;
-  white-space: nowrap;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+  color: var(--navy, #1f2a44);
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-weight: 700;
+  font-size: 1.05rem;
 }
 
-.dash-back-link:hover {
-  border-color: var(--biru);
-  color: var(--biru);
-  background-color: var(--biru-muda);
-}
-
-.dash-title-group {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.dash-header-right {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.dash-notif-link {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--garis);
-  border-radius: var(--radius);
-  background-color: var(--kartu);
-  color: var(--teks);
-  text-decoration: none;
-  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
-}
-
-.dash-notif-link:hover {
-  border-color: var(--biru);
-  color: var(--biru);
-  background-color: var(--biru-muda);
-}
-
-body.dash-body {
-  background-color: var(--latar);
-}
-
-/* Main Container (Mobile-First 1 Kolom) */
-main.dash-main {
-  width: 100%;
-  max-width: 1120px;
-  margin: 0 auto;
-  padding: 16px 16px 32px;
-}
-
-.dash-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: start;
-}
-
-.dash-card {
-  background-color: var(--kartu);
-  border: 1px solid var(--garis);
-  border-radius: var(--radius-besar);
-  padding: 18px;
-  box-shadow: 0 2px 8px rgba(17, 24, 39, 0.04);
-}
-
-.dash-card-header {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-.dash-card-header h2,
-.dash-card-title {
-  margin: 0;
-  font-size: 1.125rem;
-  color: var(--teks);
-}
-
-.dash-subtitle {
-  margin: 0 0 12px;
-  color: var(--abu);
-  font-size: 0.8125rem;
-}
-
-/* Foto Tempat Terpilih */
-.dash-place-figure {
-  margin: 0 0 12px;
-}
-
-.dash-place-img {
-  width: 100%;
-  height: 180px;
+.res-brand-logo {
+  border-radius: 50%;
   object-fit: cover;
-  border-radius: var(--radius);
 }
 
-.dash-place-meta {
-  display: flex;
-  flex-wrap: wrap;
+.res-stepper {
+  display: none;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 12px;
-}
-
-/* Tab Murni CSS (Detail | Fasilitas | Jadwal) */
-.dash-tabs {
-  position: relative;
-}
-
-.dash-tab-input {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  margin: -1px;
+  gap: 10px;
+  list-style: none;
+  margin: 0;
   padding: 0;
-  overflow: hidden;
-  clip-path: inset(50%);
-  border: 0;
+  font-size: 0.875rem;
 }
 
-.dash-tab-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 16px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--garis);
-}
-
-.dash-tab-label {
+.res-step-item {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  padding: 8px 16px;
-  margin: 0;
-  border: 1px solid var(--garis);
-  border-radius: 999px;
-  background-color: var(--kartu);
-  color: var(--abu);
-  font-size: 0.875rem;
-  font-weight: 600;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
-
-.dash-tab-label:hover {
-  border-color: var(--biru);
-  color: var(--biru);
-}
-
-.dash-tab-input:focus-visible + .dash-tab-label {
-  outline: 2px solid var(--biru);
-  outline-offset: 2px;
-}
-
-#tab-detail:checked ~ .dash-tab-bar label[for="tab-detail"],
-#tab-fasilitas:checked ~ .dash-tab-bar label[for="tab-fasilitas"],
-#tab-jadwal:checked ~ .dash-tab-bar label[for="tab-jadwal"] {
-  background-color: var(--biru-muda);
-  border-color: var(--biru);
-  color: var(--biru-tua);
-}
-
-.dash-tab-panel {
-  display: none;
-}
-
-#tab-detail:checked ~ #panel-detail,
-#tab-fasilitas:checked ~ #panel-fasilitas,
-#tab-jadwal:checked ~ #panel-jadwal {
-  display: block;
-}
-
-.dash-pill-list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  padding: 0;
-  margin: 0;
-  list-style: none;
-}
-
-.dash-pill-item {
-  margin: 0;
-  padding: 8px 16px;
-  border: 1px solid var(--garis);
-  border-radius: var(--radius);
-  background-color: var(--latar);
-  color: var(--teks);
-  font-size: 0.875rem;
+  gap: 6px;
+  color: var(--abu, #4b5563);
   font-weight: 500;
 }
 
-/* Form Grid */
-.dash-form-row {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-bottom: 12px;
-}
-
-.dash-form-row > div {
-  margin-bottom: 0;
-}
-
-.dash-form-group {
-  margin-bottom: 12px;
-}
-
-.dash-form-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-top: 16px;
-}
-
-.dash-btn-full {
-  width: 100%;
-}
-
-/* Ringkasan & Rincian Biaya */
-.dash-summary-list {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: 6px 14px;
-  margin: 0 0 16px;
-}
-
-.dash-summary-list dt {
-  color: var(--abu);
-  font-size: 0.8125rem;
-}
-
-.dash-summary-list dd {
-  margin: 0;
-  color: var(--teks);
-  font-weight: 600;
-  text-align: right;
-}
-
-.dash-table-wrap {
-  overflow-x: auto;
-  margin-bottom: 16px;
-}
-
-.dash-side-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-/* Indikator Langkah & Kartu Pilihan Tempat (Alur 3 Langkah) */
-/* Stepper progres 3 langkah (Tempat -> Tanggal -> Data Diri) */
-.dash-stepper {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  list-style: none;
-  padding: 0 0 12px;
-  margin: 0 0 16px;
-  border-bottom: 1px solid var(--garis);
-}
-
-.dash-step-item {
+.res-step-dot {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-height: 38px;
-  padding: 4px 12px;
-  border-radius: var(--radius-pill, 9999px);
-  border: 1px solid var(--garis);
-  background-color: var(--latar);
-  color: var(--abu);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.dash-step-num {
-  display: inline-grid;
-  place-items: center;
+  justify-content: center;
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background-color: var(--abu-muda);
-  color: var(--teks);
+  background-color: var(--abu-muda, #e5e7eb);
+  color: var(--teks, #111827);
   font-size: 0.75rem;
   font-weight: 700;
 }
 
-.dash-step-item.is-active {
-  background-color: var(--biru-muda);
-  border-color: var(--biru);
-  color: var(--biru-tua);
+.res-step-item.is-active {
+  color: var(--navy, #1f2a44);
+  font-weight: 700;
 }
 
-.dash-step-item.is-active .dash-step-num {
-  background-color: var(--biru);
+.res-step-item.is-active .res-step-dot {
+  background-color: var(--kuning-muda, #f9d130);
+  color: var(--navy, #1f2a44);
+}
+
+.res-step-item.is-done {
+  color: var(--navy, #1f2a44);
+}
+
+.res-step-item.is-done .res-step-dot {
+  background-color: var(--navy, #1f2a44);
   color: #ffffff;
 }
 
-.dash-step-item.is-done {
-  background-color: var(--hijau-muda);
-  border-color: var(--hijau);
-  color: #14532d;
+.res-step-sep {
+  color: var(--garis, #d1d5db);
+  font-weight: 700;
 }
 
-.dash-step-item.is-done .dash-step-num {
-  background-color: var(--hijau);
-  color: #ffffff;
-}
-
-/* Grid kartu pilihan tempat (Indoor, Outdoor, Ruang VIP) */
-.tempat-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 12px;
-  margin-bottom: 8px;
-}
-
-.tempat-card {
-  display: flex;
-  flex-direction: column;
-  border: 2px solid var(--garis);
-  border-radius: var(--radius-besar);
-  background-color: var(--kartu);
-  overflow: hidden;
-  cursor: pointer;
-  margin: 0;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.tempat-card:hover {
-  border-color: var(--biru);
-}
-
-.tempat-card:has(input:focus-visible) {
-  outline: 2px solid var(--biru);
-  outline-offset: 2px;
-}
-
-.tempat-card.is-selected {
-  border-color: var(--biru);
-  background-color: #f0f6ff;
-  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.12);
-}
-
-.tempat-card-img {
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  height: auto;
-  object-fit: cover;
-  display: block;
-}
-
-.tempat-placeholder {
-  display: grid;
-  place-items: center;
-  background-color: var(--biru-muda);
-  color: var(--biru-tua);
+.res-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--navy, #1f2a44);
   font-size: 0.875rem;
   font-weight: 600;
-  text-align: center;
-  padding: 16px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.tempat-card-body {
-  padding: 12px 14px;
+.res-back-btn:hover {
+  border-color: var(--navy, #1f2a44);
+  background-color: var(--latar, #f8fafc);
 }
 
-.tempat-card-head {
+/* Breadcrumb dibatasi garis tipis di atas halaman */
+.res-breadcrumb-bar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--garis, #d1d5db);
+  padding: 10px 0;
+}
+
+.res-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.8125rem;
+  color: var(--abu, #4b5563);
+}
+
+.res-breadcrumb a {
+  color: var(--abu, #4b5563);
+  text-decoration: none;
+}
+
+.res-breadcrumb a:hover {
+  color: var(--navy, #1f2a44);
+  text-decoration: underline;
+}
+
+.res-breadcrumb [aria-current="page"] {
+  color: var(--navy, #1f2a44);
+  font-weight: 600;
+}
+
+/* Layout Utama: 25% Sidebar + 75% Konten, jarak 24px */
+.res-main {
+  padding-top: 28px;
+  padding-bottom: 64px;
+}
+
+.res-layout {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.res-col-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--navy, #1f2a44);
+  margin: 0 0 20px;
+}
+
+/* Sidebar Sticky & Panel Bertumpuk */
+.res-sidebar-sticky {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.res-panel {
+  background-color: #ffffff;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.res-panel-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 14px 16px;
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
+  cursor: pointer;
+  list-style: none;
+}
+
+.res-panel-head::-webkit-details-marker {
+  display: none;
+}
+
+.res-panel-chevron {
+  transition: transform 0.2s ease;
+  color: var(--abu, #4b5563);
+}
+
+.res-panel[open] .res-panel-chevron {
+  transform: rotate(180deg);
+}
+
+.res-panel-body {
+  border-top: 1px solid var(--garis, #d1d5db);
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.res-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.res-field label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--teks, #111827);
+  margin: 0;
+}
+
+.res-field input,
+.res-field textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: 8px;
+  background-color: #ffffff;
+  font-size: 0.9rem;
+  color: var(--teks, #111827);
+}
+
+.res-field textarea {
+  min-height: 88px;
+  resize: vertical;
+}
+
+.res-hint {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--abu, #4b5563);
+}
+
+.res-summary-list {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  margin: 0;
+  font-size: 0.8125rem;
+}
+
+.res-summary-list dt {
+  color: var(--abu, #4b5563);
+  font-weight: 500;
+}
+
+.res-summary-list dd {
+  margin: 0;
+  text-align: right;
+  font-weight: 600;
+  color: var(--navy, #1f2a44);
+}
+
+.res-summary-menu {
+  border-top: 1px solid var(--garis, #d1d5db);
+  padding-top: 10px;
+}
+
+.res-summary-menu-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.8125rem;
   margin-bottom: 6px;
 }
 
-.tempat-card-head h3 {
+.res-summary-menu-head strong {
+  color: var(--navy, #1f2a44);
+}
+
+.res-summary-menu-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+  font-size: 0.8rem;
+  color: var(--abu, #4b5563);
+}
+
+.res-link-menu {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--biru, #1d4ed8);
+  text-decoration: none;
+}
+
+.res-link-menu:hover {
+  text-decoration: underline;
+}
+
+.res-sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.res-btn-primary,
+.res-btn-wa {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--navy, #1f2a44);
+  border-radius: 10px;
+  background-color: var(--navy, #1f2a44);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.res-btn-primary:hover,
+.res-btn-wa:hover {
+  background-color: var(--navy-hover, #151d30);
+}
+
+.res-btn-reset {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: 10px;
+  background-color: #ffffff;
+  color: var(--teks, #111827);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.res-btn-reset:hover {
+  border-color: var(--navy, #1f2a44);
+  background-color: var(--latar, #f8fafc);
+}
+
+/* Konten Kanan: Grid 3 Card Tempat (Rasio Potret 3:4) */
+.res-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.tempat-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+.tempat-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: 12px;
+  padding: 14px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tempat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(31, 42, 68, 0.1);
+}
+
+/* Bayangan & bingkai aksen pada card aktif/terpilih */
+.tempat-card.is-selected {
+  border: 2px solid var(--navy, #1f2a44);
+  box-shadow: 0 12px 28px rgba(31, 42, 68, 0.12);
+}
+
+.tempat-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: var(--panel-bg, #e9eaef);
+  margin-bottom: 14px;
+}
+
+.tempat-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.tempat-card-check {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: var(--kuning-muda, #f9d130);
+  color: var(--navy, #1f2a44);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.18);
+}
+
+.tempat-card.is-selected .tempat-card-check {
+  display: inline-flex;
+}
+
+.tempat-card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex: 1;
+  gap: 6px;
+}
+
+.tempat-card-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
   margin: 0;
-  font-size: 1rem;
-  color: var(--teks);
 }
 
 .tempat-card-meta {
   margin: 0;
   font-size: 0.8125rem;
-  color: var(--abu);
+  font-weight: 500;
+  color: var(--biru, #1d4ed8);
 }
 
-.dash-step-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 16px;
-}
-
-@media (min-width: 600px) {
-  /* Grid kartu pilihan tempat (Indoor, Outdoor, Ruang VIP) */
-.tempat-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .dash-step-actions-split {
-    flex-direction: row;
-    justify-content: space-between;
-  }
-}
-
-/* Contoh Tampilan */
-.dash-examples {
-  display: flex;
-  flex-direction: column;
-  gap: 16px;
-}
-
-.dash-example-item h3 {
-  margin: 0 0 8px;
-  font-size: 1rem;
-  color: var(--teks);
-}
-
-.dash-example-item .banner {
-  margin-bottom: 8px;
-}
-
-.dash-inline-link {
+.tempat-card-btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--navy, #1f2a44);
+  background-color: #ffffff;
+  color: var(--navy, #1f2a44);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-align: center;
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
-  font-weight: 600;
+  justify-content: center;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-/* =========================================
-   RESPONSIF TABLET & DESKTOP (>= 600px / >= 900px)
-   ========================================= */
-@media (min-width: 600px) {
-  .dash-form-row {
+.tempat-card.is-selected .tempat-card-btn {
+  background-color: var(--kuning-muda, #f9d130);
+  border-color: var(--kuning-muda, #f9d130);
+  color: var(--navy, #1f2a44);
+}
+
+/* Panel Data Diri (gaya sama dengan card) */
+.res-data-card {
+  background-color: #ffffff;
+  border: 1px solid var(--garis, #d1d5db);
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.res-data-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--garis, #d1d5db);
+}
+
+.res-data-title {
+  font-family: var(--font-judul, "Montserrat", sans-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--navy, #1f2a44);
+  margin: 0;
+}
+
+.res-data-note {
+  font-size: 0.8125rem;
+  color: var(--abu, #4b5563);
+}
+
+.res-data-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+
+.res-wa-note {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background-color: var(--latar, #f8fafc);
+  border: 1px solid var(--garis, #d1d5db);
+  font-size: 0.8125rem;
+  color: var(--abu, #4b5563);
+}
+
+@media (min-width: 640px) {
+  .tempat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .dash-place-img {
-    height: 200px;
+  .res-data-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .res-field-full {
+    grid-column: 1 / -1;
   }
 }
 
-@media (min-width: 900px) {
-  body.dash-body {
-    padding-bottom: 0;
+@media (min-width: 768px) {
+  .res-stepper {
+    display: flex;
+  }
+}
+
+@media (min-width: 992px) {
+  .res-layout {
+    grid-template-columns: minmax(260px, 1fr) 3fr;
+    gap: 24px;
   }
 
-  main.dash-main {
-    padding: 20px 24px 40px;
-  }
-
-  .dash-grid {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 20px;
-  }
-
-  .dash-place,
-  .dash-form,
-  .dash-examples-card {
-    grid-column: 1;
-  }
-
-  .dash-summary {
-    grid-column: 2;
-    grid-row: 1 / span 3;
+  .res-sidebar-sticky {
     position: sticky;
-    top: 72px;
+    top: 20px;
+  }
+
+  .tempat-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
