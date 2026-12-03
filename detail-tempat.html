@@ -24,23 +24,19 @@
     <header class="app-navbar-wrapper">
       <div class="app-navbar-row">
         <div class="app-navbar-capsule">
-          <a class="app-navbar-brand" href="dashboard.html" aria-label="Beranda Aplikasi Teras JTI">
+          <a class="app-navbar-brand" href="index.html" aria-label="Beranda Teras JTI">
             <div class="app-navbar-logo-circle">
               <img src="assets/images/logo/teras-jti-logo.webp" alt="Logo Teras JTI Polije" width="26" height="26" />
             </div>
-            <span class="app-navbar-brand-name">TeraSpace</span>
+            <span class="app-navbar-brand-name">Teras JTI</span>
           </a>
 
           <nav class="app-navbar-nav" aria-label="Navigasi Aplikasi">
             <ul class="app-navbar-links">
-              <li><a class="app-navbar-link" href="dashboard.html">Beranda</a></li>
+              <li><a class="app-navbar-link" href="index.html">Beranda</a></li>
               <li><a class="app-navbar-link active" aria-current="page" href="detail-tempat.html">Detail</a></li>
-              <li><a class="app-navbar-link" href="ketersediaan.html">Ketersediaan</a></li>
-
-              <li><a class="app-navbar-link" href="pembayaran.html">Pembayaran</a></li>
-              <li><a class="app-navbar-link" href="hasil-reservasi.html">Tiket</a></li>
-              <li><a class="app-navbar-link" href="riwayat.html">Riwayat</a></li>
-              <li><a class="app-navbar-link" href="profil.html">Profil</a></li>
+              <li><a class="app-navbar-link" href="menu.html">Menu</a></li>
+              <li><a class="app-navbar-link" href="reservasi.html">Reservasi</a></li>
             </ul>
           </nav>
 
@@ -48,14 +44,10 @@
             <summary class="app-navbar-hamburger" aria-label="Buka menu aplikasi">Menu</summary>
             <nav class="app-navbar-mobile-panel" aria-label="Navigasi Aplikasi Mobile">
               <ul class="app-navbar-mobile-links">
-                <li><a class="app-navbar-mobile-link" href="dashboard.html">Beranda</a></li>
+                <li><a class="app-navbar-mobile-link" href="index.html">Beranda</a></li>
                 <li><a class="app-navbar-mobile-link active" aria-current="page" href="detail-tempat.html">Detail</a></li>
-                <li><a class="app-navbar-mobile-link" href="ketersediaan.html">Ketersediaan</a></li>
+                <li><a class="app-navbar-mobile-link" href="menu.html">Menu</a></li>
                 <li><a class="app-navbar-mobile-link" href="reservasi.html">Reservasi</a></li>
-                <li><a class="app-navbar-mobile-link" href="pembayaran.html">Pembayaran</a></li>
-                <li><a class="app-navbar-mobile-link" href="hasil-reservasi.html">Tiket</a></li>
-                <li><a class="app-navbar-mobile-link" href="riwayat.html">Riwayat</a></li>
-                <li><a class="app-navbar-mobile-link" href="profil.html">Profil</a></li>
               </ul>
             </nav>
           </details>
@@ -73,7 +65,7 @@
         <nav class="breadcrumb" aria-label="Breadcrumb">
           <a href="index.html">Profil Utama</a>
           <span>/</span>
-          <a href="dashboard.html">Katalog</a>
+          <a href="index.html#fasilitas">Fasilitas</a>
           <span>/</span>
           <span>Detail Ruangan</span>
         </nav>
@@ -109,12 +101,8 @@
 
               <div class="jadwal-list">
                 <div class="jadwal-row">
-                  <span class="jadwal-hari">Senin sampai Jumat</span>
-                  <span class="jadwal-jam">08:00 - 16:00 WIB</span>
-                </div>
-                <div class="jadwal-row">
-                  <span class="jadwal-hari">Sabtu</span>
-                  <span class="jadwal-jam">08:00 - 12:00 WIB</span>
+                  <span class="jadwal-hari">Senin sampai Sabtu</span>
+                  <span class="jadwal-jam">08:00 - 17:00 WIB</span>
                 </div>
                 <div class="jadwal-row">
                   <span class="jadwal-hari">Minggu</span>
@@ -211,7 +199,7 @@
               <h2 class="reservasi-heading">Formulir Reservasi</h2>
               <p class="text-muted small mb-3">Lengkapi detail pemesanan di bawah ini.</p>
 
-              <form class="reservasi-form" id="form-reservasi-detail" action="hasil-reservasi.html" method="get">
+              <form class="reservasi-form" id="form-reservasi-detail" action="reservasi.html" method="get">
                 <div class="res-group">
                   <label for="tempat" class="res-label">Tempat Dipilih</label>
                   <input
@@ -254,6 +242,7 @@
                       <option value="12:00" selected>12:00 WIB</option>
                       <option value="15:00">15:00 WIB</option>
                       <option value="16:00">16:00 WIB</option>
+                      <option value="17:00">17:00 WIB</option>
                     </select>
                   </div>
                 </div>
