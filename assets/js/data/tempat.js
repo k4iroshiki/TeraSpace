@@ -7,16 +7,18 @@
 /* Nomor WhatsApp kasir resmi (format internasional tanpa tanda +) */
 export const NOMOR_WHATSAPP_KASIR = "6289682034929";
 
-/* Daftar 3 ruangan resmi Teras JTI beserta kapasitas, lokasi, foto, dan fasilitasnya */
+/* Daftar 3 ruangan resmi TeraSpace (Teras JTI Polije) beserta kapasitas, tarif, DP, lokasi, foto, dan fasilitasnya */
+export const BATAS_DURASI_JAM = 5;
+
 export const TEMPAT = Object.freeze([
   {
     id: "indoor",
     nama: "Indoor",
-    deskripsi: "Area dalam ruangan Teras JTI dengan fasilitas Wi-Fi, AC, dan stop kontak untuk diskusi maupun kerja kelompok.",
+    deskripsi: "Area dalam ruangan ber-AC dengan Wi-Fi dan stop kontak, cocok untuk diskusi atau kerja kelompok.",
     kapasitas: 20,
     biaya: 0,
     dp: 0,
-    lokasi: "Area Dalam Teras JTI",
+    lokasi: "Area Dalam TeraSpace (Teras JTI Polije)",
     foto: "assets/images/tempat/indoor/indoor-01.webp",
     daftarFoto: Object.freeze([
       "assets/images/tempat/indoor/indoor-01.webp",
@@ -28,11 +30,11 @@ export const TEMPAT = Object.freeze([
   {
     id: "outdoor",
     nama: "Outdoor",
-    deskripsi: "Area terbuka Teras JTI dengan sirkulasi udara alami, dilengkapi Wi-Fi dan stop kontak untuk kegiatan santai maupun kelompok besar.",
+    deskripsi: "Area terbuka dengan sirkulasi udara alami, Wi-Fi, dan stop kontak untuk kegiatan santai atau kelompok besar.",
     kapasitas: 25,
     biaya: 0,
     dp: 0,
-    lokasi: "Area Terbuka Teras JTI",
+    lokasi: "Area Terbuka TeraSpace (Teras JTI Polije)",
     foto: "assets/images/tempat/outdoor/outdoor-01.jpg",
     daftarFoto: Object.freeze([
       "assets/images/tempat/outdoor/outdoor-01.jpg",
@@ -44,11 +46,11 @@ export const TEMPAT = Object.freeze([
   {
     id: "vip",
     nama: "Ruang VIP",
-    deskripsi: "Ruang privat ber-AC di Teras JTI yang dilengkapi Wi-Fi dan proyektor untuk rapat atau presentasi kelompok.",
+    deskripsi: "Ruang privat ber-AC dengan Wi-Fi dan proyektor untuk rapat atau presentasi. Tarif Rp50.000/sesi (DP Rp25.000).",
     kapasitas: 15,
-    biaya: 0,
-    dp: 0,
-    lokasi: "Ruang Privat Teras JTI",
+    biaya: 50000,
+    dp: 25000,
+    lokasi: "Ruang Privat TeraSpace (Teras JTI Polije)",
     foto: "assets/images/tempat/vip/vip-01.png",
     daftarFoto: Object.freeze([
       "assets/images/tempat/vip/vip-01.png",
