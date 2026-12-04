@@ -5,3 +5,6 @@ public/uploads/*
 !public/uploads/.gitkeep
 
 .vscode/
+
+package.json
+package-lock.json
