@@ -4,7 +4,7 @@
  * Terhubung dengan: detail-tempat.html, reservasi.html, storage.js, menu-flow.js, data/tempat.js.
  */
 
-import { JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR } from "./data/tempat.js";
+import { BATAS_DURASI_JAM, JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR } from "./data/tempat.js";
 import { bacaKeranjangMenu, hitungRingkasanKeranjang } from "./menu-flow.js";
 import { getTempat } from "./storage.js";
 
@@ -71,7 +71,7 @@ function renderFotoTempat(tempat, className, altText) {
   if (!src) {
     return `<div class="${aman(className)} tempat-placeholder" role="img" aria-label="Foto ${aman(tempat?.nama || "tempat")} belum tersedia">Foto belum tersedia</div>`;
   }
-  const alt = altText || `Foto area ${tempat.nama} Teras JTI`;
+  const alt = altText || `Foto area ${tempat.nama} TeraSpace`;
   return `<img src="${aman(src)}" alt="${aman(alt)}" class="${aman(className)}" loading="lazy" width="640" height="400" />`;
 }
 
@@ -102,15 +102,19 @@ async function tampilDetail(root) {
     ? `<div class="detail-gallery">${daftarFoto.map((foto, idx) => `<img src="${aman(foto)}" alt="Foto ${aman(tempat.nama)} ${idx + 1}" class="detail-gallery-img" loading="lazy" width="320" height="200" />`).join("")}</div>`
     : `<div class="tempat-placeholder" role="img" aria-label="Foto ${aman(tempat.nama)} belum tersedia">Foto belum tersedia</div>`;
 
+  const badgeTarif = tempat.biaya > 0
+    ? `${rupiah(tempat.biaya)} (DP ${rupiah(tempat.dp)})`
+    : "Gratis";
+
   root.innerHTML = `<div class="detail-container"><a class="kembali-link" href="index.html">Kembali ke Beranda</a>
     <div class="detail-grid"><section class="detail-card">
-    <div class="tempat-photo-box">${renderFotoTempat(tempat, "tempat-photo-img", `Foto utama ${tempat.nama} Teras JTI`)}</div>
+    <div class="tempat-photo-box">${renderFotoTempat(tempat, "tempat-photo-img", `Foto utama ${tempat.nama} TeraSpace`)}</div>
     ${daftarFoto.length > 1 ? galeriHtml : ""}
-    <div class="tempat-header"><h1 class="tempat-title">${aman(tempat.nama)}</h1><span class="dp-badge">Maks. ${tempat.kapasitas} orang</span></div>
+    <div class="tempat-header"><h1 class="tempat-title">${aman(tempat.nama)}</h1><span class="dp-badge">${aman(badgeTarif)}</span></div>
     <p class="tempat-kapasitas">${aman(tempat.lokasi)} &middot; Kapasitas maksimal ${tempat.kapasitas} orang</p>
     <p>${aman(tempat.deskripsi || "")}</p>
     <h2>Fasilitas</h2><div class="fasilitas-list">${tempat.fasilitas.map((item) => `<span class="fasilitas-tag">${aman(item)}</span>`).join("")}</div>
-    <h2>Jam Operasional</h2><p>Senin–Sabtu 08:00–17:00 WIB &middot; Minggu tutup.</p></section>
+    <h2>Jam Operasional</h2><p>Senin–Sabtu 08:00–17:00 WIB &middot; Minggu tutup &middot; Maks. ${BATAS_DURASI_JAM} jam per sesi.</p></section>
     <aside class="detail-side-col"><section class="detail-card reservasi-card"><h2 class="reservasi-heading">Reservasi Tempat</h2>
     <p>Lanjutkan untuk memilih tanggal, jam, dan mengisi data diri.</p>
     <a class="btn-reservasi" href="reservasi.html?tempat=${encodeURIComponent(tempat.id)}">Pilih ${aman(tempat.nama)}</a></section></aside></div></div>`;
@@ -138,6 +142,7 @@ async function tampilFormulir(root) {
   const daftarPilihan = root.querySelector("#daftar-pilihan-tempat");
   const inputTanggal = root.querySelector("#tanggal");
   const inputJam = root.querySelector("#jam");
+  const inputDurasi = root.querySelector("#durasi");
   const statusEl = root.querySelector("#form-status");
   if (!daftarPilihan || !inputTanggal || !inputJam) return;
 
@@ -149,36 +154,31 @@ async function tampilFormulir(root) {
   let langkahAktif = 1;
   let tempatDipilih = daftarTempat.find((item) => item.id === params.get("tempat")) || daftarTempat[0] || null;
 
-  // Render kartu pilihan tempat bergaya katalog 3:4 (Indoor, Outdoor, Ruang VIP)
-  const renderKartuTempat = () => {
-    daftarPilihan.innerHTML = daftarTempat.map((item) => {
-      const terpilih = tempatDipilih?.id === item.id;
-      return `
-        <label class="tempat-card${terpilih ? " is-selected" : ""}" data-tempat-id="${aman(item.id)}">
-          <input
-            type="radio"
-            name="tempat"
-            value="${aman(item.id)}"
-            class="visually-hidden"
-            ${terpilih ? "checked" : ""}
-          />
-          <div class="tempat-card-media">
-            ${renderFotoTempat(item, "tempat-card-img")}
-            <span class="tempat-card-check" aria-hidden="true">
-              <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-              </svg>
-            </span>
-          </div>
-          <div class="tempat-card-body">
-            <h3 class="tempat-card-title">${aman(item.nama)}</h3>
-            <p class="tempat-card-meta">Maks. ${item.kapasitas} orang &middot; ${aman(item.fasilitas.join(", "))}</p>
-            <span class="tempat-card-btn">${terpilih ? "Terpilih" : "Pilih"}</span>
-          </div>
-        </label>`;
-    }).join("");
-  };
-  renderKartuTempat();
+  // Render kartu pilihan tempat (Indoor, Outdoor, Ruang VIP)
+  daftarPilihan.innerHTML = daftarTempat.map((item) => {
+    const labelTarif = item.biaya > 0
+      ? `<span class="label label-dp">${aman(rupiah(item.biaya))} &middot; DP ${aman(rupiah(item.dp))}</span>`
+      : `<span class="label label-gratis">Gratis</span>`;
+    return `
+    <label class="tempat-card${tempatDipilih?.id === item.id ? " is-selected" : ""}" data-tempat-id="${aman(item.id)}">
+      <input
+        type="radio"
+        name="tempat"
+        value="${aman(item.id)}"
+        class="visually-hidden"
+        ${tempatDipilih?.id === item.id ? "checked" : ""}
+      />
+      ${renderFotoTempat(item, "tempat-card-img")}
+      <div class="tempat-card-body">
+        <div class="tempat-card-head">
+          <h3>${aman(item.nama)}</h3>
+          ${labelTarif}
+        </div>
+        <p class="tempat-card-meta">Maks. ${item.kapasitas} orang &middot; ${aman(item.fasilitas.join(" · "))}</p>
+        <p class="tempat-card-meta">${aman(item.deskripsi || item.lokasi)}</p>
+      </div>
+    </label>`;
+  }).join("");
 
   const form = root.querySelector("#form-booking");
   const inputNama = root.querySelector("#nama");
@@ -216,17 +216,28 @@ async function tampilFormulir(root) {
    * Input: tidak ada.
    * Output: tidak mengembalikan nilai.
    */
+  const formatTarifRingkas = (tempat) => {
+    if (!tempat) return "-";
+    return tempat.biaya > 0
+      ? `${rupiah(tempat.biaya)}/sesi (DP ${rupiah(tempat.dp)})`
+      : "Gratis";
+  };
+
   const perbaruiRingkasan = () => {
     const rTempat = root.querySelector("#ringkasan-tempat");
+    const rTarif = root.querySelector("#ringkasan-tarif");
     const rKapasitas = root.querySelector("#ringkasan-kapasitas");
     const rTanggal = root.querySelector("#ringkasan-tanggal");
     const rJam = root.querySelector("#ringkasan-jam");
+    const rDurasi = root.querySelector("#ringkasan-durasi");
     const rJumlah = root.querySelector("#ringkasan-jumlah");
     const rBadge = root.querySelector("#ringkasan-badge");
     if (rTempat) rTempat.textContent = tempatDipilih ? tempatDipilih.nama : "Belum dipilih";
+    if (rTarif) rTarif.textContent = formatTarifRingkas(tempatDipilih);
     if (rKapasitas) rKapasitas.textContent = tempatDipilih ? `${tempatDipilih.kapasitas} orang` : "-";
     if (rTanggal) rTanggal.textContent = inputTanggal.value || "-";
     if (rJam) rJam.textContent = inputJam.value ? `${inputJam.value} WIB` : "-";
+    if (rDurasi) rDurasi.textContent = inputDurasi?.value ? `${inputDurasi.value} jam` : "-";
     if (rJumlah) rJumlah.textContent = inputJumlah?.value ? `${inputJumlah.value} orang` : "-";
     if (rBadge) rBadge.textContent = `Langkah ${langkahAktif}/3`;
     if (inputJumlah && tempatDipilih) inputJumlah.max = String(tempatDipilih.kapasitas);
@@ -260,8 +271,10 @@ async function tampilFormulir(root) {
   const validasiTanggalDanJam = () => {
     const tanggal = inputTanggal.value;
     const jam = inputJam.value;
+    const durasi = Number(inputDurasi?.value || 2);
     let pesanTanggal = "";
     let pesanJam = "";
+    let pesanDurasi = "";
 
     if (!tanggal) {
       pesanTanggal = "Tanggal reservasi wajib dipilih.";
@@ -270,17 +283,22 @@ async function tampilFormulir(root) {
     } else {
       const aturan = JAM_OPERASIONAL[hariUntuk(tanggal)];
       if (!aturan) {
-        pesanTanggal = "Teras JTI tutup pada hari Minggu. Pilih hari lain.";
+        pesanTanggal = "TeraSpace tutup pada hari Minggu. Pilih hari lain.";
       } else if (!jam) {
         pesanJam = "Jam kedatangan wajib diisi.";
-      } else if (jam < aturan.mulai || jam > aturan.selesai) {
-        pesanJam = `Jam harus di antara ${aturan.mulai}–${aturan.selesai} WIB.`;
+      } else if (jam < aturan.mulai || jam >= aturan.selesai) {
+        pesanJam = `Jam datang harus antara ${aturan.mulai}–${aturan.selesai} WIB.`;
+      } else if (!Number.isInteger(durasi) || durasi < 1 || durasi > BATAS_DURASI_JAM) {
+        pesanDurasi = `Durasi maksimal ${BATAS_DURASI_JAM} jam per sesi.`;
+      } else if (jamKeMenit(jam) + (durasi * 60) > jamKeMenit(aturan.selesai)) {
+        pesanDurasi = `Jam selesai melewati tutup (${aturan.selesai} WIB). Kurangi durasi atau majukan jam datang.`;
       }
     }
 
     pesanError("tanggal", pesanTanggal);
     pesanError("jam", pesanJam);
-    return !pesanTanggal && !pesanJam;
+    pesanError("durasi", pesanDurasi);
+    return !pesanTanggal && !pesanJam && !pesanDurasi;
   };
 
   /**
@@ -314,53 +332,28 @@ async function tampilFormulir(root) {
     return Object.keys(errors).length === 0;
   };
 
-  const sinkronKartuTempat = () => {
-    daftarPilihan.querySelectorAll('input[name="tempat"]').forEach((radio) => {
-      radio.addEventListener("change", () => {
-        tempatDipilih = daftarTempat.find((item) => item.id === radio.value) || null;
-        daftarPilihan.querySelectorAll(".tempat-card").forEach((card) => {
-          const aktif = card.dataset.tempatId === radio.value;
-          card.classList.toggle("is-selected", aktif);
-          const btn = card.querySelector(".tempat-card-btn");
-          if (btn) btn.textContent = aktif ? "Terpilih" : "Pilih";
-        });
-        pesanError("tempat", "");
-        pindahLangkah(2);
+  daftarPilihan.querySelectorAll('input[name="tempat"]').forEach((radio) => {
+    radio.addEventListener("change", () => {
+      tempatDipilih = daftarTempat.find((item) => item.id === radio.value) || null;
+      daftarPilihan.querySelectorAll(".tempat-card").forEach((card) => {
+        card.classList.toggle("is-selected", card.dataset.tempatId === radio.value);
       });
+      pesanError("tempat", "");
+      perbaruiRingkasan();
     });
-  };
-  sinkronKartuTempat();
+  });
 
   inputTanggal.addEventListener("change", () => {
-    if (validasiTanggalDanJam()) pindahLangkah(3);
-    else perbaruiRingkasan();
+    validasiTanggalDanJam();
+    perbaruiRingkasan();
   });
   inputJam.addEventListener("change", () => {
-    if (validasiTanggalDanJam()) pindahLangkah(3);
-    else perbaruiRingkasan();
+    validasiTanggalDanJam();
+    perbaruiRingkasan();
   });
-
-  // Tombol Lanjut & Reset pada sidebar katalog reservasi
-  root.querySelector("#btn-sidebar-lanjut")?.addEventListener("click", () => {
-    if (!tempatDipilih) {
-      pesanError("tempat", "Pilih salah satu tempat terlebih dahulu.");
-      return;
-    }
-    if (!validasiTanggalDanJam()) return;
-    pindahLangkah(3);
-    inputNama?.scrollIntoView({ behavior: "smooth", block: "center" });
-    inputNama?.focus({ preventScroll: true });
-  });
-
-  root.querySelector("#btn-sidebar-reset")?.addEventListener("click", () => {
-    form?.reset();
-    tempatDipilih = daftarTempat[0] || null;
-    inputTanggal.value = hariIni;
-    inputJam.value = "10:00";
-    ["tempat", "tanggal", "jam", "nama", "no_hp", "jumlah", "catatan"].forEach((id) => pesanError(id, ""));
-    renderKartuTempat();
-    sinkronKartuTempat();
-    pindahLangkah(1);
+  inputDurasi?.addEventListener("change", () => {
+    validasiTanggalDanJam();
+    perbaruiRingkasan();
   });
 
   root.querySelector("#btn-ke-step-2")?.addEventListener("click", () => {
@@ -387,7 +380,7 @@ async function tampilFormulir(root) {
     event.preventDefault();
     if (!tempatDipilih) {
       perbaruiRingkasanMenu();
-  pindahLangkah(1);
+      pindahLangkah(1);
       pesanError("tempat", "Pilih salah satu tempat terlebih dahulu.");
       return;
     }
@@ -413,11 +406,15 @@ async function tampilFormulir(root) {
         ]
       : ["- Pesanan Menu: Tidak ada (hanya reservasi tempat)"];
 
+    const durasi = Number(inputDurasi?.value || 2);
+    const jamSelesai = formatJam(jamKeMenit(inputJam.value) + (durasi * 60));
+
     const pesanWa = [
-      "Halo Kak, saya ingin reservasi tempat:",
+      "Halo Kasir TeraSpace (Teras JTI Polije), saya ingin reservasi tempat:",
       `- Tempat: ${tempatDipilih.nama}`,
+      `- Tarif: ${formatTarifRingkas(tempatDipilih)}`,
       `- Tanggal: ${inputTanggal.value}`,
-      `- Jam: ${inputJam.value} WIB`,
+      `- Jam: ${inputJam.value}–${jamSelesai} WIB (${durasi} jam)`,
       `- Nama: ${inputNama.value.trim()}`,
       `- No. HP: ${normalisasiNomorHp(inputHp.value)}`,
       `- Jumlah Orang: ${inputJumlah.value} orang`,
