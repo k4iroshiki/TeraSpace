@@ -8,7 +8,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Reservasi - Teras JTI</title>
+    <title>Reservasi - TeraSpace (Teras JTI Polije)</title>
     <link rel="icon" type="image/png" href="assets/images/logo/TeraSpace-Logo.png?v=2" />
     <link rel="shortcut icon" type="image/png" href="assets/images/logo/TeraSpace-Logo.png?v=2" />
     <link
@@ -26,10 +26,10 @@
     <!-- Navbar: logo | indikator Tempat > Tanggal > Data Diri | Kembali -->
     <header class="res-navbar">
       <div class="res-container res-navbar-inner">
-        <a class="res-brand" href="index.html" aria-label="Beranda Teras JTI">
+        <a class="res-brand" href="index.html" aria-label="Beranda TeraSpace">
           <img
             src="assets/images/logo/logo-2.png"
-            alt="Logo Teras JTI Polije"
+            alt="Logo TeraSpace Polije"
             height="36"
             class="res-brand-logo"
           />
@@ -102,7 +102,18 @@
                       <input type="time" id="jam" name="jam" value="10:00" required />
                       <p id="error-jam" class="form-error-msg" aria-live="polite"></p>
                     </div>
-                    <p class="res-hint">Senin&ndash;Sabtu 08:00&ndash;17:00 WIB, Minggu libur.</p>
+                    <div class="res-field">
+                      <label for="durasi">Durasi Pemakaian (Maks. 5 Jam)</label>
+                      <select id="durasi" name="durasi" required>
+                        <option value="1">1 Jam</option>
+                        <option value="2" selected>2 Jam</option>
+                        <option value="3">3 Jam</option>
+                        <option value="4">4 Jam</option>
+                        <option value="5">5 Jam (Maksimal)</option>
+                      </select>
+                      <p id="error-durasi" class="form-error-msg" aria-live="polite"></p>
+                    </div>
+                    <p class="res-hint">Senin&ndash;Sabtu 08:00&ndash;17:00 WIB, Minggu libur. Maksimal 5 jam per sesi.</p>
                   </div>
                 </details>
 
@@ -144,12 +155,16 @@
                     <dl class="res-summary-list">
                       <dt>Tempat</dt>
                       <dd id="ringkasan-tempat">Belum dipilih</dd>
+                      <dt>Tarif &amp; DP</dt>
+                      <dd id="ringkasan-tarif">-</dd>
                       <dt>Kapasitas</dt>
                       <dd id="ringkasan-kapasitas">-</dd>
                       <dt>Tanggal</dt>
                       <dd id="ringkasan-tanggal">-</dd>
                       <dt>Jam</dt>
                       <dd id="ringkasan-jam">-</dd>
+                      <dt>Durasi</dt>
+                      <dd id="ringkasan-durasi">-</dd>
                       <dt>Jumlah Orang</dt>
                       <dd id="ringkasan-jumlah">-</dd>
                     </dl>
@@ -191,7 +206,7 @@
               <section id="panel-data-diri" class="res-data-card" aria-labelledby="judul-data-diri">
                 <div class="res-data-head">
                   <h2 id="judul-data-diri" class="res-data-title">Data Diri Pemesan</h2>
-                  <span class="res-data-note">Wajib diisi kecuali catatan</span>
+                  <span class="res-data-note">Tanpa perlu akun &middot; Wajib diisi kecuali catatan</span>
                 </div>
 
                 <div class="res-data-grid">
@@ -238,7 +253,7 @@
                 </div>
 
                 <p class="res-wa-note" role="note">
-                  Setelah menekan tombol kirim, WhatsApp akan terbuka dengan pesan otomatis ke kasir. Anda masih perlu menekan tombol <strong>Kirim</strong> di WhatsApp dan menunggu konfirmasi.
+                  Setelah menekan tombol kirim, WhatsApp akan terbuka dengan pesan otomatis ke kasir. Tekan <strong>Kirim</strong> di WhatsApp untuk cek slot dan konfirmasi kasir (khusus Ruang VIP: tarif Rp50.000, DP Rp25.000 via QRIS/kasir, hangus jika dibatalkan).
                 </p>
 
                 <div class="res-data-submit">
