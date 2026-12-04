@@ -447,7 +447,7 @@ async function tampilFormulir(root) {
     const jamSelesai = formatJam(jamKeMenit(inputJam.value) + (durasi * 60));
 
     const pesanWa = [
-      "Halo Kasir TeraSpace (Teras JTI Polije), saya ingin reservasi tempat:",
+      "Halo kak, saya ingin reservasi tempat:",
       `- Tempat: ${tempatDipilih.nama}`,
       `- Tarif: ${formatTarifRingkas(tempatDipilih)}`,
       `- Tanggal: ${inputTanggal.value}`,
