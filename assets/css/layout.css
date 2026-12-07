@@ -1,6 +1,7 @@
 /*
- * File: assets/css/layout.css
- * Fungsi: Mengatur kerangka tata letak umum (body, header/nav/main/footer standar, tombol aksi, dan pesan error form).
+ * File: assets/css/layout.css (dimuat KEDUA setelah base.css, sebelum components/*.css)
+ * Fungsi: Kerangka tata letak umum: kolom vertikal halaman, header biru, nav sticky, main, footer,
+ * nav bawah ala aplikasi mobile, dan bar aksi sticky. Halaman profil menimpanya lewat body.page-profil di patterns.css.
  * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (memakai variabel --gutter, --lebar, --biru dari base.css).
  */
 
@@ -11,6 +12,7 @@ body {
   min-height: 100vh;
 }
 
+/* Header biru utama: identitas halaman dengan logo dan deskripsi singkat */
 header {
   position: relative;
   padding: 20px var(--gutter);
@@ -38,6 +40,7 @@ header img {
   border-radius: var(--radius);
 }
 
+/* Varian header sub-halaman: lebih ramping, lengkap tombol kembali 44px di kiri judul */
 header.sub {
   display: flex;
   align-items: center;
@@ -65,6 +68,7 @@ header .kembali:hover {
   color: #ffffff;
 }
 
+/* Navigasi utama sticky di atas layar, item aktif ditandai garis bawah biru */
 nav {
   position: sticky;
   top: 0;
@@ -72,6 +76,7 @@ nav {
   background: var(--kartu);
 }
 
+/* Daftar menu nav bisa digeser horizontal saat layar sempit; padding mengikuti gutter halaman */
 nav ul {
   display: flex;
   gap: 4px;
@@ -106,6 +111,7 @@ nav a.aktif {
   border-bottom-color: var(--biru);
 }
 
+/* Konten utama terpusat maks 960px, mengambil sisa tinggi layar di antara header dan footer */
 main {
   flex: 1;
   width: 100%;
@@ -131,6 +137,7 @@ main .kembali::before {
   content: "\2190";
 }
 
+/* Kartu putih standar: tiap section langsung di bawah main tampil sebagai panel berbingkai */
 main > section,
 main > form > section {
   margin-bottom: 16px;
@@ -145,6 +152,7 @@ main > form > section > :last-child {
   margin-bottom: 0;
 }
 
+/* Footer sederhana satu baris di bawah halaman */
 footer {
   padding: 24px var(--gutter);
   background: var(--kartu);
@@ -158,6 +166,7 @@ footer p {
   margin: 0 0 4px;
 }
 
+/* Nav bawah ala aplikasi mobile: melekat di dasar layar, ikon di atas label, item aktif bergaris biru atas */
 main + nav {
   position: fixed;
   top: auto;
@@ -198,10 +207,12 @@ main + nav a.aktif {
   border-bottom-color: transparent;
 }
 
+/* Ruang bawah body saat nav bawah ada, agar konten terakhir tidak tertutup */
 body:has(main + nav) {
   padding-bottom: 76px;
 }
 
+/* Bar aksi sticky di dasar viewport: menahan tombol submit tetap terlihat saat form panjang digulir */
 .aksi {
   position: sticky;
   bottom: 0;
@@ -210,6 +221,7 @@ body:has(main + nav) {
   border-top: 1px solid var(--garis);
 }
 
+/* Varian halaman auth (login): header transparan terpusat dan main sempit 440px seperti kartu */
 .auth header {
   padding-top: 48px;
   background: transparent;
@@ -253,6 +265,7 @@ body:has(main + nav) {
   }
 }
 
+/* Pesan error di bawah field form, warna merah mencolok agar langsung terlihat pengguna */
 .form-error-msg {
   display: block;
   margin-top: 6px;

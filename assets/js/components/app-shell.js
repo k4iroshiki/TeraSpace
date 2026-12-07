@@ -4,12 +4,20 @@
  * Terhubung dengan: (cadangan/tidak dipakai halaman aktif saat ini).
  */
 
+/* Daftar tautan navbar versi lama. Hanya dipakai oleh file ini; navbar resmi kini sudah
+ * diseragamkan langsung di tiap HTML. */
 const MENU = [
   { href: "index.html", label: "Beranda" },
   { href: "menu.html", label: "Menu" },
   { href: "reservasi.html", label: "Reservasi" },
 ];
 
+/**
+ * Menyusun markup navbar lengkap (desktop + mobile) sebagai satu string HTML.
+ * halamanAktif: nama file halaman sekarang (untuk menandai link .active).
+ * prefix: awalan path (dipakai bila halaman berada di subfolder).
+ * Hasilnya disuntikkan ke elemen .app-navbar-wrapper lewat innerHTML.
+ */
 function buatNavbar(halamanAktif, prefix = "") {
   const linkDesktop = MENU.map(({ href, label }) => {
     const tujuan = `${prefix}${href}`;
@@ -41,10 +49,16 @@ function buatNavbar(halamanAktif, prefix = "") {
     </div>`;
 }
 
+/**
+ * Menyusun markup footer sederhana (copyright + catatan data lokal) sebagai string HTML.
+ * Mengganti isi footer lama saat JavaScript aktif; markup asli tetap jadi cadangan.
+ */
 function buatFooter() {
   return "<p>&copy; 2026 Teras JTI &middot; Politeknik Negeri Jember &middot; Kelompok 4 (NoBugNoCry)</p><p class=\"small text-muted\">Data reservasi hanya tersimpan di perangkat ini.</p>";
 }
 
+/* Titik masuk: setelah DOM siap, semua .app-navbar-wrapper (tanpa data-navbar-custom)
+ * diganti isi navbar hasil buatNavbar(), dan footer lama diganti hasil buatFooter(). */
 document.addEventListener("DOMContentLoaded", () => {
   /* Kecualikan navbar khusus alur reservasi agar tidak ditimpa menu aplikasi lama */
   document.querySelectorAll(".app-navbar-wrapper:not([data-navbar-custom])").forEach((header) => {

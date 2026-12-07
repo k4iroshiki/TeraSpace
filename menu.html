@@ -6,6 +6,7 @@
 -->
 <html lang="id">
   <head>
+    <!-- Meta SEO: description untuk tampilan di hasil pencarian; favicon memakai logo TeraSpace -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -21,6 +22,7 @@
       rel="stylesheet"
     />
     <!-- Custom CSS Modular -->
+    <!-- CSS kustom dimuat setelah Bootstrap supaya gaya brand TeraSpace menang saat ada aturan yang sama -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
@@ -228,6 +230,7 @@
                   Lihat Semua &rarr;
                 </a>
               </div>
+              <!-- #menu-populer-list: diisi otomatis oleh menu-flow.js dengan 3 minuman terpopuler dari data menu -->
               <div id="menu-populer-list" class="menu-populer-list"></div>
             </div>
           </div>
@@ -245,6 +248,7 @@
             </h2>
             <span class="menu-rekomendasi-line" aria-hidden="true"></span>
           </div>
+          <!-- #menu-andalan-grid: diisi otomatis oleh menu-flow.js dengan kartu menu andalan pilihan kafe -->
           <div id="menu-andalan-grid" class="menu-hcard-grid"></div>
         </section>
 
@@ -257,6 +261,7 @@
             </div>
           </div>
 
+          <!-- Kendali Jelajah Menu: tombol filter kategori & pencarian. #menu-filter-list diisi otomatis oleh menu-flow.js sesuai kategori di data/menu.js; kotak pencarian memfilter nama menu secara real-time -->
           <div class="menu-controls">
             <div id="menu-filter-list" class="menu-filter-list" role="group" aria-label="Filter kategori menu"></div>
             <div class="menu-search-wrap">
@@ -270,6 +275,7 @@
             </div>
           </div>
 
+          <!-- Grid Semua Menu: container kosong; menu-flow.js merender 46 kartu menu dari data/menu.js ke dalam #menu-grid. Banner #menu-kosong hanya muncul bila pencarian/filter tidak menemukan hasil -->
           <div id="menu-grid" class="menu-hcard-grid"></div>
           <p id="menu-kosong" class="banner mt-3" hidden>Menu tidak ditemukan untuk pencarian atau kategori tersebut.</p>
         </section>
@@ -411,7 +417,7 @@
       </footer>
     </div>
 
-    <!-- Bar Keranjang Mengambang -->
+    <!-- Bar Keranjang Mengambang: hanya muncul setelah pengguna menambah minimal satu item; menampilkan jumlah item dan perkiraan total. Pesanan disimpan di sessionStorage sehingga otomatis terbawa (tanpa isi ulang) saat pengguna melanjutkan ke halaman reservasi -->
     <aside id="menu-cart-bar" class="menu-cart-bar" aria-label="Ringkasan pesanan menu" hidden>
       <div class="menu-cart-summary">
         <span id="menu-cart-count" class="menu-cart-count">0 item dipilih</span>
@@ -427,7 +433,7 @@
       </div>
     </aside>
 
-    <!-- Modal Detail Menu: komponen Bootstrap Modal untuk menampilkan detail tiap item -->
+    <!-- Modal Detail Menu: komponen Bootstrap Modal untuk menampilkan detail tiap item. Isi #modal-detail-body diganti oleh menu-flow.js sesuai kartu yang diklik -->
     <div class="modal fade" id="modal-detail-menu" tabindex="-1" aria-labelledby="judul-modal-detail" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
@@ -440,7 +446,7 @@
       </div>
     </div>
 
-    <!-- Modal Keranjang Menu: komponen Bootstrap Modal + list-group untuk meninjau pesanan sebelum reservasi -->
+    <!-- Modal Keranjang Menu: komponen Bootstrap Modal + list-group untuk meninjau pesanan sebelum reservasi. Daftar item di #keranjang-list dirender oleh menu-flow.js dari sessionStorage; tombol "Lanjut ke Reservasi" membawa pesanan ke reservasi.html lewat sessionStorage juga -->
     <div class="modal fade" id="modal-keranjang" tabindex="-1" aria-labelledby="judul-modal-keranjang" aria-hidden="true">
       <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
         <div class="modal-content">
@@ -468,6 +474,7 @@
       </div>
     </div>
 
+    <!-- bootstrap.bundle.min.js dibutuhkan untuk Modal & Offcanvas; menu-flow.js memakai type="module" agar bisa meng-import data menu (assets/js/data/menu.js) dan utilitas penyimpanan (storage.js). File inilah yang merender seluruh katalog, filter, pencarian, dan keranjang -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="assets/js/components/navbar.js"></script>
     <script type="module" src="assets/js/menu-flow.js"></script>

@@ -8,6 +8,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Meta dasar: viewport agar tampilan menyesuaikan layar HP; title muncul di tab browser dan hasil pencarian Google -->
     <title>Detail Tempat - TeraSpace (Teras JTI Polije)</title>
     <!-- Bootstrap 5 CSS via CDN -->
     <link
@@ -15,6 +16,7 @@
       rel="stylesheet"
     />
     <!-- Custom CSS -->
+    <!-- CSS kustom dimuat setelah Bootstrap supaya gaya halaman detail (detail-tempat.css) bisa menimpa gaya bawaan Bootstrap -->
     <link rel="stylesheet" href="assets/css/base.css" />
     <link rel="stylesheet" href="assets/css/layout.css" />
     <link rel="stylesheet" href="assets/css/components/button.css" />
@@ -85,6 +87,7 @@
       </aside>
     </header>
 
+    <!-- Halaman ini dirender ulang oleh booking-flow.js berdasarkan parameter URL ?tempat=indoor|outdoor|vip: seluruh isi (foto, galeri, judul, badge tarif, fasilitas, tombol Pilih) diganti otomatis sesuai data tempat. Markup statis di bawah hanya kerangka awal sebagai gambaran tampilan -->
     <main class="detail-page" data-booking-page="detail">
       <div class="detail-container">
         <!-- Breadcrumb Navigasi -->
@@ -111,6 +114,7 @@
                 />
               </div>
 
+              <!-- Badge tarif ruangan: GRATIS untuk Indoor/Outdoor, atau Rp50.000 + DP Rp25.000 untuk Ruang VIP; teksnya diganti sesuai tempat pada URL -->
               <div class="tempat-header">
                 <h1 class="tempat-title" id="detail-tempat-title">Area Indoor</h1>
                 <span class="dp-badge" id="detail-tempat-badge">GRATIS</span>
@@ -224,6 +228,7 @@
               <h2 class="reservasi-heading">Formulir Reservasi</h2>
               <p class="text-muted small mb-3">Lengkapi detail pemesanan di bawah ini.</p>
 
+              <!-- Form cepat ini mengirim data lewat URL (method="get") ke reservasi.html?tempat=... sehingga pilihan ruangan langsung terbawa ke halaman reservasi -->
               <form class="reservasi-form" id="form-reservasi-detail" action="reservasi.html" method="get">
                 <div class="res-group">
                   <label for="tempat" class="res-label">Tempat Dipilih</label>
@@ -305,6 +310,7 @@
       </div>
     </main>
 
+    <!-- Footer: identitas TeraSpace, tautan navigasi, jam buka, dan ikon kontak (sama dengan halaman utama) -->
     <footer class="pola-footer">
       <div class="layout-container">
         <div class="pola-footer-grid">
@@ -383,8 +389,11 @@
     </footer>
 
     <!-- Bootstrap 5 JS & Custom JS -->
+    <!-- bootstrap.bundle.min.js: wajib untuk komponen interaktif Bootstrap yang dipakai di halaman ini -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- navbar.js: perilaku navbar kapsul melayang (state scroll & link aktif) -->
     <script src="assets/js/components/navbar.js"></script>
+    <!-- booking-flow.js (type="module" agar bisa meng-import data tempat & utilitas): membaca ?tempat= lalu merender ulang isi halaman detail sesuai ruangan yang dipilih -->
     <script type="module" src="assets/js/booking-flow.js"></script>
   </body>
 </html>

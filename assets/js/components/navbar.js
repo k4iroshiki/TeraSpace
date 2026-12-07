@@ -2,8 +2,14 @@
  * File: assets/js/components/navbar.js
  * Fungsi: Mengatur efek bayangan navbar saat scroll, menutup sidebar mobile otomatis saat link diklik, smooth scroll, dan penanda menu aktif (ScrollSpy).
  * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html (dan Bootstrap Offcanvas).
+ *
+ * Kenapa lewat JS? Navbar Bootstrap + offcanvas dipakai di semua halaman, jadi perilaku
+ * (scroll, link aktif, tutup panel mobile) cukup ditulis sekali di sini dan otomatis aktif
+ * di tiap halaman tanpa perlu edit HTML satu per satu.
  */
 document.addEventListener("DOMContentLoaded", () => {
+  // Elemen yang dibutuhkan: kapsul navbar, panel sidebar mobile, dan semua tautan di dalamnya.
+  // Kalau elemen tidak ada di halaman tertentu, blok terkait otomatis dilewati.
   const navbarWrapper = document.querySelector(".pola-navbar-wrapper");
   const mobilePanel = document.getElementById("navMobilePanel");
   const mobileNavLinks = document.querySelectorAll("#navMobilePanel a");
@@ -57,6 +63,8 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileLinks = document.querySelectorAll(".pola-navbar-mobile-link[href^='#']");
   const allNavLinks = [...desktopLinks, ...mobileLinks];
 
+  // Daftar id section yang dipantau untuk penanda link aktif (hanya relevan di index.html,
+  // di halaman lain section ini tidak ada sehingga ScrollSpy otomatis tidak aktif).
   const sectionIds = ["beranda", "fasilitas", "menu", "alur", "kontak"];
   const sections = sectionIds
     .map((id) => document.getElementById(id))
@@ -80,6 +88,8 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   };
 
+  // Utama: IntersectionObserver (didukung semua browser modern). Section mana yang sedang
+  // terlihat di viewport, link navbar dengan href="#<id>" itulah yang ditandai aktif.
   if ("IntersectionObserver" in window && sections.length > 0) {
     const observerOptions = {
       root: null,

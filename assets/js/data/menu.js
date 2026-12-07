@@ -15,7 +15,17 @@ export const KATEGORI_MENU = Object.freeze([
 ]);
 
 /* Catatan: item yang belum tercantum di docs/terasjti-menu.md (Mille Crepes, Matcha Berry)
- * diberi harga null agar ditampilkan sebagai "Tanya kasir" tanpa mengarang nominal. */
+ * diberi harga null agar ditampilkan sebagai "Tanya kasir" tanpa mengarang nominal.
+ *
+ * Struktur tiap item menu (dikonsumsi menu-flow.js untuk render katalog & keranjang,
+ * lalu diteruskan ke reservasi.html via sessionStorage):
+ * - id: identifier unik, dipakai sebagai key keranjang
+ * - nama: label yang tampil di kartu menu
+ * - kategori: dasar filter tombol KATEGORI_MENU di atas
+ * - harga: number rupiah, atau null = harga belum pasti ("Tanya kasir")
+ * - gambar: path foto relatif dari root proyek
+ * - tersedia: flag habis/tersedia; false membuat kartu tidak bisa ditambah ke keranjang
+ */
 export const MENU = Object.freeze([
   // === MAKANAN ===
   {

@@ -8,6 +8,8 @@ import { BATAS_DURASI_JAM, JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR } from "./data/
 import { bacaKeranjangMenu, hitungRingkasanKeranjang } from "./menu-flow.js";
 import { getTempat } from "./storage.js";
 
+// Query string halaman (misal ?tempat=vip dari tombol Pilih di detail ruangan)
+// dibaca sekali di awal lalu dipakai baik oleh mode detail maupun mode reservasi.
 const params = new URLSearchParams(window.location.search);
 
 /**
@@ -51,11 +53,15 @@ function hariUntuk(tanggal) {
   return new Date(`${tanggal}T00:00:00+07:00`).getDay();
 }
 
+// Mengubah format "HH:MM" menjadi total menit agar jam datang, durasi, dan jam
+// tutup bisa dibandingkan sebagai angka biasa tanpa parsing string berulang.
 function jamKeMenit(jam) {
   const [jamAngka, menit] = String(jam).split(":").map(Number);
   return (jamAngka * 60) + menit;
 }
 
+// Mengubah total menit kembali ke format "HH:MM"; dipakai menampilkan jam selesai
+// reservasi di ringkasan dan di pesan WhatsApp kasir.
 function formatJam(menit) {
   return `${String(Math.floor(menit / 60)).padStart(2, "0")}:${String(menit % 60).padStart(2, "0")}`;
 }
@@ -146,6 +152,8 @@ async function tampilFormulir(root) {
   const statusEl = root.querySelector("#form-status");
   if (!daftarPilihan || !inputTanggal || !inputJam) return;
 
+// Batas "min" mencegah kalender browser menawarkan tanggal lampau; default diisi
+// hari ini (versi WIB) agar pengguna tidak perlu mengetik manual.
   const hariIni = tanggalWibHariIni();
   inputTanggal.min = hariIni;
   if (!inputTanggal.value || inputTanggal.value < hariIni) inputTanggal.value = hariIni;
@@ -195,6 +203,8 @@ async function tampilFormulir(root) {
   const inputCatatan = root.querySelector("#catatan");
 
   const normalisasiNomorHp = (nilai) => String(nilai || "").replace(/[\s-]/g, "");
+// Keranjang dibaca sekali dari sessionStorage (diisi menu-flow.js saat di menu.html),
+// lalu dipakai untuk panel ringkasan dan isi pesan WhatsApp.
   const ringkasanMenu = hitungRingkasanKeranjang(bacaKeranjangMenu());
 
   /**
@@ -224,6 +234,8 @@ async function tampilFormulir(root) {
    * Input: tidak ada.
    * Output: tidak mengembalikan nilai.
    */
+  // Format singkat tarif untuk panel ringkasan: tempat gratis cukup ditulis
+  // "Gratis", tempat berbayar ditampilkan harga sesi beserta DP-nya.
   const formatTarifRingkas = (tempat) => {
     if (!tempat) return "-";
     return tempat.biaya > 0
@@ -289,6 +301,8 @@ async function tampilFormulir(root) {
     } else if (tanggal < tanggalWibHariIni()) {
       pesanTanggal = `Tanggal tidak boleh lampau. Pilih mulai ${tanggalWibHariIni()}.`;
     } else {
+// JAM_OPERASIONAL hanya mendefinisikan Senin-Sabtu, jadi hari Minggu tidak punya
+// aturan dan otomatis ditolak (TeraSpace tutup setiap Minggu).
       const aturan = JAM_OPERASIONAL[hariUntuk(tanggal)];
       if (!aturan) {
         pesanTanggal = "TeraSpace tutup pada hari Minggu. Pilih hari lain.";
@@ -326,6 +340,8 @@ async function tampilFormulir(root) {
     else if (nama.length > 80) errors.nama = "Nama lengkap maksimal 80 karakter.";
 
     if (!noHp) errors.no_hp = "Nomor HP / WhatsApp wajib diisi.";
+    // Pola nomor HP Indonesia: harus diawali 08, +62, atau 62 lalu 8 (provider)
+    // dan 8-12 digit berikutnya, jadi nomor luar format tidak bisa dikirim ke kasir.
     else if (!/^(?:\+62|62|0)8[1-9][0-9]{7,11}$/.test(noHp)) {
       errors.no_hp = "Format nomor HP tidak valid (contoh: 081234567890 atau +6281234567890).";
     }
@@ -340,6 +356,8 @@ async function tampilFormulir(root) {
     return Object.keys(errors).length === 0;
   };
 
+// Memasang listener pada radio tiap kartu tempat: begitu pengguna memilih area,
+// pilihan tersimpan diperbarui lalu otomatis lanjut ke langkah jadwal.
   const sinkronKartuTempat = () => {
     daftarPilihan.querySelectorAll('input[name="tempat"]').forEach((radio) => {
       radio.addEventListener("change", () => {
@@ -471,6 +489,8 @@ async function tampilFormulir(root) {
   pindahLangkah(1);
 }
 
+// Titik masuk modul: berjalan setelah DOM siap, lalu memilih mode render (detail
+// ruangan atau formulir reservasi) dari atribut data-booking-page pada HTML.
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("[data-booking-page]");
   if (!root) return;

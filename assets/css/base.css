@@ -1,10 +1,12 @@
 /*
- * File: assets/css/base.css
- * Fungsi: Memuat font lokal (Poppins & Montserrat), mendefinisikan variabel desain (:root), dan aturan dasar elemen HTML.
- * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html.
+ * File: assets/css/base.css (dimuat PERTAMA di semua halaman, sebelum layout.css & components/*.css)
+ * Fungsi: Font lokal (Poppins & Montserrat), variabel desain (:root), dan aturan dasar elemen HTML.
+ * Semua file CSS lain memakai variabel yang didefinisikan di sini.
  */
 
 /* Font lokal agar tampilan huruf tetap konsisten tanpa bergantung pada koneksi Google Fonts */
+
+/* Poppins Regular (ketebalan 400) untuk teks isi halaman */
 @font-face {
   font-family: "Poppins";
   src: url("../fonts/poppins/Poppins-Regular.ttf") format("truetype");
@@ -13,13 +15,7 @@
   font-display: swap;
 }
 
-/*
- * File: assets/css/base.css
- * Fungsi: Memuat font lokal (Poppins & Montserrat), mendefinisikan variabel desain (:root), dan aturan dasar elemen HTML.
- * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html.
- */
-
-/* Font lokal agar tampilan huruf tetap konsisten tanpa bergantung pada koneksi Google Fonts */
+/* Poppins Medium (ketebalan 500) untuk teks penegasan ringan */
 @font-face {
   font-family: "Poppins";
   src: url("../fonts/poppins/Poppins-Medium.ttf") format("truetype");
@@ -28,13 +24,7 @@
   font-display: swap;
 }
 
-/*
- * File: assets/css/base.css
- * Fungsi: Memuat font lokal (Poppins & Montserrat), mendefinisikan variabel desain (:root), dan aturan dasar elemen HTML.
- * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html.
- */
-
-/* Font lokal agar tampilan huruf tetap konsisten tanpa bergantung pada koneksi Google Fonts */
+/* Poppins SemiBold (ketebalan 600) untuk label dan nilai penting */
 @font-face {
   font-family: "Poppins";
   src: url("../fonts/poppins/Poppins-SemiBold.ttf") format("truetype");
@@ -43,13 +33,7 @@
   font-display: swap;
 }
 
-/*
- * File: assets/css/base.css
- * Fungsi: Memuat font lokal (Poppins & Montserrat), mendefinisikan variabel desain (:root), dan aturan dasar elemen HTML.
- * Terhubung dengan: index.html, menu.html, detail-tempat.html, reservasi.html.
- */
-
-/* Font lokal agar tampilan huruf tetap konsisten tanpa bergantung pada koneksi Google Fonts */
+/* Montserrat Bold (ketebalan 700) untuk seluruh judul halaman */
 @font-face {
   font-family: "Montserrat";
   src: url("../fonts/montserrat/Montserrat-Bold.otf") format("opentype");
@@ -100,18 +84,21 @@
   --font-judul: "Montserrat", "Poppins", Arial, sans-serif;
 }
 
+/* Reset box-sizing global agar padding/border dihitung ke dalam lebar elemen */
 *,
 *::before,
 *::after {
   box-sizing: border-box;
 }
 
+/* Dasar pergerakan halaman: smooth scroll dan offset anchor 92px agar judul tidak tertutup navbar sticky */
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: 92px;
 }
 
+/* Fondasi tipografi halaman: font isi Poppins di atas latar abu terang */
 body {
   margin: 0;
   font-family: var(--font-isi);
@@ -122,6 +109,7 @@ body {
   background: var(--latar);
 }
 
+/* Judul memakai Montserrat Bold agar hierarki informasi terlihat jelas */
 h1,
 h2,
 h3 {
@@ -146,6 +134,7 @@ h3 {
   font-size: 1.0625rem;
 }
 
+/* Tipografi dasar paragraf, tautan biru, dan gambar responsif yang tidak pernah melebihi wadah */
 p {
   margin: 0 0 12px;
 }
@@ -165,6 +154,7 @@ img {
   height: auto;
 }
 
+/* Daftar bullet standar dengan jarak antar item agar blok teks tidak menumpuk */
 ul,
 ol {
   margin: 0 0 12px;
@@ -175,6 +165,7 @@ li {
   margin-bottom: 4px;
 }
 
+/* Daftar definisi (dt/dd) dua kolom, dipakai untuk data ringkas seperti detail reservasi */
 dl {
   display: grid;
   grid-template-columns: max-content 1fr;
@@ -196,11 +187,13 @@ strong {
   font-weight: 600;
 }
 
+/* Ring fokus biru untuk pengguna keyboard, syarat aksesibilitas navigasi tab */
 :focus-visible {
   outline: 2px solid var(--biru);
   outline-offset: 2px;
 }
 
+/* Hormati preferensi pengguna yang menonaktifkan animasi di sistemnya */
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
