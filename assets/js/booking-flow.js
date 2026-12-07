@@ -4,7 +4,11 @@
  * Terhubung dengan: detail-tempat.html, reservasi.html, storage.js, menu-flow.js, data/tempat.js.
  */
 
-import { BATAS_DURASI_JAM, JAM_OPERASIONAL, NOMOR_WHATSAPP_KASIR } from "./data/tempat.js";
+import {
+  BATAS_DURASI_JAM,
+  JAM_OPERASIONAL,
+  NOMOR_WHATSAPP_KASIR,
+} from "./data/tempat.js";
 import { bacaKeranjangMenu, hitungRingkasanKeranjang } from "./menu-flow.js";
 import { getTempat } from "./storage.js";
 
@@ -16,7 +20,11 @@ const params = new URLSearchParams(window.location.search);
  * Output: string aman dengan karakter &, <, >, " ter-escape.
  */
 function aman(teks) {
-  return String(teks).replace(/[&<>"]/g, (karakter) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[karakter]);
+  return String(teks).replace(
+    /[&<>"]/g,
+    (karakter) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[karakter],
+  );
 }
 
 /**
@@ -25,7 +33,11 @@ function aman(teks) {
  * Output: string format Rupiah (contoh: "Rp 16.000").
  */
 function rupiah(nilai) {
-  return new Intl.NumberFormat("id-ID", { style: "currency", currency: "IDR", maximumFractionDigits: 0 }).format(nilai);
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0,
+  }).format(nilai);
 }
 
 /**
@@ -36,9 +48,14 @@ function rupiah(nilai) {
  */
 function tanggalWibHariIni() {
   const bagian = new Intl.DateTimeFormat("en-CA", {
-    timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit",
+    timeZone: "Asia/Jakarta",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
   }).formatToParts(new Date());
-  const nilai = Object.fromEntries(bagian.map(({ type, value }) => [type, value]));
+  const nilai = Object.fromEntries(
+    bagian.map(({ type, value }) => [type, value]),
+  );
   return `${nilai.year}-${nilai.month}-${nilai.day}`;
 }
 
@@ -53,7 +70,7 @@ function hariUntuk(tanggal) {
 
 function jamKeMenit(jam) {
   const [jamAngka, menit] = String(jam).split(":").map(Number);
-  return (jamAngka * 60) + menit;
+  return jamAngka * 60 + menit;
 }
 
 function formatJam(menit) {
@@ -95,16 +112,22 @@ async function tampilDetail(root) {
   const tempat = idDiminta
     ? daftarTempat.find((item) => item.id === idDiminta)
     : daftarTempat[0];
-  if (!tempat) return tampilkanMasalah(root, "Tempat yang dipilih tidak ditemukan.");
+  if (!tempat)
+    return tampilkanMasalah(root, "Tempat yang dipilih tidak ditemukan.");
 
-  const daftarFoto = tempat.daftarFoto?.length ? tempat.daftarFoto : (tempat.foto ? [tempat.foto] : []);
+  const daftarFoto = tempat.daftarFoto?.length
+    ? tempat.daftarFoto
+    : tempat.foto
+      ? [tempat.foto]
+      : [];
   const galeriHtml = daftarFoto.length
     ? `<div class="detail-gallery">${daftarFoto.map((foto, idx) => `<img src="${aman(foto)}" alt="Foto ${aman(tempat.nama)} ${idx + 1}" class="detail-gallery-img" loading="lazy" width="320" height="200" />`).join("")}</div>`
     : `<div class="tempat-placeholder" role="img" aria-label="Foto ${aman(tempat.nama)} belum tersedia">Foto belum tersedia</div>`;
 
-  const badgeTarif = tempat.biaya > 0
-    ? `${rupiah(tempat.biaya)} (DP ${rupiah(tempat.dp)})`
-    : "Gratis";
+  const badgeTarif =
+    tempat.biaya > 0
+      ? `${rupiah(tempat.biaya)} (DP ${rupiah(tempat.dp)})`
+      : "Gratis";
 
   root.innerHTML = `<div class="detail-container"><a class="kembali-link" href="index.html">Kembali ke Beranda</a>
     <div class="detail-grid"><section class="detail-card">
@@ -148,20 +171,26 @@ async function tampilFormulir(root) {
 
   const hariIni = tanggalWibHariIni();
   inputTanggal.min = hariIni;
-  if (!inputTanggal.value || inputTanggal.value < hariIni) inputTanggal.value = hariIni;
+  if (!inputTanggal.value || inputTanggal.value < hariIni)
+    inputTanggal.value = hariIni;
 
   // Simpan state langkah saat ini dan pilihan pengguna
   let langkahAktif = 1;
-  let tempatDipilih = daftarTempat.find((item) => item.id === params.get("tempat")) || daftarTempat[0] || null;
+  let tempatDipilih =
+    daftarTempat.find((item) => item.id === params.get("tempat")) ||
+    daftarTempat[0] ||
+    null;
 
   // Render kartu pilihan tempat bergaya katalog 3:4 (Indoor, Outdoor, Ruang VIP)
   const renderKartuTempat = () => {
-    daftarPilihan.innerHTML = daftarTempat.map((item) => {
-      const terpilih = tempatDipilih?.id === item.id;
-      const infoTarif = item.biaya > 0
-        ? `${rupiah(item.biaya)} (DP ${rupiah(item.dp)})`
-        : "Gratis";
-      return `
+    daftarPilihan.innerHTML = daftarTempat
+      .map((item) => {
+        const terpilih = tempatDipilih?.id === item.id;
+        const infoTarif =
+          item.biaya > 0
+            ? `${rupiah(item.biaya)} (DP ${rupiah(item.dp)})`
+            : "Gratis";
+        return `
         <label class="tempat-card${terpilih ? " is-selected" : ""}" data-tempat-id="${aman(item.id)}">
           <input
             type="radio"
@@ -184,7 +213,8 @@ async function tampilFormulir(root) {
             <span class="tempat-card-btn">${terpilih ? "Terpilih" : "Pilih"}</span>
           </div>
         </label>`;
-    }).join("");
+      })
+      .join("");
   };
   renderKartuTempat();
 
@@ -194,7 +224,8 @@ async function tampilFormulir(root) {
   const inputJumlah = root.querySelector("#jumlah");
   const inputCatatan = root.querySelector("#catatan");
 
-  const normalisasiNomorHp = (nilai) => String(nilai || "").replace(/[\s-]/g, "");
+  const normalisasiNomorHp = (nilai) =>
+    String(nilai || "").replace(/[\s-]/g, "");
   const ringkasanMenu = hitungRingkasanKeranjang(bacaKeranjangMenu());
 
   /**
@@ -208,7 +239,10 @@ async function tampilFormulir(root) {
     if (menuListEl) {
       menuListEl.innerHTML = ringkasanMenu.rincian.length
         ? ringkasanMenu.rincian
-            .map((m) => `<li>${aman(m.nama)} &times; ${m.qty} (${m.harga !== null ? aman(rupiah(m.harga * m.qty)) : "Tanya kasir"})</li>`)
+            .map(
+              (m) =>
+                `<li>${aman(m.nama)} &times; ${m.qty} (${m.harga !== null ? aman(rupiah(m.harga * m.qty)) : "Tanya kasir"})</li>`,
+            )
             .join("")
         : "<li>Belum ada menu dipilih (opsional).</li>";
     }
@@ -240,15 +274,28 @@ async function tampilFormulir(root) {
     const rDurasi = root.querySelector("#ringkasan-durasi");
     const rJumlah = root.querySelector("#ringkasan-jumlah");
     const rBadge = root.querySelector("#ringkasan-badge");
-    if (rTempat) rTempat.textContent = tempatDipilih ? tempatDipilih.nama : "Belum dipilih";
+    if (rTempat)
+      rTempat.textContent = tempatDipilih
+        ? tempatDipilih.nama
+        : "Belum dipilih";
     if (rTarif) rTarif.textContent = formatTarifRingkas(tempatDipilih);
-    if (rKapasitas) rKapasitas.textContent = tempatDipilih ? `${tempatDipilih.kapasitas} orang` : "-";
+    if (rKapasitas)
+      rKapasitas.textContent = tempatDipilih
+        ? `${tempatDipilih.kapasitas} orang`
+        : "-";
     if (rTanggal) rTanggal.textContent = inputTanggal.value || "-";
     if (rJam) rJam.textContent = inputJam.value ? `${inputJam.value} WIB` : "-";
-    if (rDurasi) rDurasi.textContent = inputDurasi?.value ? `${inputDurasi.value} jam` : "-";
-    if (rJumlah) rJumlah.textContent = inputJumlah?.value ? `${inputJumlah.value} orang` : "-";
+    if (rDurasi)
+      rDurasi.textContent = inputDurasi?.value
+        ? `${inputDurasi.value} jam`
+        : "-";
+    if (rJumlah)
+      rJumlah.textContent = inputJumlah?.value
+        ? `${inputJumlah.value} orang`
+        : "-";
     if (rBadge) rBadge.textContent = `Langkah ${langkahAktif}/3`;
-    if (inputJumlah && tempatDipilih) inputJumlah.max = String(tempatDipilih.kapasitas);
+    if (inputJumlah && tempatDipilih)
+      inputJumlah.max = String(tempatDipilih.kapasitas);
   };
 
   /**
@@ -296,9 +343,13 @@ async function tampilFormulir(root) {
         pesanJam = "Jam kedatangan wajib diisi.";
       } else if (jam < aturan.mulai || jam >= aturan.selesai) {
         pesanJam = `Jam datang harus antara ${aturan.mulai}–${aturan.selesai} WIB.`;
-      } else if (!Number.isInteger(durasi) || durasi < 1 || durasi > BATAS_DURASI_JAM) {
+      } else if (
+        !Number.isInteger(durasi) ||
+        durasi < 1 ||
+        durasi > BATAS_DURASI_JAM
+      ) {
         pesanDurasi = `Durasi maksimal ${BATAS_DURASI_JAM} jam per sesi.`;
-      } else if (jamKeMenit(jam) + (durasi * 60) > jamKeMenit(aturan.selesai)) {
+      } else if (jamKeMenit(jam) + durasi * 60 > jamKeMenit(aturan.selesai)) {
         pesanDurasi = `Jam selesai melewati tutup (${aturan.selesai} WIB). Kurangi durasi atau majukan jam datang.`;
       }
     }
@@ -323,27 +374,37 @@ async function tampilFormulir(root) {
     const errors = {};
 
     if (!nama) errors.nama = "Nama lengkap wajib diisi.";
-    else if (nama.length > 80) errors.nama = "Nama lengkap maksimal 80 karakter.";
+    else if (nama.length > 80)
+      errors.nama = "Nama lengkap maksimal 80 karakter.";
 
     if (!noHp) errors.no_hp = "Nomor HP / WhatsApp wajib diisi.";
     else if (!/^(?:\+62|62|0)8[1-9][0-9]{7,11}$/.test(noHp)) {
-      errors.no_hp = "Format nomor HP tidak valid (contoh: 081234567890 atau +6281234567890).";
+      errors.no_hp =
+        "Format nomor HP tidak valid (contoh: 081234567890 atau +6281234567890).";
     }
 
-    if (!inputJumlah?.value || !Number.isInteger(jumlah) || jumlah < 1 || jumlah > maks) {
+    if (
+      !inputJumlah?.value ||
+      !Number.isInteger(jumlah) ||
+      jumlah < 1 ||
+      jumlah > maks
+    ) {
       errors.jumlah = `Jumlah orang wajib diisi antara 1 sampai ${maks} orang.`;
     }
 
     if (catatan.length > 300) errors.catatan = "Catatan maksimal 300 karakter.";
 
-    ["nama", "no_hp", "jumlah", "catatan"].forEach((id) => pesanError(id, errors[id]));
+    ["nama", "no_hp", "jumlah", "catatan"].forEach((id) =>
+      pesanError(id, errors[id]),
+    );
     return Object.keys(errors).length === 0;
   };
 
   const sinkronKartuTempat = () => {
     daftarPilihan.querySelectorAll('input[name="tempat"]').forEach((radio) => {
       radio.addEventListener("change", () => {
-        tempatDipilih = daftarTempat.find((item) => item.id === radio.value) || null;
+        tempatDipilih =
+          daftarTempat.find((item) => item.id === radio.value) || null;
         daftarPilihan.querySelectorAll(".tempat-card").forEach((card) => {
           const aktif = card.dataset.tempatId === radio.value;
           card.classList.toggle("is-selected", aktif);
@@ -387,7 +448,16 @@ async function tampilFormulir(root) {
     tempatDipilih = daftarTempat[0] || null;
     inputTanggal.value = hariIni;
     inputJam.value = "10:00";
-    ["tempat", "tanggal", "jam", "durasi", "nama", "no_hp", "jumlah", "catatan"].forEach((id) => pesanError(id, ""));
+    [
+      "tempat",
+      "tanggal",
+      "jam",
+      "durasi",
+      "nama",
+      "no_hp",
+      "jumlah",
+      "catatan",
+    ].forEach((id) => pesanError(id, ""));
     renderKartuTempat();
     sinkronKartuTempat();
     pindahLangkah(1);
@@ -401,12 +471,16 @@ async function tampilFormulir(root) {
     pindahLangkah(2);
   });
 
-  root.querySelector("#btn-kembali-step-1")?.addEventListener("click", () => pindahLangkah(1));
+  root
+    .querySelector("#btn-kembali-step-1")
+    ?.addEventListener("click", () => pindahLangkah(1));
   root.querySelector("#btn-ke-step-3")?.addEventListener("click", () => {
     if (!validasiTanggalDanJam()) return;
     pindahLangkah(3);
   });
-  root.querySelector("#btn-kembali-step-2")?.addEventListener("click", () => pindahLangkah(2));
+  root
+    .querySelector("#btn-kembali-step-2")
+    ?.addEventListener("click", () => pindahLangkah(2));
 
   inputJumlah?.addEventListener("input", perbaruiRingkasan);
   [inputNama, inputHp, inputJumlah, inputCatatan].forEach((el) => {
@@ -417,7 +491,7 @@ async function tampilFormulir(root) {
     event.preventDefault();
     if (!tempatDipilih) {
       perbaruiRingkasanMenu();
-  pindahLangkah(1);
+      pindahLangkah(1);
       pesanError("tempat", "Pilih salah satu tempat terlebih dahulu.");
       return;
     }
@@ -427,7 +501,8 @@ async function tampilFormulir(root) {
     }
     if (!validasiDataDiri()) {
       if (statusEl) {
-        statusEl.innerHTML = '<p class="banner banner-gagal">Periksa kembali kolom yang bertanda merah.</p>';
+        statusEl.innerHTML =
+          '<p class="banner banner-gagal">Periksa kembali kolom yang bertanda merah.</p>';
       }
       return;
     }
@@ -437,14 +512,15 @@ async function tampilFormulir(root) {
       ? [
           "- Pesanan Menu (Opsional):",
           ...ringkasanMenu.rincian.map(
-            (m) => `  * ${m.nama} x${m.qty} (${m.harga !== null ? rupiah(m.harga * m.qty) : "Tanya kasir"})`
+            (m) =>
+              `  * ${m.nama} x${m.qty} (${m.harga !== null ? rupiah(m.harga * m.qty) : "Tanya kasir"})`,
           ),
           `- Perkiraan Total Menu: ${rupiah(ringkasanMenu.perkiraanTotal)}${ringkasanMenu.adaHargaBelumPasti ? " (+ menu tanya kasir)" : ""}`,
         ]
       : ["- Pesanan Menu: Tidak ada (hanya reservasi tempat)"];
 
     const durasi = Number(inputDurasi?.value || 2);
-    const jamSelesai = formatJam(jamKeMenit(inputJam.value) + (durasi * 60));
+    const jamSelesai = formatJam(jamKeMenit(inputJam.value) + durasi * 60);
 
     const pesanWa = [
       "Halo kak, saya ingin reservasi tempat:",
@@ -474,6 +550,9 @@ async function tampilFormulir(root) {
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.querySelector("[data-booking-page]");
   if (!root) return;
-  const tampilan = { detail: tampilDetail, reservasi: tampilFormulir }[root.dataset.bookingPage];
-  if (tampilan) tampilan(root).catch((error) => tampilkanMasalah(root, error.message));
+  const tampilan = { detail: tampilDetail, reservasi: tampilFormulir }[
+    root.dataset.bookingPage
+  ];
+  if (tampilan)
+    tampilan(root).catch((error) => tampilkanMasalah(root, error.message));
 });
