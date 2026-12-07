@@ -222,6 +222,7 @@
   }
 }
 
+/* Kepala seksi katalog: judul di kiri, subjudul pendamping di kanan */
 .menu-section-head {
   display: flex;
   flex-wrap: wrap;
@@ -590,6 +591,7 @@
   }
 }
 
+/* Kontrol jumlah pesanan: tombol +/- 44px, tombol tambah navy solid */
 .menu-qty-control {
   display: inline-flex;
   align-items: center;
@@ -669,6 +671,7 @@
   gap: 8px;
 }
 
+/* Gambar menu di modal detail, persegi penuh dengan sudut membulat */
 .menu-modal-img {
   width: 100%;
   aspect-ratio: 1 / 1;

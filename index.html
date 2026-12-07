@@ -6,6 +6,7 @@
 -->
 <html lang="id">
   <head>
+    <!-- Meta SEO: viewport agar tampilan menyesuaikan layar HP; description muncul di hasil pencarian Google -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
@@ -812,6 +813,7 @@
               <div class="petunjuk-arah-box">
                 <strong>Petunjuk Arah:</strong> TeraSpace (Teras JTI) berada di sisi barat lobi utama Gedung JTI Polije, tepat di samping lab komputer multimedia dan mini cafe.
               </div>
+              <!-- Peta Google Maps embed: menampilkan titik lokasi Teras JTI di Gedung JTI Polije supaya pengunjung mudah menemukan ruangan; iframe dimuat lazy agar tidak memperlambat pembukaan halaman -->
               <div class="ratio ratio-16x9 mt-3 rounded-3 overflow-hidden">
                 <iframe
                   src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3949.44837005151!2d113.72042697613045!3d-8.157499391872985!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2dd6951864f25eeb%3A0x399e164ca3a29322!2sTeras%20JTI!5e0!3m2!1sid!2sid!4v1796365631489!5m2!1sid!2sid"
@@ -939,8 +941,11 @@
     </div>
 
     <!-- Bootstrap 5 JS Bundle & Custom Scripts -->
+    <!-- bootstrap.bundle.min.js: wajib dimuat karena komponen interaktif (offcanvas menu mobile, accordion FAQ) butuh JS Bootstrap -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- navbar.js: menambahkan perilaku navbar kapsul melayang (misal state scroll & link aktif) -->
     <script src="assets/js/components/navbar.js"></script>
+    <!-- carousel-pola-c.js: menggerakkan galeri; tombol panah #polaCPrevBtn/#polaCNextBtn di atas dipasang oleh file ini -->
     <script src="assets/js/components/carousel-pola-c.js"></script>
   </body>
 </html>

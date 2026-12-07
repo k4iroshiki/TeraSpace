@@ -2,8 +2,12 @@
  * File: assets/js/components/carousel-pola-c.js
  * Fungsi: Mengatur tombol geser kiri/kanan, navigasi keyboard, dan status disabled tombol pada carousel galeri di index.html.
  * Terhubung dengan: index.html (#galeri) dan patterns.css (.pola-c-*).
+ *
+ * Cara kerja: rel (rail) adalah wadah horizontal yang digeser lewat scrollBy, bukan
+ * carousel Bootstrap. Satu klik = geser satu kartu; tombol otomatis nonaktif saat mentok.
  */
 document.addEventListener("DOMContentLoaded", () => {
+  // Rel adalah elemen yang benar-benar discroll; tombol hanya pemicu geser.
   const rail = document.getElementById("polaCCarouselRail");
   const prevBtn = document.getElementById("polaCPrevBtn");
   const nextBtn = document.getElementById("polaCNextBtn");
@@ -45,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
     rail.scrollBy({ left: getScrollAmount(), behavior: "smooth" });
   });
 
-  // Keyboard navigation when rail is focused
+  // Navigasi keyboard saat rel sedang fokus (aksesibilitas untuk pengguna tanpa mouse)
   rail.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") {
       e.preventDefault();
@@ -56,9 +60,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
+  // Perbarui status tombol setiap kali rel digulir maupun saat ukuran layar berubah
   rail.addEventListener("scroll", updateButtonStates, { passive: true });
   window.addEventListener("resize", updateButtonStates);
 
-  // Initial check
+  // Cek posisi awal saat halaman dibuka
   updateButtonStates();
 });

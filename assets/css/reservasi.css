@@ -288,6 +288,7 @@ body.res-body {
   color: var(--navy, #1f2a44);
 }
 
+/* Rincian menu yang dibawa dari keranjang halaman menu.html */
 .res-summary-menu {
   border-top: 1px solid var(--garis, #d1d5db);
   padding-top: 10px;
@@ -324,6 +325,7 @@ body.res-body {
   text-decoration: underline;
 }
 
+/* Tombol aksi di dasar sidebar: kirim navy solid, reset putih berbingkai */
 .res-sidebar-actions {
   display: flex;
   flex-direction: column;
@@ -370,6 +372,7 @@ body.res-body {
 }
 
 /* Konten Kanan: Grid 3 Card Tempat (Rasio Potret 3:4) */
+/* Kolom kanan menampung grid pilihan tempat lalu panel data diri pemesan */
 .res-content {
   display: flex;
   flex-direction: column;
@@ -528,6 +531,7 @@ body.res-body {
   margin-bottom: 16px;
 }
 
+/* Catatan integrasi WhatsApp: pesan reservasi terkirim ke kasir, bukan ke sistem */
 .res-wa-note {
   margin: 0 0 16px;
   padding: 12px 14px;
@@ -538,6 +542,7 @@ body.res-body {
   color: var(--abu, #4b5563);
 }
 
+/* Responsif: tablet 2 kolom, stepper muncul >= 768px, desktop sidebar sticky + grid 3 card */
 @media (min-width: 640px) {
   .tempat-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));

@@ -11,12 +11,17 @@ import {
   TEMPAT,
 } from "./data/tempat.js";
 
+// localStorage (bukan sessionStorage) dipakai untuk data reservasi karena kode booking
+// harus bertahan setelah tab ditutup, misal saat pengguna kembali mengecek status DP.
 const KUNCI_RESERVASI = "teras_jti_reservations_v2";
 
+// Membangun pesan error seragam untuk kegagalan baca/tulis penyimpanan lokal.
 function pesanPenyimpanan(action) {
   return `Data reservasi tidak dapat ${action} di perangkat ini. Silakan periksa ruang penyimpanan browser lalu coba lagi.`;
 }
 
+// Membaca daftar reservasi dari localStorage; jika JSON rusak, error sengaja
+// dilempar ke pemanggil alih-alih dihapus diam-diam (lihat catatan BATASAN di bawah).
 function bacaReservasi() {
   try {
     const mentah = window.localStorage.getItem(KUNCI_RESERVASI);
@@ -31,6 +36,7 @@ function bacaReservasi() {
   }
 }
 
+// Menyimpan seluruh daftar reservasi (tulis penuh) ke localStorage.
 function simpanReservasi(data) {
   try {
     window.localStorage.setItem(KUNCI_RESERVASI, JSON.stringify(data));
@@ -40,16 +46,22 @@ function simpanReservasi(data) {
   }
 }
 
+// Offset +07:00 di-hardcode karena TeraSpace beroperasi di Jember (WIB); jam
+// perangkat pengunjung bisa memakai zona lain sehingga tidak bisa dipercaya langsung.
 function waktuWib(tanggal, jam) {
   return new Date(`${tanggal}T${jam}:00+07:00`).getTime();
 }
 
+// Membuat kode unik format TS-YYYYMMDD-XXXXXX (randomUUID bila tersedia) agar
+// reservasi bisa dilacak tanpa perlu akun pengguna.
 function buatKodeBooking() {
   const acak = window.crypto?.randomUUID?.().slice(0, 6).toUpperCase()
     || Math.random().toString(36).slice(2, 8).toUpperCase();
   return `TS-${new Date().toISOString().slice(0, 10).replaceAll("-", "")}-${acak}`;
 }
 
+// Hanya status menunggu pembayaran dan terkonfirmasi yang mengunci slot waktu;
+// reservasi yang batal/kedaluwarsa tidak lagi dianggap menghuni ruangan.
 function statusMemblokirSlot(status) {
   return [
     STATUS_RESERVASI.MENUNGGU_PEMBAYARAN,
@@ -57,12 +69,15 @@ function statusMemblokirSlot(status) {
   ].includes(status);
 }
 
+// Tanggal hari ini versi WIB, patokan batas agar reservasi tidak boleh di masa lalu.
 function tanggalWibHariIni() {
   const bagian = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Jakarta", year: "numeric", month: "2-digit", day: "2-digit" }).formatToParts(new Date());
   const nilai = Object.fromEntries(bagian.map(({ type, value }) => [type, value]));
   return `${nilai.year}-${nilai.month}-${nilai.day}`;
 }
 
+// Validasi lapis data (di luar formulir): nama, kontak, agenda, tanggal (tolak
+// lampau dan Minggu), jumlah orang vs kapasitas, serta rentang jam dalam jam operasional.
 function validasiDataReservasi(data, tempat) {
   const nama = String(data.pemesan?.nama || "").trim();
   const kontak = String(data.pemesan?.kontak || "").trim();
@@ -87,6 +102,8 @@ function validasiDataReservasi(data, tempat) {
  * Output: Promise<Array<object>> daftar tempat.
  */
 export async function getTempat() {
+  // Salinan (bukan referensi langsung) sengaja dikirim agar render halaman tidak
+  // bisa ikut memodifikasi data asli di tempat.js.
   return TEMPAT.map((tempat) => ({
     ...tempat,
     fasilitas: [...tempat.fasilitas],
@@ -110,11 +127,15 @@ export async function getTempatById(id) {
     : null;
 }
 
+// Mengembalikan daftar reservasi setelah status kedaluwarsa disegarkan lebih dulu,
+// dipanggil tiap kali daftar reservasi ditampilkan.
 export async function getReservasi() {
   await perbaruiKedaluwarsa();
   return bacaReservasi();
 }
 
+// Pencarian reservasi tanpa login: kode booking harus cocok dengan kontak pemesan,
+// sehingga orang yang hanya mengetahui kode tidak bisa melihat detail orang lain.
 export async function cariReservasi(kode, kontak) {
   const kodeNormal = String(kode || "").trim().toUpperCase();
   const kontakNormal = String(kontak || "").trim().toLowerCase();
@@ -126,6 +147,9 @@ export async function cariReservasi(kode, kontak) {
   )) || null;
 }
 
+// Deteksi tabrakan jadwal pada tempat dan tanggal yang sama memakai irisan dua
+// rentang jam (mulaiBaru < selesaiLama && selesaiBaru > mulaiLama); jam tidak valid
+// dianggap bentrok supaya slot berisiko tidak lolos.
 export async function cekBentrok(tempatId, tanggal, mulai, selesai, kecualiKode = null) {
   const mulaiBaru = waktuWib(tanggal, mulai);
   const selesaiBaru = waktuWib(tanggal, selesai);
@@ -142,6 +166,8 @@ export async function cekBentrok(tempatId, tanggal, mulai, selesai, kecualiKode 
   });
 }
 
+// Membuat reservasi baru end-to-end: validasi data, cek bentrok jadwal, susun
+// objek reservasi (status awal bergantung tempat ber-DP atau tidak), lalu simpan.
 export async function buatReservasi(data) {
   const tempat = await getTempatById(data.tempatId);
   if (!tempat) throw new Error("Tempat yang dipilih tidak ditemukan.");
@@ -177,6 +203,8 @@ export async function buatReservasi(data) {
   return reservasi;
 }
 
+// Menandai DP sudah dibayar selama masih dalam batas waktu, lalu mengunci slot
+// menjadi terkonfirmasi.
 export async function tandaiDibayar(kode) {
   const semua = bacaReservasi();
   const reservasi = semua.find((item) => item.kode === kode);
@@ -195,6 +223,8 @@ export async function tandaiDibayar(kode) {
   return reservasi;
 }
 
+// Membatalkan reservasi yang belum berlangsung; slot waktu dilepas agar bisa
+// dipesan pengguna lain.
 export async function batalkan(kode) {
   const semua = bacaReservasi();
   const reservasi = semua.find((item) => item.kode === kode);
@@ -210,6 +240,8 @@ export async function batalkan(kode) {
   return reservasi;
 }
 
+// Penjaga status otomatis: menunggu DP lewat batas waktu menjadi KEDALUWARSA,
+// dan terkonfirmasi yang sudah lewat jam selesai menjadi SELESAI.
 export async function perbaruiKedaluwarsa() {
   const semua = bacaReservasi();
   let berubah = false;

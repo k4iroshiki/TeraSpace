@@ -6,6 +6,9 @@
 
 import { KATEGORI_MENU, MENU } from "./data/menu.js";
 
+// Kunci tunggal keranjang menu. Dipakai sessionStorage (bukan localStorage) karena
+// pesanan menu hanya relevan selama satu sesi pemesanan: saat tab ditutup, keranjang
+// otomatis terreset dan tidak menyisakan data basi di perangkat pengunjung.
 export const KUNCI_KERANJANG_MENU = "teras_jti_menu_cart";
 
 // 3 minuman untuk panel Menu Populer dan 3 item untuk section Rekomendasi
@@ -161,6 +164,8 @@ function buatItemPopuler(item) {
     </article>`;
 }
 
+// Titik masuk halaman menu.html: mengumpulkan elemen UI, membaca keranjang
+// tersimpan, lalu memasang render awal beserta seluruh event listener.
 document.addEventListener("DOMContentLoaded", () => {
   const listPopuler = document.getElementById("menu-populer-list");
   const gridAndalan = document.getElementById("menu-andalan-grid");
@@ -180,6 +185,8 @@ document.addEventListener("DOMContentLoaded", () => {
   let kataKunci = "";
   let keranjang = bacaKeranjangMenu();
 
+// Menyinkronkan seluruh tampilan keranjang (bar bawah, jumlah item, perkiraan
+// total, dan daftar di modal keranjang) dari data keranjang terbaru.
   const perbaruiKeranjangUI = () => {
     const { jumlahItem, perkiraanTotal, adaHargaBelumPasti, rincian } = hitungRingkasanKeranjang(keranjang);
     if (cartBar) cartBar.hidden = jumlahItem === 0;
@@ -206,17 +213,22 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+// Merender 3 minuman populer di halaman depan katalog berdasarkan daftar id tetap,
+// dipanggil sekali saat halaman dibuka (dan setelah keranjang berubah).
   const renderPopuler = () => {
     if (!listPopuler) return;
     const items = ID_MENU_POPULER.map((id) => MENU.find((m) => m.id === id)).filter(Boolean);
     listPopuler.innerHTML = items.map((item) => buatItemPopuler(item)).join("");
   };
 
+// Merender 3 menu andalan di grid rekomendasi; jumlah di kartu mengikuti isi
+// keranjang terkini agar tombol +/- tetap konsisten setelah render ulang.
   const renderAndalan = () => {
     const items = ID_MENU_ANDALAN.map((id) => MENU.find((m) => m.id === id)).filter(Boolean);
     gridAndalan.innerHTML = items.map((item) => buatKartuMenu(item, keranjang[item.id] || 0)).join("");
   };
 
+// Merender pil filter kategori dari KATEGORI_MENU dan menandai kategori aktif.
   const renderFilter = () => {
     filterContainer.innerHTML = KATEGORI_MENU.map((kat) => `
       <button
@@ -229,6 +241,8 @@ document.addEventListener("DOMContentLoaded", () => {
       </button>`).join("");
   };
 
+// Merender grid katalog 46 menu sesuai filter aktif; pencarian dan kategori
+// digabung, dan nama dicocokkan tanpa membedakan huruf besar/kecil.
   const renderGrid = () => {
     const cari = kataKunci.trim().toLowerCase();
     const hasil = MENU.filter((item) => {
@@ -240,6 +254,8 @@ document.addEventListener("DOMContentLoaded", () => {
     if (kosongEl) kosongEl.hidden = hasil.length > 0;
   };
 
+// Mengisi dan membuka modal detail menu (Bootstrap); kontrol jumlahnya berbagi
+// logika keranjang yang sama dengan kartu di grid.
   const bukaDetailModal = (id) => {
     const item = MENU.find((m) => m.id === id);
     if (!item || !detailBody) return;
@@ -267,6 +283,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+// Satu-satunya jalur perubahan jumlah menu (tambah/kurang): perbarui keranjang,
+// simpan ke sessionStorage, lalu render ulang grid, kartu andalan, dan bar keranjang.
   const ubahJumlah = (id, delta) => {
     const saatIni = Number(keranjang[id] || 0);
     const baru = Math.max(0, saatIni + delta);
@@ -283,6 +301,8 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   };
 
+// Delegasi klik: satu listener menangani tombol +/- dan detail di semua container
+// (grid, kartu andalan, modal, daftar keranjang) sehingga hasil render ulang tetap merespons.
   document.addEventListener("click", (event) => {
     const tombol = event.target.closest("[data-action]");
     if (!tombol) return;
@@ -305,6 +325,7 @@ document.addEventListener("DOMContentLoaded", () => {
     renderGrid();
   });
 
+// Mengosongkan seluruh keranjang sekaligus, lalu menyegarkan semua tampilan menu.
   document.getElementById("btn-kosongkan-keranjang")?.addEventListener("click", () => {
     keranjang = {};
     simpanKeranjangMenu(keranjang);

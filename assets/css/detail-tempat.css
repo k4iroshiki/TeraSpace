@@ -6,6 +6,7 @@
 /* =========================================
    HALAMAN DETAIL, JADWAL & FORM RESERVASI
    ========================================= */
+/* Lencana logo kecil persegi biru dan tautan info pengguna di navbar halaman detail */
 .brand-badge {
   width: 36px;
   height: 36px;
@@ -22,6 +23,7 @@
   text-decoration: none;
 }
 
+/* Halaman detail melebar penuh; konten terpusat maks 1080px di atas latar abu terang */
 .detail-page {
   width: 100%;
   max-width: none;
@@ -117,6 +119,7 @@
   display: block;
 }
 
+/* Placeholder biru muda yang tampil saat foto ruangan belum termuat */
 .tempat-placeholder {
   display: grid;
   place-items: center;
@@ -249,6 +252,7 @@
   padding: 6px 0;
 }
 
+/* Tombol tanggal: hover biru, slot kosong tidak bisa diklik, terpilih solid biru */
 .detail-page .kalender-date {
   width: 100%;
   height: 36px;
@@ -282,6 +286,7 @@
   font-weight: 600;
 }
 
+/* Legenda warna status ketersediaan tanggal di bawah kalender */
 .kalender-legend {
   display: flex;
   align-items: center;
