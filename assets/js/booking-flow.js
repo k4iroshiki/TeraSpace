@@ -238,8 +238,6 @@ async function tampilFormulir(root) {
   // lalu dipakai untuk panel ringkasan dan isi pesan WhatsApp.
   const ringkasanMenu = hitungRingkasanKeranjang(bacaKeranjangMenu());
 
-  const ringkasanMenu = hitungRingkasanKeranjang(bacaKeranjangMenu());
-
   /**
    * Memperbarui daftar pesanan menu opsional di panel ringkasan dari keranjang sessionStorage.
    * Input: tidak ada (membaca ringkasanMenu).
