@@ -1317,6 +1317,10 @@ body.page-profil footer:not(.pola-footer) {
   background-color: #ffffff;
 }
 
+.faq-accordion .accordion-button:hover {
+  background-color: var(--navy);
+}
+
 .faq-accordion .accordion-button:not(.collapsed) {
   background-color: rgba(31, 42, 68, 0.04);
   color: var(--navy, #1F2A44);
